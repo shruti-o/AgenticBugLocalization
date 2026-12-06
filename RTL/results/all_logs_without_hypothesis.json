@@ -1,0 +1,4 @@
+{
+  "status": "FAILED",
+  "error": "LLM unavailable after 3 attempts: Request timed out."
+}
