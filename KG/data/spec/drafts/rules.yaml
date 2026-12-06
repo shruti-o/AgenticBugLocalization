@@ -1,0 +1,687 @@
+# DRAFT, UNREVIEWED. Not for reviewed/. Page numbers and ID references are pending.
+- rule_id: R_001
+  kind: invariant
+  text: The DUT works in an environment which contains 4 processor stubs for each L1, a bus system to carry out transactions among L1 caches and also between L1 & L2, an arbiter to determine bus access, and a stub for main memory.
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_002
+  kind: invariant
+  text: The DUT implements functional aspects of L1 cache coherency protocols and hence may not contain performance upgrades/components.
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_003
+  kind: invariant
+  text: 32 bit 4 core processor system
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_004
+  kind: invariant
+  text: L1 cache for each processor with Shared L2 memory.
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_005
+  kind: ordering
+  text: Communication between L1 & L2 and among L1s happens through system bus.
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_006
+  kind: ordering
+  text: The Grant/Access of the Bus is decided by an Arbiter
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_007
+  kind: invariant
+  text: Memory is a stub which is assumed to serve all its requests
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_008
+  kind: address_map
+  text: Physically Indexed Physically Tagged Cache system (PIPT) – no TLB
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_009
+  kind: invariant
+  text: Data and instruction caches are separated in L1. But L2 is a unified cache.
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_010
+  kind: invariant
+  text: 'N-way associative cache: 4-way in L1 and 8-way in L2.'
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_011
+  kind: invariant
+  text: MESI based coherency protocol in L1.
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_012
+  kind: replacement
+  text: Pseudo LRU replacement policy.
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_013
+  kind: transition
+  text: Write-back and write allocate scheme.
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_014
+  kind: invariant
+  text: No write buffers.
+  applies_to: []
+  source: sec1. Introduction/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_015
+  kind: invariant
+  text: There are 4 level 1 caches in the design.
+  applies_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_016
+  kind: invariant
+  text: Each cache provides data service to one processor.
+  applies_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_017
+  kind: invariant
+  text: All 4 caches have the same structure and function.
+  applies_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_018
+  kind: invariant
+  text: 'Every cache has two parts: instruction level cache and data level cache.'
+  applies_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_019
+  kind: invariant
+  text: Both instruction and data level cache is a 256 KB 4-way set associative cache with pseudo-LRU replacement policy.
+  applies_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_020
+  kind: invariant
+  text: Contents in each data level cache can be shared by all other data level caches and MESI protocol is used to ensure data coherency.
+  applies_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_021
+  kind: invariant
+  text: Data stored in instruction level cache is not shared so no coherence protocol is needed.
+  applies_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_022
+  kind: invariant
+  text: Data level and instruction level cache share one bus to communicate with the processor.
+  applies_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_023
+  kind: ordering
+  text: Only one of the two levels responds to the processor at a time and which one responds depends on the address.
+  applies_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_024
+  kind: replacement
+  text: The state variable indicates which line should be replaced when there is no free line.
+  applies_to: []
+  source: sec2.1.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_025
+  kind: transition
+  text: Every access to the set will change the state variable.
+  applies_to: []
+  source: sec2.1.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_026
+  kind: invariant
+  text: 'Each cache line has its own MESI state: Modified, Exclusive, Shared or Invalid.'
+  applies_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_027
+  kind: transition
+  text: MESI state is updated according to the processor and bus operation.
+  applies_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_028
+  kind: transition
+  text: Flush means writing back the Modified (dirty) block into lower memory.
+  applies_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_029
+  kind: address_map
+  text: Any address less than 32'h4000_000 is for instruction cache and the rest is for data cache.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_030
+  kind: invariant
+  text: The actual storage structures Cache_var and Cache_proc_contr are initialied to Invalid state while bringing up the system and hence, the testbench may assume that cache is empty initially and proceed from there.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_031
+  kind: invariant
+  text: To enable simultaneous servicing of both processor side requests and snoop side requests, mesi_fsm_lv1 is separated into proc and snoop parts.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_032
+  kind: invariant
+  text: Since instruction cache does not share with others, MESI block is not needed.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_033
+  kind: ordering
+  text: The main functional block coordinates the overall functionality of the cache system. It is synchronous to clk signal, i.e. it computes the below mentioned functions only on positive edge of clock.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_034
+  kind: ordering
+  text: Before beginning the process the unit deasserts all the signals / flags.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_035
+  kind: ordering
+  text: Wait till Access is granted (bus_lv1_lv2_gnt_proc to be made high by arbiter)
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_036
+  kind: ordering
+  text: Wait till level 2 cache / other cache provides the data; communicated by making data_in_bus_lv1_lv2 high.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_037
+  kind: transition
+  text: Once data_in_bus_lv1_lv2 becomes high, cache_var [index_proc, blk_access_proc] is updated with value from data_bus_lv1_lv2; cache_proc_contr [index_proc, blk_access_proc] [MESI_range] is updated with updated_mesi_state from CC. Cache_proc_contr [index_proc, blk_access_proc] [Tag_range] is updated with tag_proc.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_038
+  kind: ordering
+  text: After this operation, the block will automatically become block hit and previous mentioned Read Hit operation is carried out.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_039
+  kind: ordering
+  text: If already data_in_bus_lv1_lv2 is asserted and own bus request is not granted, then bus_lv1_lv2_req_snoop is deasserted immediately
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_040
+  kind: ordering
+  text: Wait for lv2_wr_done.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_041
+  kind: ordering
+  text: If no other level 1 cache has a copy then level 2 cache provides the data.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_042
+  kind: transition
+  text: a) If the replacement to be done is Shared/Exclusive then the cache_proc [Index, blk_access_proc] [MESI_range] is made Invalid.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_043
+  kind: ordering
+  text: Once lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_044
+  kind: ordering
+  text: These set of operations will free that block and which in turn will trigger the free block operations explained above.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_045
+  kind: ordering
+  text: When all such copies are invalidated, all_invalidation_done is made high.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_046
+  kind: ordering
+  text: 'Wait till level 2 cache provides the data. Communicated by making data_in_bus_lv1_lv2 high. ATTENTION: data will only be provided by level 2 cache in this case because other level 1 caches will first make their copies Invalid.'
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_047
+  kind: ordering
+  text: Wait for bus_lv1_lv2_gnt_snoop to be high.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_048
+  kind: ordering
+  text: Wait for lv2_wr_done to be high.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_049
+  kind: ordering
+  text: Only level 2 cache provides the data. It informs the requestor by making data_in_bus_lv1_lv2 high.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_050
+  kind: transition
+  text: If the replacement to be done is Shared/Exclusive then the cache_proc [Index_proc, blk_access_proc][MESI_range] is made Invalid.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_051
+  kind: ordering
+  text: Once lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid.
+  applies_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_052
+  kind: invariant
+  text: The level 2 cache is the second level data storage shared by all 4 level 1 caches and interacts directly with the memory.
+  applies_to: []
+  source: sec3.1. General Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_053
+  kind: invariant
+  text: It is a unified cache which does not distinguish instructions from data.
+  applies_to: []
+  source: sec3.1. General Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_054
+  kind: invariant
+  text: The size of level 2 cache is 8 MB.
+  applies_to: []
+  source: sec3.1. General Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_055
+  kind: invariant
+  text: It is an 8-way set associative cache and implements pseudo-LRU replacement policy.
+  applies_to: []
+  source: sec3.1. General Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_056
+  kind: replacement
+  text: state 00x0xxx replacement line 0
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_057
+  kind: replacement
+  text: state 00x1xxx replacement line 1
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_058
+  kind: replacement
+  text: state 01xx0xx replacement line 2
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_059
+  kind: replacement
+  text: state 01xx1xx replacement line 3
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_060
+  kind: replacement
+  text: state 1x0xx0x replacement line 4
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_061
+  kind: replacement
+  text: state 1x0xx1x replacement line 5
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_062
+  kind: replacement
+  text: state 1x1xxx0 replacement line 6
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_063
+  kind: replacement
+  text: state 1x1xxx1 replacement line 7
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_064
+  kind: transition
+  text: refer to line 0 next state 11-1---
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_065
+  kind: transition
+  text: refer to line 1 next state 11-0---
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_066
+  kind: transition
+  text: refer to line 2 next state 10--1--
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_067
+  kind: transition
+  text: refer to line 3 next state 10--0--
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_068
+  kind: transition
+  text: refer to line 4 next state 0-1--1-
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_069
+  kind: transition
+  text: refer to line 5 next state 0-1--0-
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_070
+  kind: transition
+  text: refer to line 6 next state 0-0---1
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_071
+  kind: transition
+  text: refer to line 7 next state 0-0---0
+  applies_to: []
+  source: sec3.2. Algorithm Description/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); text not found verbatim in spec text (may be paraphrased); applies_to IDs pending
+- rule_id: R_072
+  kind: invariant
+  text: There is only one LRU block and no MESI block.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_073
+  kind: invariant
+  text: The cache_block_lv2 is also similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_074
+  kind: invariant
+  text: The main functional difference is that cache_block_lv2 allows write operation but cache_block_lv1_il does not.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_075
+  kind: ordering
+  text: level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_076
+  kind: ordering
+  text: bus_lv1_lv2_req_lv2 is asserted.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_077
+  kind: ordering
+  text: If bus_lv1_lv2_gnt_lv2 is raised, after certain delay the data is loaded in data_bus_lv1_lv2, data_in_bus_lv1_lv2 is asserted.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_078
+  kind: ordering
+  text: wait lv2_rd to drop, then deassert data_in_bus_lv1_lv2.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_079
+  kind: ordering
+  text: mem_rd is asserted. Address is loaded in addr_bus_lv2_mem.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_080
+  kind: ordering
+  text: After certain delay, data_in_bus_lv2_mem is asserted. Data is loaded in data_bus_lv2_mem
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_081
+  kind: ordering
+  text: mem_rd is deasserted, go to step 2 of (a) and go on.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_082
+  kind: ordering
+  text: mem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_083
+  kind: ordering
+  text: wait mem_wr_done to rise, then mem_wr is deasserted.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_084
+  kind: invariant
+  text: In read operation, if cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_085
+  kind: ordering
+  text: level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_086
+  kind: ordering
+  text: After certain delay, lv2_wr_done is asserted.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_087
+  kind: ordering
+  text: If lv2_wr is deasserted, lv2_wr_done is deasserted.
+  applies_to: []
+  source: sec3.3. Structures and Implementation/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_088
+  kind: invariant
+  text: An arbiter is a device used in a system to decide, for each cycle, which CPU will be allowed to access that bus.
+  applies_to: []
+  source: sec4.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_089
+  kind: ordering
+  text: Given only one request, an arbiter promptly permits the corresponding action, delaying any second request until the first action is completed.
+  applies_to: []
+  source: sec4.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_090
+  kind: ordering
+  text: When an arbiter gets two requests or more at once, it must decide which request to grant first.
+  applies_to: []
+  source: sec4.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_091
+  kind: transition
+  text: When only one request is raised, it will be served on the following clock edge and priority queue will be updated.
+  applies_to: []
+  source: sec4.2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_092
+  kind: ordering
+  text: The requests will be observed. Least recently served process will be granted the access first.
+  applies_to: []
+  source: sec4.2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_093
+  kind: transition
+  text: Accordingly, Pointer denoting the head will be moved to the next element in the queue and tail pointer will now point to the number of processor whose request is served.
+  applies_to: []
+  source: sec4.2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_094
+  kind: invariant
+  text: Queue is already filled in the order.
+  applies_to: []
+  source: sec4.2.1/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: initialization assumption; applies_to IDs pending'
+- rule_id: R_095
+  kind: ordering
+  text: Depends on the requests raised, Least recently served request will be served.
+  applies_to: []
+  source: sec4.2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_096
+  kind: ordering
+  text: On the snoop side, access will be granted only if at least 1 processor side request is granted.
+  applies_to: []
+  source: sec4.2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_097
+  kind: ordering
+  text: No snoop side request is granted, if no processor side request is granted beforehand.
+  applies_to: []
+  source: sec4.2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending
+- rule_id: R_098
+  kind: ordering
+  text: 'At a time only one request will be granted based on a fixed priority: cache0 > cache1 > cache2 > cache3 > level 2.'
+  applies_to: []
+  source: sec4.2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); applies_to IDs pending

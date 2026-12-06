@@ -1,0 +1,5926 @@
+{
+  "metadata": {
+    "file_suffix": "pdf",
+    "producer": {
+      "name": "mineru",
+      "version": "4.2.3"
+    },
+    "document": {
+      "title": "CSCE 689-700: Advanced Hardware Design Verification",
+      "authors": [
+        "yuhao yang"
+      ],
+      "languages": [
+        "en-US"
+      ],
+      "created_at": "2019-01-14T09:04:57-05:00",
+      "modified_at": "2019-01-14T09:04:57-05:00",
+      "creator_application": "Microsoft® Word 2016",
+      "producer_application": "Microsoft® Word 2016",
+      "page_count": 22,
+      "page_count_kind": "physical"
+    }
+  },
+  "extensions": {
+    "mineru": {
+      "tier": "basic",
+      "parse_mode": "txt"
+    },
+    "docvortex_layout": {
+      "version": 1,
+      "pages": [
+        {
+          "page_idx": 0,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 1,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 2,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 3,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 4,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 5,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 6,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 7,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 8,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 9,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 10,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 11,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 12,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 13,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 14,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 15,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 16,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 17,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 18,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 19,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 20,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 21,
+          "width_pt": 612,
+          "height_pt": 792
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "page_idx": 0,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "doc_title",
+          "index": 1,
+          "bbox": [
+            0.227,
+            0.092,
+            0.77,
+            0.117
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Multicore MESI Based Cache Design HAS"
+            }
+          ],
+          "level": 1
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.459,
+            0.129,
+            0.54,
+            0.145
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Ver. 2.5.2"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 3,
+          "bbox": [
+            0.144,
+            0.165,
+            0.34,
+            0.186
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1. Introduction"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.141,
+            0.19,
+            0.844,
+            0.31
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The Design is targeted at developing a DUT comprising of L1 and L2 cache systems which can be utilized for undertaking functional verification. The DUT works in an environment which contains 4 processor stubs for each L1, a bus system to carry out transactions among L1 caches and also between L1 & L2, an arbiter to determine bus access, and a stub for main memory. The DUT implements functional aspects of L1 cache coherency protocols and hence may not contain performance upgrades/components. The basic block representation of the system is as shown below:"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 5,
+          "bbox": [
+            0.225,
+            0.319,
+            0.761,
+            0.747
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 5,
+              "bbox": [
+                0.225,
+                0.319,
+                0.761,
+                0.747
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 6,
+              "bbox": [
+                0.464,
+                0.763,
+                0.537,
+                0.779
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 1-1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.142,
+            0.789,
+            0.543,
+            0.807
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The basic design specifications are based on following"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.144,
+            0.817,
+            0.387,
+            0.833
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1. 32 bit 4 core processor system"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.142,
+            0.834,
+            0.554,
+            0.85
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2. L1 cache for each processor with Shared L2 memory."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.142,
+            0.851,
+            0.742,
+            0.868
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3. Communication between L1 & L2 and among L1s happens through system bus."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.143,
+            0.869,
+            0.555,
+            0.885
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "4. The Grant/Access of the Bus is decided by an Arbiter"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.143,
+            0.886,
+            0.593,
+            0.903
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "5. Memory is a stub which is assumed to serve all its requests"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 13,
+          "bbox": [
+            0.144,
+            0.923,
+            0.32,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 14,
+          "bbox": [
+            0.802,
+            0.924,
+            0.854,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 1,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.271,
+            0.045,
+            0.729,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.142,
+            0.09,
+            0.676,
+            0.108
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "6. Physically Indexed Physically Tagged Cache system (PIPT) – no TLB"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.142,
+            0.108,
+            0.701,
+            0.125
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "7. Data and instruction caches are separated in L1. But L2 is a unified cache."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.142,
+            0.125,
+            0.571,
+            0.142
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "8. N-way associative cache: 4-way in L1 and 8-way in L2."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.142,
+            0.143,
+            0.446,
+            0.159
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "9. MESI based coherency protocol in L1."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.144,
+            0.16,
+            0.416,
+            0.176
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "10. Pseudo LRU replacement policy."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.144,
+            0.177,
+            0.452,
+            0.194
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "11. Write-back and write allocate scheme."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.144,
+            0.194,
+            0.299,
+            0.21
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "12. No write buffers."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 8,
+          "bbox": [
+            0.142,
+            0.246,
+            0.448,
+            0.271
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2. Level 1 Cache Design"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 9,
+          "bbox": [
+            0.142,
+            0.3,
+            0.381,
+            0.318
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.1. General Description"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.141,
+            0.32,
+            0.856,
+            0.476
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The level 1 caches are the first level data storage which interact directly with processors. There are 4 level 1 caches in the design. Each cache provides data service to one processor. All 4 caches have the same structure and function. Every cache has two parts: instruction level cache and data level cache. Both instruction and data level cache is a 256 KB 4-way set associative cache with pseudo-LRU replacement policy. Contents in each data level cache can be shared by all other data level caches and MESI protocol is used to ensure data coherency. Data stored in instruction level cache is not shared so no coherence protocol is needed. Data level and instruction level cache share one bus to communicate with the processor. Only one of the two levels responds to the processor at a time and which one responds depends on the address."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 11,
+          "bbox": [
+            0.142,
+            0.485,
+            0.402,
+            0.504
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.1. Algorithm Description"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 12,
+          "bbox": [
+            0.143,
+            0.505,
+            0.384,
+            0.522
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.1.1 Pseudo-LRU Algorithm"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.141,
+            0.533,
+            0.854,
+            0.602
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The level 1 cache follows a pseudo-LRU algorithm. Each set has a state variable to record its status. The state variable indicates which line should be replaced when there is no free line. Every access to the set will change the state variable. The LRU state - replacement relation and next state transition are shown in table 2-1."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 14,
+          "bbox": [
+            0.154,
+            0.619,
+            0.836,
+            0.705
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 14,
+              "bbox": [
+                0.154,
+                0.619,
+                0.836,
+                0.705
+              ],
+              "content": "<table><tbody><tr><td>state</td><td>replacement</td><td rowspan=\"5\"></td><td>refer to</td><td>next state</td></tr><tr><td>00x</td><td>line 0</td><td>line 0</td><td>11-</td></tr><tr><td>01x</td><td>line 1</td><td>line 1</td><td>10-</td></tr><tr><td>1x0</td><td>line 2</td><td>line 2</td><td>0-1</td></tr><tr><td>1x1</td><td>line 3</td><td>line 3</td><td>0-0</td></tr></tbody></table>"
+            },
+            {
+              "type": "table_caption",
+              "index": 15,
+              "bbox": [
+                0.346,
+                0.715,
+                0.712,
+                0.73
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Table 2-1 (‘x’ means don’t care, ‘-’ means unchanged)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 16,
+          "bbox": [
+            0.142,
+            0.741,
+            0.317,
+            0.759
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.1.2 MESI protocol"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.141,
+            0.77,
+            0.828,
+            0.822
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Each cache line has its own MESI state: Modified, Exclusive, Shared or Invalid. MESI state is updated according to the processor and bus operation. The MESI state transition diagram is shown in Fig. 2-1"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 18,
+          "bbox": [
+            0.144,
+            0.923,
+            0.319,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 19,
+          "bbox": [
+            0.802,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 2,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 1,
+          "bbox": [
+            0.163,
+            0.113,
+            0.839,
+            0.474
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 1,
+              "bbox": [
+                0.163,
+                0.113,
+                0.839,
+                0.474
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 2,
+              "bbox": [
+                0.464,
+                0.488,
+                0.536,
+                0.503
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2-1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.141,
+            0.515,
+            0.845,
+            0.636
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The two components of the transition arrows are <For what the request is raised> / <what operation needs to be carried out>. Eg: bus_rdx / flush means When a bus_rdx request is raised for a cache data block from a Modified state, flush operation needs to be carried out along with MESI state change. Flush means writing back the Modified (dirty) block into lower memory. pr_wr – Processor Write Request; pr_rd - Processor Read Request, bus_rd – Request for read on bus ; bus_rdx – Request for read on bus with intention to modify. ‘shared’ is an additional signal used in this MESI implementation."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.142,
+            0.646,
+            0.471,
+            0.664
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.2. Structures and Implementation"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.141,
+            0.665,
+            0.854,
+            0.839
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The top level module of level 1 cache is cache_lv1_multicore. It consists of 4 cache_lv1_unicore modules. Each unicore module is responsible for serving the requests of one processor. A cache_lv1_unicore module has data and instruction cache modules named cache_wrapper_lv1_dl and cache_wrapper_lv1_il. Data and instruction cache use different address segments. Any address less than 32’h4000_000 is for instruction cache and the rest is for data cache. In cache_lv1_unicore level there are cmd_switch and req_switch to decide which cache wrapper should respond to the processor requests. The wrapper level the basic cache component consisting of a cache block and cache controller. So the cache_wrapper_lv1_dl has two sub modules: cache_controller_lv1_dl and cache_block_lv1_dl. Similarly, cache_wrapper_lv1_dl has two modules with the same names but has suffix _il."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.142,
+            0.848,
+            0.841,
+            0.884
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The cache_controller_lv1_dl encompasses the FSMs of MESI and Pseudo LRU function, which are implemented in mesi_fsm_lv1 module and lru_block_lv1 module respectively."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 7,
+          "bbox": [
+            0.144,
+            0.923,
+            0.319,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 8,
+          "bbox": [
+            0.802,
+            0.924,
+            0.855,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 3,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.271,
+            0.045,
+            0.729,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.141,
+            0.091,
+            0.852,
+            0.195
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "To enable simultaneous servicing of both processor side requests and snoop side requests, mesi_fsm_lv1 is separated into proc and snoop parts. The proc’s MESI FSM looks at cpu_rd and cpu_wr from processor along the current MESI state of the block. The next state of the MESI for the block is generated based on this FSM and communicated to cache_block_lv1_dl. The snoop’s MESI looks at lv1 lv2 bus signals such as bus_rd and bus_rdx along with current snoop side MESI state. In addition, snoop also handles invalidation requests."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.141,
+            0.204,
+            0.835,
+            0.275
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Unlike MESI, pseudo LRU needs LRU state storage units for each set only. Hence, LRU state storage is incorporated inside the LRU block itself with register named lru_var. The LRU functionality has two parts: one to determine the replacement block based on current LRU state and another to update LRU state based on what block being accessed in a set."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.142,
+            0.283,
+            0.823,
+            0.318
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The cache_controller_lv1_il has only LRU block. Since instruction cache does not share with others, MESI block is not needed."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.142,
+            0.328,
+            0.807,
+            0.38
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The cache_block_lv1_dl consists of a main functional block “main_func_lv1_dl” and other supporting modules. Supporting modules are divided into processor side and snoop side, indicated by “proc” and “snoop” in their names."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.142,
+            0.39,
+            0.834,
+            0.425
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The cache storage “cache_var” and cache tag/MESI storage “cache_proc_contr” reside in main functional block. They are implemented based on below examples."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 6,
+          "bbox": [
+            0.145,
+            0.433,
+            0.854,
+            0.601
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 6,
+              "bbox": [
+                0.145,
+                0.433,
+                0.854,
+                0.601
+              ],
+              "content": "<table><tbody><tr><td>storage location</td><td>cache_var</td><td>set number</td><td>line number</td></tr><tr><td>[0]</td><td>Data</td><td>set 0</td><td>line 0</td></tr><tr><td>[1]</td><td></td><td></td><td>line 1</td></tr><tr><td>[2]</td><td></td><td></td><td>line 2</td></tr><tr><td>[3]</td><td></td><td></td><td>line 3</td></tr><tr><td>[4]</td><td></td><td>set 1</td><td>line 0</td></tr><tr><td>[5]</td><td></td><td></td><td>line 1</td></tr><tr><td>[6]</td><td></td><td></td><td>line 2</td></tr><tr><td>[7]</td><td></td><td></td><td>line 3</td></tr><tr><td>…</td><td></td><td>…</td><td>…</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 7,
+          "bbox": [
+            0.145,
+            0.627,
+            0.854,
+            0.795
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 7,
+              "bbox": [
+                0.145,
+                0.627,
+                0.854,
+                0.795
+              ],
+              "content": "<table><tbody><tr><td>storage location</td><td colspan=\"2\">cache_proc_contr</td><td>set number</td><td>line number</td></tr><tr><td>[0]</td><td>Tag</td><td>MESI</td><td>set 0</td><td>line 0</td></tr><tr><td>[1]</td><td></td><td></td><td></td><td>line 1</td></tr><tr><td>[2]</td><td></td><td></td><td></td><td>line 2</td></tr><tr><td>[3]</td><td></td><td></td><td></td><td>line 3</td></tr><tr><td>[4]</td><td></td><td></td><td>set 1</td><td>line 0</td></tr><tr><td>[5]</td><td></td><td></td><td></td><td>line 1</td></tr><tr><td>[6]</td><td></td><td></td><td></td><td>line 2</td></tr><tr><td>[7]</td><td></td><td></td><td></td><td>line 3</td></tr><tr><td>…</td><td></td><td></td><td>…</td><td>…</td></tr></tbody></table>"
+            },
+            {
+              "type": "table_caption",
+              "index": 8,
+              "bbox": [
+                0.467,
+                0.796,
+                0.532,
+                0.809
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Table 2-1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.142,
+            0.821,
+            0.835,
+            0.873
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The actual storage structures Cache_var and Cache_proc_contr are initialied to Invalid state while bringing up the system and hence, the testbench may assume that cache is empty initially and proceed from there."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 10,
+          "bbox": [
+            0.144,
+            0.923,
+            0.319,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 11,
+          "bbox": [
+            0.802,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 4,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.142,
+            0.092,
+            0.421,
+            0.109
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "a) addr_segregator_<proc/snoop>"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.141,
+            0.119,
+            0.851,
+            0.154
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The addr_segregator_<proc/snoop> units separates index, tag and blk_offset details from the address and place them in index_<proc/snoop>, tag_<proc/snoop> and blk_offset_<proc/snoop>."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 3,
+          "bbox": [
+            0.142,
+            0.18,
+            0.409,
+            0.198
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "b) access_blk_<proc/snoop>_md"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.142,
+            0.208,
+            0.694,
+            0.224
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Once a request is raised and address is segregated into various components,"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.141,
+            0.223,
+            0.849,
+            0.362
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "access_blk_<proc/snoop>_md looks into all the cache lines of the particular cache set to determine if the data block is present in the cache or not. This functional block compares tag_<proc/snoop> with all the cache lines’ tag to find if there is a match and confirms that MESI state of that line is not Invalid. To resemble hardware implementation and to support simultaneous comparison of all lines’ details, a variable equivalent to the size of number of cache lines in a set is used (One hot usage). The variable is named access_blk_proc [] and one of its bit is assigned 1 if cache data block is present in that line number. For example, 4’b1000 means line 3 is a hit."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "paragraph_title",
+          "index": 6,
+          "bbox": [
+            0.142,
+            0.39,
+            0.384,
+            0.408
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "c) blk_hit_<proc/snoop>_md"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.141,
+            0.417,
+            0.855,
+            0.47
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "This block just looks at the access_blk_proc [] value and determines if the request is a hit in cache or not. If all bits of Access_blk_proc is ‘0’ then it’s not a hit else if any one of the bit is ‘1’ then it is a hit. Accordingly, the signal block_hit_proc is asserted or deasserted."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 8,
+          "bbox": [
+            0.142,
+            0.497,
+            0.295,
+            0.514
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "d) free_block_md"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.141,
+            0.524,
+            0.853,
+            0.575
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "To determine if there is any free block, each lines’ MESI state is looked for Invalid state. If any line is Invalid, free_blk is updated with the line details (BLK1 / BLK2 / BLKL3 / BLK4 in 4-way set assoc.) and blk_free flag is also set if any free block is found."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.141,
+            0.575,
+            0.762,
+            0.61
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The replacement blocks detail is provided by cache controller to cache block through lru_replacement_proc[] signal."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 11,
+          "bbox": [
+            0.142,
+            0.62,
+            0.495,
+            0.638
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "e) block_to_be_accessed_<proc/snoop>_md"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.141,
+            0.648,
+            0.848,
+            0.787
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "With all these above inputs the blk_access_<proc/snoop> signal is updated in this block with details of the block which is determined to be accessed. For proc side, it is determined by first checking if blk is a hit or not (blk_hit_<proc/snoop>), if hit then based on access_blk_proc[] value blk_access_proc[] is updated, else if there is a free block (by checking blk_free flag) then free_blk value is chosen else if no free block is available then replacement needs to be done, which is given by the cache controller through lru_replacement_proc signal. For snoop side, it does not check blk_free and it does not need replacement. This blk_access_<proc/snoop> is then given to the main functional block for other operations."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 13,
+          "bbox": [
+            0.144,
+            0.923,
+            0.32,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 14,
+          "bbox": [
+            0.802,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 5,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 1,
+          "bbox": [
+            0.336,
+            0.09,
+            0.662,
+            0.332
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 1,
+              "bbox": [
+                0.336,
+                0.09,
+                0.662,
+                0.332
+              ],
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.149,
+            0.373,
+            0.479,
+            0.582
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 2,
+              "bbox": [
+                0.464,
+                0.347,
+                0.536,
+                0.361
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2-2"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.149,
+                0.373,
+                0.479,
+                0.582
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 4,
+              "bbox": [
+                0.291,
+                0.596,
+                0.365,
+                0.612
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2-3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 5,
+          "bbox": [
+            0.521,
+            0.373,
+            0.85,
+            0.581
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 5,
+              "bbox": [
+                0.521,
+                0.373,
+                0.85,
+                0.581
+              ],
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 7,
+          "bbox": [
+            0.302,
+            0.622,
+            0.696,
+            0.876
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 6,
+              "bbox": [
+                0.636,
+                0.596,
+                0.709,
+                0.612
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2-4"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 7,
+              "bbox": [
+                0.302,
+                0.622,
+                0.696,
+                0.876
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 8,
+              "bbox": [
+                0.464,
+                0.89,
+                0.537,
+                0.904
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 9,
+          "bbox": [
+            0.144,
+            0.923,
+            0.319,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 10,
+          "bbox": [
+            0.802,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 6,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.271,
+            0.045,
+            0.729,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 1,
+          "bbox": [
+            0.216,
+            0.091,
+            0.782,
+            0.383
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 1,
+              "bbox": [
+                0.216,
+                0.091,
+                0.782,
+                0.383
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 2,
+              "bbox": [
+                0.465,
+                0.4,
+                0.536,
+                0.414
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2-6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.234,
+            0.453,
+            0.767,
+            0.754
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.234,
+                0.453,
+                0.767,
+                0.754
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 4,
+              "bbox": [
+                0.465,
+                0.77,
+                0.536,
+                0.785
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2-7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 5,
+          "bbox": [
+            0.144,
+            0.923,
+            0.319,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 6,
+          "bbox": [
+            0.802,
+            0.924,
+            0.855,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 7,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.271,
+            0.045,
+            0.729,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 1,
+          "bbox": [
+            0.195,
+            0.092,
+            0.803,
+            0.407
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 1,
+              "bbox": [
+                0.195,
+                0.092,
+                0.803,
+                0.407
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 2,
+              "bbox": [
+                0.465,
+                0.425,
+                0.536,
+                0.439
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2-8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.229,
+            0.468,
+            0.841,
+            0.519
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The main functional block coordinates the overall functionality of the cache system. It is synchronous to clk signal, i.e. it computes the below mentioned functions only on positive edge of clock."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.231,
+            0.529,
+            0.732,
+            0.546
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Before beginning the process the unit deasserts all the signals / flags."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.232,
+            0.557,
+            0.499,
+            0.573
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "1. Processor Read Hit in L1 Cache"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.231,
+            0.584,
+            0.655,
+            0.601
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If the block is hit in the cache and its being only read then"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.289,
+            0.611,
+            0.814,
+            0.645
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Cache’s data value is put in data_bus_cpu_lv1 of that processor and data_in_bus_cpu_lv1 is asserted"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.291,
+            0.655,
+            0.585,
+            0.672
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_proc is deasserted"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 9,
+          "bbox": [
+            0.231,
+            0.683,
+            0.419,
+            0.699
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2. Processor Read Miss"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.231,
+            0.71,
+            0.692,
+            0.727
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If the Block is not hit then the following possibilities can occur"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.26,
+            0.738,
+            0.512,
+            0.754
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.1 Free block available in the set"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.289,
+            0.766,
+            0.789,
+            0.783
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Bus access is been requested (bus_lv1_lv2_req_proc made high)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.29,
+            0.795,
+            0.829,
+            0.828
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Wait till Access is granted (bus_lv1_lv2_gnt_proc to be made high by arbiter)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.29,
+            0.84,
+            0.678,
+            0.856
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Once access granted, bus_rd and lv2_rd is raised"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.29,
+            0.868,
+            0.781,
+            0.885
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Address of the requested data block is put in addr_bus_lv1_lv2"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 16,
+          "bbox": [
+            0.144,
+            0.923,
+            0.319,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 17,
+          "bbox": [
+            0.802,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 8,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.289,
+            0.092,
+            0.855,
+            0.143
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Wait till level 2 cache / other cache provides the data; communicated by making data_in_bus_lv1_lv2 high. Level 2 cache / other caches put the data in data_bus_lv1_lv2."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.29,
+            0.155,
+            0.83,
+            0.242
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Once data_in_bus_lv1_lv2 becomes high, cache_var [index_proc, blk_access_proc] is updated with value from data_bus_lv1_lv2; cache_proc_contr [index_proc, blk_access_proc] [MESI_range] is updated with updated_mesi_state from CC. Cache_proc_contr [index_proc, blk_access_proc] [Tag_range] is updated with tag_proc."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.23,
+            0.25,
+            0.794,
+            0.286
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "After this operation, the block will automatically become block hit and previous mentioned Read Hit operation is carried out."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.232,
+            0.323,
+            0.322,
+            0.34
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Snoop Side"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.23,
+            0.35,
+            0.842,
+            0.385
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "On the snoop side of the caches with copies of the above requested block, following operations take place (The block is hit in other snooping cache)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.23,
+            0.395,
+            0.844,
+            0.447
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Other caches with copies understand that some cache is requesting for the copy with no intention to modify by looking at bus-rd signal (which was made high by above mentioned proc side process)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.289,
+            0.458,
+            0.752,
+            0.475
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "cp_in_cache is asserted, telling level 2 to abort bus request."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.29,
+            0.486,
+            0.81,
+            0.503
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The bus access is requested at snoop side (bus_lv1_lv2_req_snoop)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.29,
+            0.515,
+            0.825,
+            0.549
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If already data_in_bus_lv1_lv2 is asserted and own bus request is not granted, then bus_lv1_lv2_req_snoop is deasserted immediately"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.231,
+            0.559,
+            0.538,
+            0.576
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "a) If the copy is in Shared/Exclusive state"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.289,
+            0.587,
+            0.521,
+            0.605
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Shared signal is made high"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.29,
+            0.615,
+            0.555,
+            0.632
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Data is put in data_bus_lv1_lv2"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.289,
+            0.644,
+            0.732,
+            0.661
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "data_in_bus_lv1_lv2 is made high indicating data in bus"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.289,
+            0.673,
+            0.824,
+            0.707
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Cache_proc_contr [index_proc, blk_access_snoop] [MESI_range] is changed to updated_mesi_state_snoop (Shared state)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.29,
+            0.718,
+            0.595,
+            0.735
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_snoop is deasserted"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 16,
+          "bbox": [
+            0.229,
+            0.745,
+            0.472,
+            0.761
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "b)If the copy is in Modified state"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.289,
+            0.764,
+            0.748,
+            0.78
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "data_bus_lv1_lv2 is loaded with Data from Modified copy"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.289,
+            0.792,
+            0.734,
+            0.809
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "lv2_wr is asserted to make level 2 cache update its value"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 19,
+          "bbox": [
+            0.29,
+            0.82,
+            0.49,
+            0.837
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Wait for lv2_wr_done."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 20,
+          "bbox": [
+            0.289,
+            0.849,
+            0.825,
+            0.882
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Shared_local is made high. Shared signal will be generated in the bus based on shared_local."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 21,
+          "bbox": [
+            0.144,
+            0.924,
+            0.319,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 22,
+          "bbox": [
+            0.802,
+            0.924,
+            0.855,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 9,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.271,
+            0.045,
+            0.729,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.289,
+            0.092,
+            0.578,
+            0.109
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "data_in_bus_lv1_lv2 is made high."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.29,
+            0.12,
+            0.824,
+            0.155
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Cache_proc_contr [index_proc, blk_access_snoop] [MESI_range] is changed to updated_mesi_state_snoop"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.29,
+            0.166,
+            0.595,
+            0.183
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_snoop is deasserted"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.23,
+            0.193,
+            0.841,
+            0.245
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If no other level 1 cache has a copy then level 2 cache provides the data. After these operations, the block will automatically become block hit and Processor Read Hit operation is carried out."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 5,
+          "bbox": [
+            0.259,
+            0.282,
+            0.744,
+            0.299
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.2 Processor Read Miss with no free block, replacement needed."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.229,
+            0.31,
+            0.821,
+            0.344
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "a) If the replacement to be done is Shared/Exclusive then the cache_proc [Index, blk_access_proc] [MESI_range] is made Invalid."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.229,
+            0.354,
+            0.775,
+            0.372
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "b) If the replacement is in Modified state then the following is carried out."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.289,
+            0.383,
+            0.806,
+            0.4
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_proc is already high (refer aforementioned steps)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.289,
+            0.411,
+            0.833,
+            0.463
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "When bus_lv1_lv2_gnt_proc is made high, address of the replacement block is regenerated from its TAG (stored in cache_proc_contr) and Index_proc value and is put in addr_bus_lv1_lv2."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.289,
+            0.474,
+            0.663,
+            0.49
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "data_bus_lv1_lv2 is loaded with the dirty data."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.289,
+            0.502,
+            0.763,
+            0.52
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "lv2_wr is made high asking level 2 cache to update its value."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.29,
+            0.53,
+            0.774,
+            0.565
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Once lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.23,
+            0.575,
+            0.855,
+            0.644
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "These set of operations will free that block and which in turn will trigger the free block operations explained above. Then once the above free block operation bring the data from level 2 cache or other level 1 caches it is seen as hit and Processor Read Hit operation is carried out."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 14,
+          "bbox": [
+            0.143,
+            0.682,
+            0.352,
+            0.698
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3 Processor Write request"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.278,
+            0.71,
+            0.576,
+            0.727
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_proc is made high."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 16,
+          "bbox": [
+            0.259,
+            0.737,
+            0.825,
+            0.754
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.1 Processor Write Hit in L1 Cache with Shared / Exclusive / Modified state"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.229,
+            0.765,
+            0.845,
+            0.799
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "When the block is hit, then following operations are carried out based on the block’s MESI state:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.23,
+            0.809,
+            0.837,
+            0.843
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If the cache data block is in Modified / Exclusive state then the following is carried out"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 19,
+          "bbox": [
+            0.278,
+            0.855,
+            0.717,
+            0.872
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The cache_var is updated with data_bus_cpu_lv1 value."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 20,
+          "bbox": [
+            0.144,
+            0.923,
+            0.319,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 21,
+          "bbox": [
+            0.793,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 10,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.278,
+            0.092,
+            0.832,
+            0.127
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "cache_proc_contr [index_proc, blk_access_proc][MESI_range] value is updated with updated_mesi_proc value."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.278,
+            0.138,
+            0.481,
+            0.154
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "cpu_wr_done is raised."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.278,
+            0.166,
+            0.569,
+            0.183
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_proc is made low"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.23,
+            0.193,
+            0.756,
+            0.21
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If the Cache data is in Shared condition then the following is carried out"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.289,
+            0.222,
+            0.59,
+            0.239
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Once bus_lv1_lv2_gnt_proc is high;"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.289,
+            0.25,
+            0.836,
+            0.301
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Address of the block to be invalidated is regenerated from its TAG (stored in cache_proc_contr) and index_proc value and is put in addr_bus_lv1_lv2 bus."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.289,
+            0.312,
+            0.82,
+            0.347
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Signal “invalidate” is made high asking other level 1 caches to make their copy, if present, to be Invalid."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.289,
+            0.358,
+            0.825,
+            0.393
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "When all such copies are invalidated, all_invalidation_done is made high."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.289,
+            0.404,
+            0.761,
+            0.421
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The cache_var is then updated with data_bus_lv1_lv2 value."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.289,
+            0.432,
+            0.855,
+            0.466
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "cache_proc_contr [index_proc, blk_access_proc][MESI] value is updated with updated_mesi_proc value."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.289,
+            0.478,
+            0.492,
+            0.495
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "cpu_wr_done is raised."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.29,
+            0.506,
+            0.585,
+            0.523
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_proc is deasserted"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.229,
+            0.56,
+            0.814,
+            0.596
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Snoop Side for invalidation request (when block is hit at snoop and invalidate is high)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.289,
+            0.606,
+            0.852,
+            0.64
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "cache_proc_contr [index_snoop, blk_access_snoop][MESI_range] made Invalid."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.29,
+            0.652,
+            0.607,
+            0.669
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Signal invalidation_done is made high."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.29,
+            0.68,
+            0.849,
+            0.715
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Signal shared_local is also made high to indicate which all block had the copy in Shared state."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 17,
+          "bbox": [
+            0.26,
+            0.752,
+            0.449,
+            0.769
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.2 Processor Write miss"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.23,
+            0.78,
+            0.847,
+            0.813
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Similar to Read Miss, Write Miss also has two possibilities which are free block/line available and free block/line not available."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 19,
+          "bbox": [
+            0.231,
+            0.824,
+            0.414,
+            0.84
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(1) Free block available"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 20,
+          "bbox": [
+            0.23,
+            0.852,
+            0.792,
+            0.869
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The following operations are carried out at Proc side of the requesting cache."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 21,
+          "bbox": [
+            0.234,
+            0.879,
+            0.851,
+            0.895
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If a free line is available. (Processor Write miss in L1 Cache with Shared / Exclusive"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 22,
+          "bbox": [
+            0.144,
+            0.923,
+            0.32,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 23,
+          "bbox": [
+            0.793,
+            0.924,
+            0.854,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 11,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.23,
+            0.09,
+            0.358,
+            0.107
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "/ Modified state)"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.289,
+            0.12,
+            0.556,
+            0.136
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_proc is raised."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.289,
+            0.148,
+            0.75,
+            0.165
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Wait till bus_lv1_lv2_gnt_proc to be made high by arbiter."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.289,
+            0.175,
+            0.687,
+            0.193
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Once access granted, bus_rdx and lv2_rd is raised"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.289,
+            0.204,
+            0.784,
+            0.221
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Address of the requested data block is put in addr_bus_lv1_lv2."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.289,
+            0.233,
+            0.845,
+            0.301
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Wait till level 2 cache provides the data. Communicated by making data_in_bus_lv1_lv2 high. ATTENTION: data will only be provided by level 2 cache in this case because other level 1 caches will first make their copies Invalid."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.289,
+            0.313,
+            0.805,
+            0.4
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Once data_in_bus_lv1_lv2 becomes high, cache_var [index_proc, blk_access_proc] is updated with value from data_bus_lv1_lv2. cache_proc_contr [index_proc, blk_access_proc] [MESI_range] is updated with updated_mesi_proc. cache_proc_contr [index_proc, blk_access_proc] [Tag_range] is updated with tag_proc."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.23,
+            0.409,
+            0.828,
+            0.444
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "After this operation, the block will automatically become block hit and previously mentioned Processor Write Hit operation is carried out."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 9,
+          "bbox": [
+            0.231,
+            0.48,
+            0.321,
+            0.498
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Snoop Side"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.229,
+            0.508,
+            0.842,
+            0.543
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "On the snoop side of the level 1 caches with copies following happens (The block is hit in other snooping cache)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.289,
+            0.554,
+            0.484,
+            0.57
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "cp_in_cache is raised."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.231,
+            0.581,
+            0.453,
+            0.598
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "a) If Copy is in Shared State"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.289,
+            0.61,
+            0.568,
+            0.627
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Signal shared_local is made high."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.289,
+            0.638,
+            0.852,
+            0.671
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "cache_proc_contr [index_snoop, blk_access_snoop] [MESI_range] value is updated"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 15,
+          "bbox": [
+            0.23,
+            0.682,
+            0.471,
+            0.7
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "b) If Copy is in Exclusive state"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.289,
+            0.71,
+            0.852,
+            0.745
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "cache_proc_contr [index_snoop, blk_access_snoop] [MESI_range] value is updated"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 17,
+          "bbox": [
+            0.231,
+            0.755,
+            0.467,
+            0.772
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "c) If Copy is in Modified state"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.289,
+            0.784,
+            0.764,
+            0.801
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_snoop is raised to ask for access to the bus."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 19,
+          "bbox": [
+            0.289,
+            0.812,
+            0.645,
+            0.83
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Wait for bus_lv1_lv2_gnt_snoop to be high."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 20,
+          "bbox": [
+            0.289,
+            0.84,
+            0.749,
+            0.857
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "data_bus_lv1_lv2 is loaded with data from Modified copy."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 21,
+          "bbox": [
+            0.289,
+            0.868,
+            0.788,
+            0.886
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Signal lv2_wr is asserted to make level 2 cache update its value."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 22,
+          "bbox": [
+            0.144,
+            0.923,
+            0.32,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 23,
+          "bbox": [
+            0.793,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 12,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.289,
+            0.092,
+            0.566,
+            0.109
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Wait for lv2_wr_done to be high."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.289,
+            0.12,
+            0.853,
+            0.155
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "cache_proc_contr [index_snoop, blk_access_snoop] [MESI_range] value is updated"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.289,
+            0.165,
+            0.599,
+            0.183
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_snoop is deasserted."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.229,
+            0.193,
+            0.847,
+            0.245
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Only level 2 cache provides the data. It informs the requestor by making data_in_bus_lv1_lv2 high. After this operation, the block will become block hit and previous operation is carried out."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 5,
+          "bbox": [
+            0.23,
+            0.282,
+            0.596,
+            0.3
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(2) Free block not available, replacement needed."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.229,
+            0.31,
+            0.844,
+            0.345
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If the replacement to be done is Shared/Exclusive then the cache_proc [Index_proc, blk_access_proc][MESI_range] is made Invalid."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.229,
+            0.354,
+            0.831,
+            0.389
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If the replacement is in Modified state then the following is carried out (as dirty replacement needs to be updated in level 2 cache)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.289,
+            0.4,
+            0.833,
+            0.452
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "When bus_lv1_lv2_gnt_proc is made high, address of the replacement block is regenerated from its TAG (stored in cache_proc_contr) and Index_proc value and is put in addr_bus_lv1_lv2."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.289,
+            0.463,
+            0.664,
+            0.48
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "data_bus_lv1_lv2 is loaded with the dirty data."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.289,
+            0.491,
+            0.763,
+            0.509
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "lv2_wr is made high asking level 2 cache to update its value."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.289,
+            0.52,
+            0.774,
+            0.555
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Once lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 12,
+          "bbox": [
+            0.141,
+            0.619,
+            0.397,
+            0.639
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "2.3. Timing Specifications"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.141,
+            0.666,
+            0.834,
+            0.719
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Note: “Arbiter delay” in below diagrams is not drawn to scale, namely not necessarily 2 cycles. The number of cycles after which the arbiter will grant the processor depends how many concurrent requests are present and their priority."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 14,
+          "bbox": [
+            0.158,
+            0.726,
+            0.854,
+            0.875
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 14,
+              "bbox": [
+                0.158,
+                0.726,
+                0.854,
+                0.875
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 15,
+              "bbox": [
+                0.394,
+                0.888,
+                0.606,
+                0.903
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2.9: read level 1 cache hit"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 16,
+          "bbox": [
+            0.144,
+            0.923,
+            0.32,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 17,
+          "bbox": [
+            0.793,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 13,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.269,
+            0.045,
+            0.73,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 1,
+          "bbox": [
+            0.153,
+            0.091,
+            0.821,
+            0.391
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 1,
+              "bbox": [
+                0.153,
+                0.091,
+                0.821,
+                0.391
+              ],
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.148,
+            0.428,
+            0.828,
+            0.628
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 2,
+              "bbox": [
+                0.386,
+                0.402,
+                0.613,
+                0.417
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2.10: write level 1 cache hit"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.148,
+                0.428,
+                0.828,
+                0.628
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 4,
+              "bbox": [
+                0.288,
+                0.64,
+                0.731,
+                0.655
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2.11: bus read, snoop side has copy in Shared/Exclusive state."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 5,
+          "bbox": [
+            0.146,
+            0.665,
+            0.855,
+            0.885
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 5,
+              "bbox": [
+                0.146,
+                0.665,
+                0.855,
+                0.885
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 6,
+              "bbox": [
+                0.307,
+                0.895,
+                0.691,
+                0.91
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 2.12: bus read, snoop side has copy in Modified state"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 7,
+          "bbox": [
+            0.144,
+            0.924,
+            0.32,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 8,
+          "bbox": [
+            0.793,
+            0.924,
+            0.856,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 14,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.17,
+            0.092,
+            0.478,
+            0.118
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3 Level 2 Cache Design"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.142,
+            0.146,
+            0.382,
+            0.165
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.1. General Description"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.141,
+            0.166,
+            0.845,
+            0.237
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The level 2 cache is the second level data storage shared by all 4 level 1 caches and interacts directly with the memory. It is a unified cache which does not distinguish instructions from data. The size of level 2 cache is 8 MB. It is an 8-way set associative cache and implements pseudo-LRU replacement policy."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.142,
+            0.246,
+            0.402,
+            0.266
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.2. Algorithm Description"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 5,
+          "bbox": [
+            0.143,
+            0.266,
+            0.326,
+            0.283
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Pseudo-LRU Algorithm"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.141,
+            0.293,
+            0.834,
+            0.346
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The cache_controller_lv2 will also follow a pseudo-LRU algorithm. Although it is an 8-way associativity scheme instead of the 4-way in level 1 cache, the main idea is the same. The LRU state - replacement relation and next state transition are shown in table 3-1."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 7,
+          "bbox": [
+            0.155,
+            0.382,
+            0.469,
+            0.535
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 7,
+              "bbox": [
+                0.155,
+                0.382,
+                0.469,
+                0.535
+              ],
+              "content": "<table><tbody><tr><td>state</td><td>replacement</td></tr><tr><td>00x0xxx</td><td>line 0</td></tr><tr><td>00x1xxx</td><td>line 1</td></tr><tr><td>01xx0xx</td><td>line 2</td></tr><tr><td>01xx1xx</td><td>line 3</td></tr><tr><td>1x0xx0x</td><td>line 4</td></tr><tr><td>1x0xx1x</td><td>line 5</td></tr><tr><td>1x1xxx0</td><td>line 6</td></tr><tr><td>1x1xxx1</td><td>line 7</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 9,
+          "bbox": [
+            0.502,
+            0.383,
+            0.822,
+            0.535
+          ],
+          "content": [
+            {
+              "type": "table_caption",
+              "index": 8,
+              "bbox": [
+                0.466,
+                0.355,
+                0.532,
+                0.37
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Table 1-1"
+                }
+              ]
+            },
+            {
+              "type": "table_body",
+              "index": 9,
+              "bbox": [
+                0.502,
+                0.383,
+                0.822,
+                0.535
+              ],
+              "content": "<table><tbody><tr><td>refer to</td><td>next state</td></tr><tr><td>line 0</td><td>11-1---</td></tr><tr><td>line 1</td><td>11-0---</td></tr><tr><td>line 2</td><td>10--1--</td></tr><tr><td>line 3</td><td>10--0--</td></tr><tr><td>line 4</td><td>0-1--1-</td></tr><tr><td>line 5</td><td>0-1--0-</td></tr><tr><td>line 6</td><td>0-0---1</td></tr><tr><td>line 7</td><td>0-0---0</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 10,
+          "bbox": [
+            0.142,
+            0.552,
+            0.472,
+            0.57
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.3. Structures and Implementation"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.141,
+            0.572,
+            0.848,
+            0.677
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The top level module of level 2 cache is cache_wrapper_lv2. It is comprised of two blocks: cache_controller_lv2 and cache_block_lv2. The cache_controller_lv2 has a similar structure to cache_controller_lv1_il. There is only one LRU block and no MESI block. The cache_block_lv2 is also similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed. The main functional difference is that cache_block_lv2 allows write operation but cache_block_lv1_il does not. The structure of cache_block_lv2 is shown in Figure xxx."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 12,
+          "bbox": [
+            0.144,
+            0.923,
+            0.32,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 13,
+          "bbox": [
+            0.793,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 15,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 1,
+          "bbox": [
+            0.284,
+            0.109,
+            0.715,
+            0.385
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 1,
+              "bbox": [
+                0.284,
+                0.109,
+                0.715,
+                0.385
+              ],
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.252,
+            0.429,
+            0.748,
+            0.712
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 2,
+              "bbox": [
+                0.464,
+                0.403,
+                0.536,
+                0.419
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 3-1"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.252,
+                0.429,
+                0.748,
+                0.712
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 4,
+              "bbox": [
+                0.464,
+                0.728,
+                0.536,
+                0.744
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 3-2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 5,
+          "bbox": [
+            0.144,
+            0.923,
+            0.32,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 6,
+          "bbox": [
+            0.793,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 16,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 1,
+          "bbox": [
+            0.266,
+            0.118,
+            0.754,
+            0.429
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 1,
+              "bbox": [
+                0.266,
+                0.118,
+                0.754,
+                0.429
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 2,
+              "bbox": [
+                0.464,
+                0.434,
+                0.536,
+                0.449
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 3-3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.142,
+            0.459,
+            0.831,
+            0.495
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Here we only introduce the behavior of the main_func_lv2 block because all other blocks have the same functions as their counterparts in level 1 instruction cache."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.172,
+            0.504,
+            0.319,
+            0.52
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(1) Read operation"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 5,
+          "bbox": [
+            0.202,
+            0.522,
+            0.301,
+            0.538
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(a) Read hit"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.259,
+            0.55,
+            0.729,
+            0.566
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.26,
+            0.578,
+            0.532,
+            0.595
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "bus_lv1_lv2_req_lv2 is asserted."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.26,
+            0.606,
+            0.816,
+            0.64
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If bus_lv1_lv2_gnt_lv2 is raised, after certain delay the data is loaded in data_bus_lv1_lv2, data_in_bus_lv1_lv2 is asserted."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.26,
+            0.652,
+            0.696,
+            0.669
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "wait lv2_rd to drop, then deassert data_in_bus_lv1_lv2."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 10,
+          "bbox": [
+            0.202,
+            0.68,
+            0.472,
+            0.696
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(b) Read miss no block replacement"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.26,
+            0.708,
+            0.73,
+            0.724
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.26,
+            0.736,
+            0.741,
+            0.753
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "mem_rd is asserted. Address is loaded in addr_bus_lv2_mem."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.26,
+            0.765,
+            0.812,
+            0.798
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "After certain delay, data_in_bus_lv2_mem is asserted. Data is loaded in data_bus_lv2_mem"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.26,
+            0.81,
+            0.668,
+            0.827
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "mem_rd is deasserted, go to step 2 of (a) and go on."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 15,
+          "bbox": [
+            0.202,
+            0.838,
+            0.486,
+            0.855
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(c) Read miss with block replacement"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.26,
+            0.865,
+            0.729,
+            0.883
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 17,
+          "bbox": [
+            0.144,
+            0.923,
+            0.319,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 18,
+          "bbox": [
+            0.793,
+            0.924,
+            0.855,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 17,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.063
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 1,
+          "bbox": [
+            0.26,
+            0.092,
+            0.764,
+            0.126
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "mem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.26,
+            0.137,
+            0.697,
+            0.154
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "wait mem_wr_done to rise, then mem_wr is deasserted."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.261,
+            0.166,
+            0.505,
+            0.183
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "go to step 2 of (b) and go on."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.141,
+            0.193,
+            0.854,
+            0.245
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "In read operation, if cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed. If cp_in_cache is low, the level 2 cache will follow the above precedures."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.172,
+            0.255,
+            0.323,
+            0.272
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(2) Write operation"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.201,
+            0.281,
+            0.304,
+            0.299
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(d) Write hit"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.259,
+            0.31,
+            0.829,
+            0.344
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.26,
+            0.356,
+            0.618,
+            0.373
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "After certain delay, lv2_wr_done is asserted."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.26,
+            0.384,
+            0.663,
+            0.401
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "If lv2_wr is deasserted, lv2_wr_done is deasserted."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.201,
+            0.412,
+            0.476,
+            0.429
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(e) Write miss no block replacement"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.26,
+            0.44,
+            0.829,
+            0.474
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.26,
+            0.485,
+            0.741,
+            0.503
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "mem_rd is asserted. Address is loaded in addr_bus_lv2_mem."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.26,
+            0.515,
+            0.814,
+            0.548
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "After certain delay, data_in_bus_lv2_mem is asserted. Data is loaded in data_bus_lv2_mem"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.26,
+            0.56,
+            0.669,
+            0.577
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "mem_rd is deasserted, go to step 2 of (d) and go on."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 15,
+          "bbox": [
+            0.201,
+            0.587,
+            0.49,
+            0.604
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(f) Write miss with block replacement"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.26,
+            0.615,
+            0.829,
+            0.649
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.26,
+            0.661,
+            0.764,
+            0.695
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "mem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.26,
+            0.707,
+            0.696,
+            0.724
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "wait mem_wr_done to rise, then mem_wr is deasserted."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 19,
+          "bbox": [
+            0.261,
+            0.736,
+            0.504,
+            0.753
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "go to step 2 of (e) and go on."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 20,
+          "bbox": [
+            0.142,
+            0.79,
+            0.397,
+            0.81
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "3.4. Timing Specifications"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 21,
+          "bbox": [
+            0.141,
+            0.838,
+            0.856,
+            0.907
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Note: “Arbiter delay” and “memory delay” in below diagrams are not drawn to scale. The number of cycles after which the arbiter will grant the processor depends how many concurrent requests are present and their priority. The memory delay is not specified and depends on your implementation."
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 22,
+          "bbox": [
+            0.143,
+            0.923,
+            0.32,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 23,
+          "bbox": [
+            0.793,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 18,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.73,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 1,
+          "bbox": [
+            0.144,
+            0.119,
+            0.854,
+            0.323
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 1,
+              "bbox": [
+                0.144,
+                0.119,
+                0.854,
+                0.323
+              ],
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 3,
+          "bbox": [
+            0.152,
+            0.364,
+            0.739,
+            0.519
+          ],
+          "content": [
+            {
+              "type": "image_caption",
+              "index": 2,
+              "bbox": [
+                0.393,
+                0.337,
+                0.607,
+                0.352
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 3-4: read level 2 cache hit"
+                }
+              ]
+            },
+            {
+              "type": "image_body",
+              "index": 3,
+              "bbox": [
+                0.152,
+                0.364,
+                0.739,
+                0.519
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 4,
+              "bbox": [
+                0.391,
+                0.53,
+                0.609,
+                0.545
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 3-5: write level 2 cache hit"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 5,
+          "bbox": [
+            0.146,
+            0.568,
+            0.854,
+            0.687
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 5,
+              "bbox": [
+                0.146,
+                0.568,
+                0.854,
+                0.687
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 6,
+              "bbox": [
+                0.399,
+                0.699,
+                0.6,
+                0.714
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 3-6: read from memory"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 7,
+          "bbox": [
+            0.146,
+            0.736,
+            0.856,
+            0.854
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 7,
+              "bbox": [
+                0.146,
+                0.736,
+                0.856,
+                0.854
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 8,
+              "bbox": [
+                0.407,
+                0.866,
+                0.592,
+                0.88
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 3-7: write to memory"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 9,
+          "bbox": [
+            0.144,
+            0.924,
+            0.32,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 10,
+          "bbox": [
+            0.793,
+            0.924,
+            0.856,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 19"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 19,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.271,
+            0.045,
+            0.729,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.141,
+            0.092,
+            0.618,
+            0.115
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "4 APPENDIX: ARBITER SCHEME"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.142,
+            0.147,
+            0.351,
+            0.165
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "4.1 General Description"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.141,
+            0.169,
+            0.848,
+            0.239
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "An arbiter is a device used in a system to decide, for each cycle, which CPU will be allowed to access that bus. Given only one request, an arbiter promptly permits the corresponding action, delaying any second request until the first action is completed. When an arbiter gets two requests or more at once, it must decide which request to grant first."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.141,
+            0.266,
+            0.854,
+            0.371
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "NOTE: Arbiter design is not a part of cache design but the verification environment. We provided a sample arbiter with “least recently served” round robin scheme, which is explained in the following sections. You are allowed to use your own arbiter design as long as it satisfies the cache timing specifications. Since complex arbiter scheme improves fairness but could make debugging hard, you may want to choose different schemes for different tests or even manually give grant signals."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 5,
+          "bbox": [
+            0.142,
+            0.409,
+            0.372,
+            0.427
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "4.2 Algorithm Description"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.142,
+            0.428,
+            0.632,
+            0.445
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The communication is on the 2 side: processor side and snoop side."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 7,
+          "bbox": [
+            0.142,
+            0.455,
+            0.303,
+            0.472
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "4.2.1 Processor Side"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 8,
+          "bbox": [
+            0.143,
+            0.483,
+            0.207,
+            0.5
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Case 1:"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.142,
+            0.51,
+            0.83,
+            0.545
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "One request is raised: When only one request is raised, it will be served on the following clock edge and priority queue will be updated. See Figure 22."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 10,
+          "bbox": [
+            0.143,
+            0.555,
+            0.206,
+            0.572
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Case 2:"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.141,
+            0.582,
+            0.848,
+            0.651
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "More than one request are raised: The requests will be observed. Least recently served process will be granted the access first. Accordingly, Pointer denoting the head will be moved to the next element in the queue and tail pointer will now point to the number of processor whose request is served. See Figure 23."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.142,
+            0.661,
+            0.838,
+            0.695
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Assumption: Queue is already filled in the order. Depends on the requests raised, Least recently served request will be served."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 13,
+          "bbox": [
+            0.146,
+            0.703,
+            0.853,
+            0.761
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 13,
+              "bbox": [
+                0.146,
+                0.703,
+                0.853,
+                0.761
+              ],
+              "content": "<table><tr><td>Cache0</td><td>Cache1</td><td>Cache2</td><td>Cache3</td><td></td><td></td><td></td></tr><tr><td>H↑</td><td colspan=\"3\"><img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCABBAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD79/4hcf8AghR/0Yz/AOZN8T//ACzr4/8A+C1P/BM7/g34/wCCSH7KVr8bbz/gn9ba94o13xJaaV4U8Lz/ABT8UJ9vPmLJeSErqe5UjtllO/oJHhU/fr9vyQBknAHU1/H9/wAHG/8AwU0P/BSL/goXrM/gXxB9r+G/w183w34CEMu6G7CSf6XqK9j9omXKsOsMVvnkGgD93/g9/wAG5P8Awb2/Hj4UeGvjZ8MP2NE1Lw54t0K11fQ7+P4m+J8T2txEssTY/tPg7WGR1ByDyK6P/iFx/wCCFH/RjP8A5k3xP/8ALOvlf/gzc/4KIf8AC4f2ZfEv/BPn4ga75mv/AAwmbV/ByzyZefQbqbMsS55It7tzknot7EoGFr9p6APgD/iFx/4IUf8ARjP/AJk3xP8A/LOj/iFx/wCCFH/RjP8A5k3xP/8ALOvv+vhX4S/8EGf2HL74mfFP9oH9rn9nLwf8RfG/xH+JWsa8b/XYXvobLT5p2NpbRxygIjCIKzkLku7DcwC0AZX/ABC4/wDBCj/oxn/zJvif/wCWdH/ELj/wQo/6MZ/8yb4n/wDlnXwN/wAGxX/BOX9hX9rn4aftDH9pb9ljwb4yfQvi1Jpuiz61pKyS2Fp5THyYZBho1zyNpGO1frd/wTM/YS0X/gnT8EPEf7OfgpoV8KD4jaxq/gy1ju5Jns9Lu3SWK3kaQBi8bb06tlVUliSaAPWf2hfhCfj/APA3xZ8ED8QNc8Kx+LdBudJuPEPhmWKPULKKdDHI9u8sciJJsZgHKkrnIwQCP5vv+C8P/BuN+y7/AMEs/wBlHwt8fPgX8cvH2var4h+KGn+F20/xW1lJAsNzZ305kX7PBE28NapjJIwW4zgj+nKvyd/4O8B/aP7GXwL8Mdft/wC05oPy+uNO1RP/AGpQBr/8E9/+DXf4Tf8ABN39rnwx+1v8Df2z/HlxqGgNPDeaLqmj2Zt9Us54mimtpjHtO0hgwODtdEYDKiv1LoooAKST/Vt/umlrm/ixo3xV1/wPeaT8GPHeh+G9fmXba6x4i8MzavbQAggk20V5aM7dCD5oAxyDQB+Sv/Bn9/yTX9pv/stz/wDol6/Y6vgH/gj/AP8ABGn48f8ABJrXvGVvYftv6B4/8M+PtdTWPEekX3wil0+7W7VXBe2uU1iRYt2/5g8Mg+UY28mvv6gAr8nv+DrT/iY/D39lfwv1+3/tO6N8vriKVP8A2pX6w1+T3/BzuP7R+Jf7EXhfr9v/AGndL+X1xNbJ/wC1KAP1hooooAKKKKACiiigAr8n/wDg47/4mP7a3/BO7wyeRfftO2BK+y6jo6n/ANGV+sFfk/8A8HA4+3f8FRP+Cauh9fM+PF3dY/64X/h9s/rQB+sFFFFABRRRQAUUUUAFflB/wXo/5S9f8E0/+yta1/6VeH6KKAP1fooooAKKKKACiiigD//Z\"/></td><td colspan=\"3\"></td></tr></table>"
+            },
+            {
+              "type": "table_caption",
+              "index": 14,
+              "bbox": [
+                0.409,
+                0.762,
+                0.588,
+                0.776
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 4-1:Pre-filled Queue"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 15,
+          "bbox": [
+            0.144,
+            0.813,
+            0.854,
+            0.858
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 15,
+              "bbox": [
+                0.144,
+                0.813,
+                0.854,
+                0.858
+              ],
+              "content": "<table><tr><td colspan=2>Cache1</td><td>Cache2</td><td>Cache3</td><td colspan=2>Cache0</td><td></td><td></td><td></td></tr><tr><td>H↑</td><td colspan=4>T↑</td><td colspan=4></td></tr></table>"
+            },
+            {
+              "type": "table_caption",
+              "index": 16,
+              "bbox": [
+                0.404,
+                0.863,
+                0.648,
+                0.878
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 4-2: Request raised by Cache0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 17,
+          "bbox": [
+            0.144,
+            0.923,
+            0.319,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 18,
+          "bbox": [
+            0.793,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 20,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.271,
+            0.045,
+            0.729,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "index": 1,
+          "bbox": [
+            0.145,
+            0.089,
+            0.854,
+            0.143
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 1,
+              "bbox": [
+                0.145,
+                0.089,
+                0.854,
+                0.143
+              ],
+              "content": "<table><tr><td colspan=2>Cache1</td><td>Cache0</td><td>Cache2</td><td>Cache3</td><td></td><td></td><td></td></tr><tr><td>H</td><td colspan=7>↑T</td></tr></table>"
+            },
+            {
+              "type": "table_caption",
+              "index": 2,
+              "bbox": [
+                0.37,
+                0.148,
+                0.692,
+                0.163
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 4-3: Request raised by Cache2 and Cache3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 3,
+          "bbox": [
+            0.142,
+            0.203,
+            0.276,
+            0.22
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "4.2.2 Snoop Side"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.141,
+            0.232,
+            0.855,
+            0.307
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "On the snoop side, access will be granted only if at least 1 processor side request is granted. No snoop side request is granted, if no processor side request is granted beforehand. At a time only one request will be granted based on a fixed priority: cache0 > cache1 > cache2 > cache3 > level 2."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 5,
+          "bbox": [
+            0.142,
+            0.337,
+            0.445,
+            0.355
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "4.3 Structures and Implementation"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.141,
+            0.357,
+            0.855,
+            0.434
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "In the structure of arbiter, top module is arbiter logic, which will control the assertion and de-assertion of grant signals. It contains the sub-modules as FIFO, Processor Side Logic and Snoop Side Logic. FIFO is nothing but the queue which is used for Processor side logic as mentioned in above section 4.2. This structure is shown in Figure X given below:"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "index": 7,
+          "bbox": [
+            0.295,
+            0.443,
+            0.703,
+            0.688
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 7,
+              "bbox": [
+                0.295,
+                0.443,
+                0.703,
+                0.688
+              ],
+              "content": ""
+            },
+            {
+              "type": "image_caption",
+              "index": 8,
+              "bbox": [
+                0.464,
+                0.705,
+                0.536,
+                0.719
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 4-4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 9,
+          "bbox": [
+            0.144,
+            0.923,
+            0.319,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 10,
+          "bbox": [
+            0.793,
+            0.924,
+            0.854,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 21,
+      "blocks": [
+        {
+          "type": "header",
+          "index": 0,
+          "bbox": [
+            0.27,
+            0.045,
+            0.729,
+            0.062
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "CSCE 689-700: Advanced Hardware Design Verification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.142,
+            0.114,
+            0.37,
+            0.133
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "4.4 Timing Specifications"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "table",
+          "index": 2,
+          "bbox": [
+            0.149,
+            0.177,
+            0.825,
+            0.367
+          ],
+          "content": [
+            {
+              "type": "table_body",
+              "index": 2,
+              "bbox": [
+                0.149,
+                0.177,
+                0.825,
+                0.367
+              ],
+              "content": "<table><tr><td>clk</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_req_proc[0]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_req_proc[1]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_gnt_proc[0]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_gnt_proc[1]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_req_snoop[2]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_gnt_snoop[2]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"3\"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>"
+            },
+            {
+              "type": "table_caption",
+              "index": 3,
+              "bbox": [
+                0.464,
+                0.371,
+                0.536,
+                0.385
+              ],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "Figure 4-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "index": 4,
+          "bbox": [
+            0.144,
+            0.923,
+            0.32,
+            0.939
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Texas A&M University"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 5,
+          "bbox": [
+            0.793,
+            0.924,
+            0.856,
+            0.94
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Page 22"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "is_full_document": true,
+  "schema": "docvortex.middle",
+  "schema_version": "2.0"
+}

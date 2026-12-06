@@ -1,0 +1,9 @@
+state_id,fsm,name,description,encoding,source,attrs,confidence,flag_reason
+ST_PROC_M,proc,Modified,,,sec2.1.2/p3/fig2-1,letter=M,unreviewed,name wording from figure labels and sec2.1.2 text; one row per FSM per FORMATS; confirm
+ST_PROC_E,proc,Exclusive,,,sec2.1.2/p3/fig2-1,letter=E,unreviewed,name wording from figure labels and sec2.1.2 text; one row per FSM per FORMATS; confirm
+ST_PROC_S,proc,Shared,,,sec2.1.2/p3/fig2-1,letter=S,unreviewed,name wording from figure labels and sec2.1.2 text; one row per FSM per FORMATS; confirm
+ST_PROC_I,proc,Invalid,,,sec2.1.2/p3/fig2-1,letter=I,unreviewed,name wording from figure labels and sec2.1.2 text; one row per FSM per FORMATS; confirm
+ST_SNOOP_M,snoop,Modified,,,sec2.1.2/p3/fig2-1,letter=M,unreviewed,name wording from figure labels and sec2.1.2 text; one row per FSM per FORMATS; confirm
+ST_SNOOP_E,snoop,Exclusive,,,sec2.1.2/p3/fig2-1,letter=E,unreviewed,name wording from figure labels and sec2.1.2 text; one row per FSM per FORMATS; confirm
+ST_SNOOP_S,snoop,Shared,,,sec2.1.2/p3/fig2-1,letter=S,unreviewed,name wording from figure labels and sec2.1.2 text; one row per FSM per FORMATS; confirm
+ST_SNOOP_I,snoop,Invalid,,,sec2.1.2/p3/fig2-1,letter=I,unreviewed,name wording from figure labels and sec2.1.2 text; one row per FSM per FORMATS; confirm

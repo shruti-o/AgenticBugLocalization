@@ -1,0 +1,100 @@
+{
+  "model": "protected.Claude Opus 4.1",
+  "prompt": "You are extracting information from one chapter of a hardware specification.\nUse ONLY the text below. Do not use outside knowledge of caches or MESI. Copy wording exactly as written.\nTreat every part of the chapter equally; do not skip parts or give some parts more detail than others.\nImages appear as [IMAGE] and are not visible to you; do not describe or guess their content.\nReturn ONLY a JSON object.\n\nChapter text:\n## 3 Level 2 Cache Design\n\n## 3.1. General Description\n\nThe level 2 cache is the second level data storage shared by all 4 level 1 caches and interacts directly with the memory. It is a unified cache which does not distinguish instructions from data. The size of level 2 cache is 8 MB. It is an 8-way set associative cache and implements pseudo-LRU replacement policy.\n\n## 3.2. Algorithm Description\n\n## Pseudo-LRU Algorithm\n\nThe cache_controller_lv2 will also follow a pseudo-LRU algorithm. Although it is an 8-way associativity scheme instead of the 4-way in level 1 cache, the main idea is the same. The LRU state - replacement relation and next state transition are shown in table 3-1.\n\n| state | replacement |\n| --- | --- |\n| 00x0xxx | line 0 |\n| 00x1xxx | line 1 |\n| 01xx0xx | line 2 |\n| 01xx1xx | line 3 |\n| 1x0xx0x | line 4 |\n| 1x0xx1x | line 5 |\n| 1x1xxx0 | line 6 |\n| 1x1xxx1 | line 7 |\n\nTable 1-1\n\n| refer to | next state |\n| --- | --- |\n| line 0 | 11-1--- |\n| line 1 | 11-0--- |\n| line 2 | 10--1-- |\n| line 3 | 10--0-- |\n| line 4 | 0-1--1- |\n| line 5 | 0-1--0- |\n| line 6 | 0-0---1 |\n| line 7 | 0-0---0 |\n\n## 3.3. Structures and Implementation\n\nThe top level module of level 2 cache is cache_wrapper_lv2. It is comprised of two blocks: cache_controller_lv2 and cache_block_lv2. The cache_controller_lv2 has a similar structure to cache_controller_lv1_il. There is only one LRU block and no MESI block. The cache_block_lv2 is also similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed. The main functional difference is that cache_block_lv2 allows write operation but cache_block_lv1_il does not. The structure of cache_block_lv2 is shown in Figure xxx.\n\n![]([IMAGE])\n\nFigure 3-1\n\n![]([IMAGE])\n\nFigure 3-2\n\n![]([IMAGE])\n\nFigure 3-3\n\nHere we only introduce the behavior of the main_func_lv2 block because all other blocks have the same functions as their counterparts in level 1 instruction cache.\n\n## (1) Read operation\n\n## (a) Read hit\n\nlevel 1 raises lv2_rd and loads address in addr_bus_lv1_lv2.\n\nbus_lv1_lv2_req_lv2 is asserted.\n\nIf bus_lv1_lv2_gnt_lv2 is raised, after certain delay the data is loaded in data_bus_lv1_lv2, data_in_bus_lv1_lv2 is asserted.\n\nwait lv2_rd to drop, then deassert data_in_bus_lv1_lv2.\n\n## (b) Read miss no block replacement\n\nlevel 1 raises lv2_rd and loads address in addr_bus_lv1_lv2.\n\nmem_rd is asserted. Address is loaded in addr_bus_lv2_mem.\n\nAfter certain delay, data_in_bus_lv2_mem is asserted. Data is loaded in data_bus_lv2_mem\n\nmem_rd is deasserted, go to step 2 of (a) and go on.\n\n## (c) Read miss with block replacement\n\nlevel 1 raises lv2_rd and loads address in addr_bus_lv1_lv2.\n\nmem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem.\n\nwait mem_wr_done to rise, then mem_wr is deasserted.\n\ngo to step 2 of (b) and go on.\n\nIn read operation, if cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed. If cp_in_cache is low, the level 2 cache will follow the above precedures.\n\n(2) Write operation\n\n(d) Write hit\n\nlevel 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\n\nAfter certain delay, lv2_wr_done is asserted.\n\nIf lv2_wr is deasserted, lv2_wr_done is deasserted.\n\n(e) Write miss no block replacement\n\nlevel 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\n\nmem_rd is asserted. Address is loaded in addr_bus_lv2_mem.\n\nAfter certain delay, data_in_bus_lv2_mem is asserted. Data is loaded in data_bus_lv2_mem\n\nmem_rd is deasserted, go to step 2 of (d) and go on.\n\n## (f) Write miss with block replacement\n\nlevel 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\n\nmem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem.\n\nwait mem_wr_done to rise, then mem_wr is deasserted.\n\ngo to step 2 of (e) and go on.\n\n## 3.4. Timing Specifications\n\nNote: \u201cArbiter delay\u201d and \u201cmemory delay\u201d in below diagrams are not drawn to scale. The number of cycles after which the arbiter will grant the processor depends how many concurrent requests are present and their priority. The memory delay is not specified and depends on your implementation.\n\n![]([IMAGE])\n\nFigure 3-4: read level 2 cache hit\n\n![]([IMAGE])\n\nFigure 3-5: write level 2 cache hit\n\n![]([IMAGE])\n\nFigure 3-6: read from memory\n\n![]([IMAGE])\n\nFigure 3-7: write to memory\n\n\n\nTask: list every term, signal name, message name or abbreviation that this text itself defines or explains.\nReturn {\"items\": [{\"term\": \"...\", \"definition\": \"the spec's own words, copied exactly\", \"aliases\": [\"other names the spec itself states\"], \"section\": \"number on the nearest heading above it, as printed, or empty\", \"uncertain\": \"\" or a short reason}]}",
+  "raw_text": "{\"items\": [\n{\"term\": \"level 2 cache\", \"definition\": \"the second level data storage shared by all 4 level 1 caches and interacts directly with the memory\", \"aliases\": [], \"section\": \"3.1\", \"uncertain\": \"\"},\n{\"term\": \"unified cache\", \"definition\": \"does not distinguish instructions from data\", \"aliases\": [], \"section\": \"3.1\", \"uncertain\": \"\"},\n{\"term\": \"cache_wrapper_lv2\", \"definition\": \"top level module of level 2 cache\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"cache_controller_lv2\", \"definition\": \"will also follow a pseudo-LRU algorithm\", \"aliases\": [], \"section\": \"3.2\", \"uncertain\": \"\"},\n{\"term\": \"cache_block_lv2\", \"definition\": \"similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"main_func_lv2 block\", \"definition\": \"all other blocks have the same functions as their counterparts in level 1 instruction cache\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Read hit\", \"definition\": \"level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Read miss no block replacement\", \"definition\": \"level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Read miss with block replacement\", \"definition\": \"level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Write hit\", \"definition\": \"level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Write miss no block replacement\", \"definition\": \"level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Write miss with block replacement\", \"definition\": \"level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"cp_in_cache\", \"definition\": \"if cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"}\n]}",
+  "parsed": {
+    "items": [
+      {
+        "term": "level 2 cache",
+        "definition": "the second level data storage shared by all 4 level 1 caches and interacts directly with the memory",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": ""
+      },
+      {
+        "term": "unified cache",
+        "definition": "does not distinguish instructions from data",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_wrapper_lv2",
+        "definition": "top level module of level 2 cache",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_controller_lv2",
+        "definition": "will also follow a pseudo-LRU algorithm",
+        "aliases": [],
+        "section": "3.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_block_lv2",
+        "definition": "similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": ""
+      },
+      {
+        "term": "main_func_lv2 block",
+        "definition": "all other blocks have the same functions as their counterparts in level 1 instruction cache",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": ""
+      },
+      {
+        "term": "Read hit",
+        "definition": "level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": ""
+      },
+      {
+        "term": "Read miss no block replacement",
+        "definition": "level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": ""
+      },
+      {
+        "term": "Read miss with block replacement",
+        "definition": "level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": ""
+      },
+      {
+        "term": "Write hit",
+        "definition": "level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": ""
+      },
+      {
+        "term": "Write miss no block replacement",
+        "definition": "level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": ""
+      },
+      {
+        "term": "Write miss with block replacement",
+        "definition": "level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": ""
+      },
+      {
+        "term": "cp_in_cache",
+        "definition": "if cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": ""
+      }
+    ]
+  }
+}

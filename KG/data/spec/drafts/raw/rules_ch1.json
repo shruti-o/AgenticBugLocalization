@@ -1,0 +1,93 @@
+{
+  "model": "protected.Claude Opus 4.1",
+  "prompt": "You are extracting information from one chapter of a hardware specification.\nUse ONLY the text below. Do not use outside knowledge of caches or MESI. Copy wording exactly as written.\nTreat every part of the chapter equally; do not skip parts or give some parts more detail than others.\nImages appear as [IMAGE] and are not visible to you; do not describe or guess their content.\nReturn ONLY a JSON object.\n\nChapter text:\n# Multicore MESI Based Cache Design HAS\n\nVer. 2.5.2\n\n## 1. Introduction\n\nThe Design is targeted at developing a DUT comprising of L1 and L2 cache systems which can be utilized for undertaking functional verification. The DUT works in an environment which contains 4 processor stubs for each L1, a bus system to carry out transactions among L1 caches and also between L1 & L2, an arbiter to determine bus access, and a stub for main memory. The DUT implements functional aspects of L1 cache coherency protocols and hence may not contain performance upgrades/components. The basic block representation of the system is as shown below:\n\n![]([IMAGE])\n\nFigure 1-1\n\nThe basic design specifications are based on following\n\n1. 32 bit 4 core processor system\n\n2. L1 cache for each processor with Shared L2 memory.\n\n3. Communication between L1 & L2 and among L1s happens through system bus.\n\n4. The Grant/Access of the Bus is decided by an Arbiter\n\n5. Memory is a stub which is assumed to serve all its requests\n\n6. Physically Indexed Physically Tagged Cache system (PIPT) \u2013 no TLB\n\n7. Data and instruction caches are separated in L1. But L2 is a unified cache.\n\n8. N-way associative cache: 4-way in L1 and 8-way in L2.\n\n9. MESI based coherency protocol in L1.\n\n10. Pseudo LRU replacement policy.\n\n11. Write-back and write allocate scheme.\n\n12. No write buffers.\n\n\n\nTask: list every statement that sets a requirement, constraint, invariant, ordering, address mapping, replacement behavior, or reset/initialization assumption.\nReturn {\"items\": [{\"kind\": one of [\"invariant\", \"transition\", \"ordering\", \"address_map\", \"replacement\"], \"text\": \"the spec's sentence(s), copied exactly\", \"section\": \"number on the nearest heading above it, as printed, or empty\", \"uncertain\": \"\" or a short reason}]}",
+  "raw_text": "{\"items\": [\n{\"kind\": \"invariant\", \"text\": \"The DUT works in an environment which contains 4 processor stubs for each L1, a bus system to carry out transactions among L1 caches and also between L1 & L2, an arbiter to determine bus access, and a stub for main memory.\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"The DUT implements functional aspects of L1 cache coherency protocols and hence may not contain performance upgrades/components.\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"32 bit 4 core processor system\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"L1 cache for each processor with Shared L2 memory.\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Communication between L1 & L2 and among L1s happens through system bus.\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"The Grant/Access of the Bus is decided by an Arbiter\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Memory is a stub which is assumed to serve all its requests\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"address_map\", \"text\": \"Physically Indexed Physically Tagged Cache system (PIPT) \u2013 no TLB\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Data and instruction caches are separated in L1. But L2 is a unified cache.\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"N-way associative cache: 4-way in L1 and 8-way in L2.\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"MESI based coherency protocol in L1.\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"replacement\", \"text\": \"Pseudo LRU replacement policy.\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"transition\", \"text\": \"Write-back and write allocate scheme.\", \"section\": \"1. Introduction\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"No write buffers.\", \"section\": \"1. Introduction\", \"uncertain\": \"\"}\n]}",
+  "parsed": {
+    "items": [
+      {
+        "kind": "invariant",
+        "text": "The DUT works in an environment which contains 4 processor stubs for each L1, a bus system to carry out transactions among L1 caches and also between L1 & L2, an arbiter to determine bus access, and a stub for main memory.",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "The DUT implements functional aspects of L1 cache coherency protocols and hence may not contain performance upgrades/components.",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "32 bit 4 core processor system",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "L1 cache for each processor with Shared L2 memory.",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Communication between L1 & L2 and among L1s happens through system bus.",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "The Grant/Access of the Bus is decided by an Arbiter",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Memory is a stub which is assumed to serve all its requests",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "address_map",
+        "text": "Physically Indexed Physically Tagged Cache system (PIPT) \u2013 no TLB",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Data and instruction caches are separated in L1. But L2 is a unified cache.",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "N-way associative cache: 4-way in L1 and 8-way in L2.",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "MESI based coherency protocol in L1.",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "replacement",
+        "text": "Pseudo LRU replacement policy.",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "transition",
+        "text": "Write-back and write allocate scheme.",
+        "section": "1. Introduction",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "No write buffers.",
+        "section": "1. Introduction",
+        "uncertain": ""
+      }
+    ]
+  }
+}

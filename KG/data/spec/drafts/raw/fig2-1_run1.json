@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "prompt_version": "fig2-1-v1",
+    "model": "protected.Claude Opus 4.1",
+    "image": "data/spec/derived/mesi_spec_images/img_02.jpg",
+    "when": "2026-12-05T23:09:01.037394"
+  },
+  "prompt": "You are extracting a state-transition diagram from a hardware specification.\nThe image is Figure 2-1. Surrounding spec text:\n\nThe two components of the transition arrows are <For what the request is raised> / <what operation needs to be carried out>. Eg: bus_rdx / flush means When a bus_rdx request is raised for a cache data block from a Modified state, flush operation needs to be carried out along with MESI state change. Flush means writing back the Modified (dirty) block into lower memory. pr_wr \u2013 Processor Write Request; pr_rd - Processor Read Request, bus_rd \u2013 Request for read on bus ; bus_rdx \u2013 Request for read on bus with intention to modify. \u2018shared\u2019 is an additional signal used in this MESI implementation.\n\nRules:\n- Use ONLY the image and the text above. Do not use any knowledge of how MESI normally works.\n- Copy every label exactly as printed, including punctuation and underscores.\n- Every label on an arrow is its own item. An arrow with two labels gives two items.\n- Include self-loops (is_self_loop true, from_state = to_state).\n- Do not add arrows that are not drawn. If something is unreadable, write UNCLEAR and say why.\n\nReturn ONLY a JSON object with these keys:\n\"states\": list of state names/letters exactly as printed in the circles,\n\"arrows\": list of objects with keys:\n  \"from_state\", \"to_state\": state letter as printed, or UNCLEAR\n  \"event\": the label text before the \"/\", exactly as printed\n  \"after_slash\": the label text after the \"/\", exactly as printed (\"--\" if that is what is printed)\n  \"condition_text\": any parenthetical such as (shared), exactly as printed, else \"\"\n  \"is_self_loop\": true or false\n  \"line_style\": \"solid\" or \"dashed\" (what you see; no interpretation)\n  \"line_color\": the arrow/label color you see (no interpretation)\n  \"uncertain\": \"\" or a short reason you are unsure\n",
+  "raw_text": "Looking at the state diagram carefully:\n\n```json\n{\n  \"states\": [\"M\", \"E\", \"S\", \"I\"],\n  \"arrows\": [\n    {\n      \"from_state\": \"I\",\n      \"to_state\": \"M\",\n      \"event\": \"cpu_wr\",\n      \"after_slash\": \"bus_rdx\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": false,\n      \"line_style\": \"solid\",\n      \"line_color\": \"black\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"I\",\n      \"to_state\": \"E\",\n      \"event\": \"cpu_rd\",\n      \"after_slash\": \"bus_rd\",\n      \"condition_text\": \"(not shared)\",\n      \"is_self_loop\": false,\n      \"line_style\": \"solid\",\n      \"line_color\": \"red\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"I\",\n      \"to_state\": \"S\",\n      \"event\": \"cpu_rd\",\n      \"after_slash\": \"bus_rd\",\n      \"condition_text\": \"(shared)\",\n      \"is_self_loop\": false,\n      \"line_style\": \"solid\",\n      \"line_color\": \"black\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"I\",\n      \"to_state\": \"I\",\n      \"event\": \"cpu_rd\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": true,\n      \"line_style\": \"solid\",\n      \"line_color\": \"black\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"I\",\n      \"to_state\": \"I\",\n      \"event\": \"bus_rd\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": true,\n      \"line_style\": \"solid\",\n      \"line_color\": \"blue\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"S\",\n      \"to_state\": \"S\",\n      \"event\": \"cpu_rd\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": true,\n      \"line_style\": \"solid\",\n      \"line_color\": \"black\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"S\",\n      \"to_state\": \"S\",\n      \"event\": \"bus_rd\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": true,\n      \"line_style\": \"solid\",\n      \"line_color\": \"blue\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"S\",\n      \"to_state\": \"E\",\n      \"event\": \"cpu_wr\",\n      \"after_slash\": \"invalidate\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": false,\n      \"line_style\": \"solid\",\n      \"line_color\": \"black\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"S\",\n      \"to_state\": \"I\",\n      \"event\": \"invalidate\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": false,\n      \"line_style\": \"dashed\",\n      \"line_color\": \"blue\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"S\",\n      \"to_state\": \"I\",\n      \"event\": \"bus_rdx\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": false,\n      \"line_style\": \"dashed\",\n      \"line_color\": \"blue\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"E\",\n      \"to_state\": \"E\",\n      \"event\": \"cpu_rd\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": true,\n      \"line_style\": \"solid\",\n      \"line_color\": \"black\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"E\",\n      \"to_state\": \"M\",\n      \"event\": \"cpu_wr\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": false,\n      \"line_style\": \"solid\",\n      \"line_color\": \"red\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"E\",\n      \"to_state\": \"S\",\n      \"event\": \"bus_rd\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": false,\n      \"line_style\": \"dashed\",\n      \"line_color\": \"blue\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"M\",\n      \"to_state\": \"M\",\n      \"event\": \"cpu_rd\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": true,\n      \"line_style\": \"solid\",\n      \"line_color\": \"black\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"M\",\n      \"to_state\": \"E\",\n      \"event\": \"cpu_wr\",\n      \"after_slash\": \"invalidate\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": false,\n      \"line_style\": \"solid\",\n      \"line_color\": \"black\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"M\",\n      \"to_state\": \"S\",\n      \"event\": \"bus_rd\",\n      \"after_slash\": \"flush\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": false,\n      \"line_style\": \"dashed\",\n      \"line_color\": \"blue\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"M\",\n      \"to_state\": \"I\",\n      \"event\": \"invalidate\",\n      \"after_slash\": \"--\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": false,\n      \"line_style\": \"dashed\",\n      \"line_color\": \"blue\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"from_state\": \"M\",\n      \"to_state\": \"I\",\n      \"event\": \"bus_rdx\",\n      \"after_slash\": \"flush\",\n      \"condition_text\": \"\",\n      \"is_self_loop\": false,\n      \"line_style\": \"dashed\",\n      \"line_color\": \"blue\",\n      \"uncertain\": \"\"\n    }\n  ]\n}\n```",
+  "parsed": {
+    "states": [
+      "M",
+      "E",
+      "S",
+      "I"
+    ],
+    "arrows": [
+      {
+        "from_state": "I",
+        "to_state": "M",
+        "event": "cpu_wr",
+        "after_slash": "bus_rdx",
+        "condition_text": "",
+        "is_self_loop": false,
+        "line_style": "solid",
+        "line_color": "black",
+        "uncertain": ""
+      },
+      {
+        "from_state": "I",
+        "to_state": "E",
+        "event": "cpu_rd",
+        "after_slash": "bus_rd",
+        "condition_text": "(not shared)",
+        "is_self_loop": false,
+        "line_style": "solid",
+        "line_color": "red",
+        "uncertain": ""
+      },
+      {
+        "from_state": "I",
+        "to_state": "S",
+        "event": "cpu_rd",
+        "after_slash": "bus_rd",
+        "condition_text": "(shared)",
+        "is_self_loop": false,
+        "line_style": "solid",
+        "line_color": "black",
+        "uncertain": ""
+      },
+      {
+        "from_state": "I",
+        "to_state": "I",
+        "event": "cpu_rd",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": true,
+        "line_style": "solid",
+        "line_color": "black",
+        "uncertain": ""
+      },
+      {
+        "from_state": "I",
+        "to_state": "I",
+        "event": "bus_rd",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": true,
+        "line_style": "solid",
+        "line_color": "blue",
+        "uncertain": ""
+      },
+      {
+        "from_state": "S",
+        "to_state": "S",
+        "event": "cpu_rd",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": true,
+        "line_style": "solid",
+        "line_color": "black",
+        "uncertain": ""
+      },
+      {
+        "from_state": "S",
+        "to_state": "S",
+        "event": "bus_rd",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": true,
+        "line_style": "solid",
+        "line_color": "blue",
+        "uncertain": ""
+      },
+      {
+        "from_state": "S",
+        "to_state": "E",
+        "event": "cpu_wr",
+        "after_slash": "invalidate",
+        "condition_text": "",
+        "is_self_loop": false,
+        "line_style": "solid",
+        "line_color": "black",
+        "uncertain": ""
+      },
+      {
+        "from_state": "S",
+        "to_state": "I",
+        "event": "invalidate",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": false,
+        "line_style": "dashed",
+        "line_color": "blue",
+        "uncertain": ""
+      },
+      {
+        "from_state": "S",
+        "to_state": "I",
+        "event": "bus_rdx",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": false,
+        "line_style": "dashed",
+        "line_color": "blue",
+        "uncertain": ""
+      },
+      {
+        "from_state": "E",
+        "to_state": "E",
+        "event": "cpu_rd",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": true,
+        "line_style": "solid",
+        "line_color": "black",
+        "uncertain": ""
+      },
+      {
+        "from_state": "E",
+        "to_state": "M",
+        "event": "cpu_wr",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": false,
+        "line_style": "solid",
+        "line_color": "red",
+        "uncertain": ""
+      },
+      {
+        "from_state": "E",
+        "to_state": "S",
+        "event": "bus_rd",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": false,
+        "line_style": "dashed",
+        "line_color": "blue",
+        "uncertain": ""
+      },
+      {
+        "from_state": "M",
+        "to_state": "M",
+        "event": "cpu_rd",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": true,
+        "line_style": "solid",
+        "line_color": "black",
+        "uncertain": ""
+      },
+      {
+        "from_state": "M",
+        "to_state": "E",
+        "event": "cpu_wr",
+        "after_slash": "invalidate",
+        "condition_text": "",
+        "is_self_loop": false,
+        "line_style": "solid",
+        "line_color": "black",
+        "uncertain": ""
+      },
+      {
+        "from_state": "M",
+        "to_state": "S",
+        "event": "bus_rd",
+        "after_slash": "flush",
+        "condition_text": "",
+        "is_self_loop": false,
+        "line_style": "dashed",
+        "line_color": "blue",
+        "uncertain": ""
+      },
+      {
+        "from_state": "M",
+        "to_state": "I",
+        "event": "invalidate",
+        "after_slash": "--",
+        "condition_text": "",
+        "is_self_loop": false,
+        "line_style": "dashed",
+        "line_color": "blue",
+        "uncertain": ""
+      },
+      {
+        "from_state": "M",
+        "to_state": "I",
+        "event": "bus_rdx",
+        "after_slash": "flush",
+        "condition_text": "",
+        "is_self_loop": false,
+        "line_style": "dashed",
+        "line_color": "blue",
+        "uncertain": ""
+      }
+    ]
+  }
+}

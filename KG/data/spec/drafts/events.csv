@@ -1,0 +1,6 @@
+event_id,fsm,name,kind,observes_message,signal,description,source,attrs,confidence,flag_reason
+EV_CPU_WR,UNCLEAR,cpu_wr,UNCLEAR,,,,sec2.1.2/p3/fig2-1,,unreviewed,fsm and kind not stated in the figure; assignment pending
+EV_CPU_RD,UNCLEAR,cpu_rd,UNCLEAR,,,,sec2.1.2/p3/fig2-1,,unreviewed,fsm and kind not stated in the figure; assignment pending
+EV_BUS_RD,UNCLEAR,bus_rd,UNCLEAR,,,,sec2.1.2/p3/fig2-1,,unreviewed,fsm and kind not stated in the figure; assignment pending
+EV_INVALIDATE,UNCLEAR,invalidate,UNCLEAR,,,,sec2.1.2/p3/fig2-1,,unreviewed,fsm and kind not stated in the figure; assignment pending
+EV_BUS_RDX,UNCLEAR,bus_rdx,UNCLEAR,,,,sec2.1.2/p3/fig2-1,,unreviewed,fsm and kind not stated in the figure; assignment pending

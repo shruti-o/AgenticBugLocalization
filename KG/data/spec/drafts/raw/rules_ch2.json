@@ -1,0 +1,231 @@
+{
+  "model": "protected.Claude Opus 4.1",
+  "prompt": "You are extracting information from one chapter of a hardware specification.\nUse ONLY the text below. Do not use outside knowledge of caches or MESI. Copy wording exactly as written.\nTreat every part of the chapter equally; do not skip parts or give some parts more detail than others.\nImages appear as [IMAGE] and are not visible to you; do not describe or guess their content.\nReturn ONLY a JSON object.\n\nChapter text:\n## 2. Level 1 Cache Design\n\n## 2.1. General Description\n\nThe level 1 caches are the first level data storage which interact directly with processors. There are 4 level 1 caches in the design. Each cache provides data service to one processor. All 4 caches have the same structure and function. Every cache has two parts: instruction level cache and data level cache. Both instruction and data level cache is a 256 KB 4-way set associative cache with pseudo-LRU replacement policy. Contents in each data level cache can be shared by all other data level caches and MESI protocol is used to ensure data coherency. Data stored in instruction level cache is not shared so no coherence protocol is needed. Data level and instruction level cache share one bus to communicate with the processor. Only one of the two levels responds to the processor at a time and which one responds depends on the address.\n\n## 2.1. Algorithm Description\n\n## 2.1.1 Pseudo-LRU Algorithm\n\nThe level 1 cache follows a pseudo-LRU algorithm. Each set has a state variable to record its status. The state variable indicates which line should be replaced when there is no free line. Every access to the set will change the state variable. The LRU state - replacement relation and next state transition are shown in table 2-1.\n\n<table><tbody><tr><td>state</td><td>replacement</td><td rowspan=\"5\"></td><td>refer to</td><td>next state</td></tr><tr><td>00x</td><td>line 0</td><td>line 0</td><td>11-</td></tr><tr><td>01x</td><td>line 1</td><td>line 1</td><td>10-</td></tr><tr><td>1x0</td><td>line 2</td><td>line 2</td><td>0-1</td></tr><tr><td>1x1</td><td>line 3</td><td>line 3</td><td>0-0</td></tr></tbody></table>\n\nTable 2-1 (\u2018x\u2019 means don\u2019t care, \u2018-\u2019 means unchanged)\n\n## 2.1.2 MESI protocol\n\nEach cache line has its own MESI state: Modified, Exclusive, Shared or Invalid. MESI state is updated according to the processor and bus operation. The MESI state transition diagram is shown in Fig. 2-1\n\n![]([IMAGE])\n\nFigure 2-1\n\nThe two components of the transition arrows are <For what the request is raised> / <what operation needs to be carried out>. Eg: bus_rdx / flush means When a bus_rdx request is raised for a cache data block from a Modified state, flush operation needs to be carried out along with MESI state change. Flush means writing back the Modified (dirty) block into lower memory. pr_wr \u2013 Processor Write Request; pr_rd - Processor Read Request, bus_rd \u2013 Request for read on bus ; bus_rdx \u2013 Request for read on bus with intention to modify. \u2018shared\u2019 is an additional signal used in this MESI implementation.\n\n## 2.2. Structures and Implementation\n\nThe top level module of level 1 cache is cache_lv1_multicore. It consists of 4 cache_lv1_unicore modules. Each unicore module is responsible for serving the requests of one processor. A cache_lv1_unicore module has data and instruction cache modules named cache_wrapper_lv1_dl and cache_wrapper_lv1_il. Data and instruction cache use different address segments. Any address less than 32\u2019h4000_000 is for instruction cache and the rest is for data cache. In cache_lv1_unicore level there are cmd_switch and req_switch to decide which cache wrapper should respond to the processor requests. The wrapper level the basic cache component consisting of a cache block and cache controller. So the cache_wrapper_lv1_dl has two sub modules: cache_controller_lv1_dl and cache_block_lv1_dl. Similarly, cache_wrapper_lv1_dl has two modules with the same names but has suffix _il.\n\nThe cache_controller_lv1_dl encompasses the FSMs of MESI and Pseudo LRU function, which are implemented in mesi_fsm_lv1 module and lru_block_lv1 module respectively.\n\nTo enable simultaneous servicing of both processor side requests and snoop side requests, mesi_fsm_lv1 is separated into proc and snoop parts. The proc\u2019s MESI FSM looks at cpu_rd and cpu_wr from processor along the current MESI state of the block. The next state of the MESI for the block is generated based on this FSM and communicated to cache_block_lv1_dl. The snoop\u2019s MESI looks at lv1 lv2 bus signals such as bus_rd and bus_rdx along with current snoop side MESI state. In addition, snoop also handles invalidation requests.\n\nUnlike MESI, pseudo LRU needs LRU state storage units for each set only. Hence, LRU state storage is incorporated inside the LRU block itself with register named lru_var. The LRU functionality has two parts: one to determine the replacement block based on current LRU state and another to update LRU state based on what block being accessed in a set.\n\nThe cache_controller_lv1_il has only LRU block. Since instruction cache does not share with others, MESI block is not needed.\n\nThe cache_block_lv1_dl consists of a main functional block \u201cmain_func_lv1_dl\u201d and other supporting modules. Supporting modules are divided into processor side and snoop side, indicated by \u201cproc\u201d and \u201csnoop\u201d in their names.\n\nThe cache storage \u201ccache_var\u201d and cache tag/MESI storage \u201ccache_proc_contr\u201d reside in main functional block. They are implemented based on below examples.\n\n| storage location | cache_var | set number | line number |\n| --- | --- | --- | --- |\n| [0] | Data | set 0 | line 0 |\n| [1] |  |  | line 1 |\n| [2] |  |  | line 2 |\n| [3] |  |  | line 3 |\n| [4] |  | set 1 | line 0 |\n| [5] |  |  | line 1 |\n| [6] |  |  | line 2 |\n| [7] |  |  | line 3 |\n| \u2026 |  | \u2026 | \u2026 |\n\n<table><tbody><tr><td>storage location</td><td colspan=\"2\">cache_proc_contr</td><td>set number</td><td>line number</td></tr><tr><td>[0]</td><td>Tag</td><td>MESI</td><td>set 0</td><td>line 0</td></tr><tr><td>[1]</td><td></td><td></td><td></td><td>line 1</td></tr><tr><td>[2]</td><td></td><td></td><td></td><td>line 2</td></tr><tr><td>[3]</td><td></td><td></td><td></td><td>line 3</td></tr><tr><td>[4]</td><td></td><td></td><td>set 1</td><td>line 0</td></tr><tr><td>[5]</td><td></td><td></td><td></td><td>line 1</td></tr><tr><td>[6]</td><td></td><td></td><td></td><td>line 2</td></tr><tr><td>[7]</td><td></td><td></td><td></td><td>line 3</td></tr><tr><td>\u2026</td><td></td><td></td><td>\u2026</td><td>\u2026</td></tr></tbody></table>\n\nTable 2-1\n\nThe actual storage structures Cache_var and Cache_proc_contr are initialied to Invalid state while bringing up the system and hence, the testbench may assume that cache is empty initially and proceed from there.\n\n## a) addr_segregator_<proc/snoop>\n\nThe addr_segregator_<proc/snoop> units separates index, tag and blk_offset details from the address and place them in index_<proc/snoop>, tag_<proc/snoop> and blk_offset_<proc/snoop>.\n\n## b) access_blk_<proc/snoop>_md\n\nOnce a request is raised and address is segregated into various components, access_blk_<proc/snoop>_md looks into all the cache lines of the particular cache set to determine if the data block is present in the cache or not. This functional block compares tag_<proc/snoop> with all the cache lines\u2019 tag to find if there is a match and confirms that MESI state of that line is not Invalid. To resemble hardware implementation and to support simultaneous comparison of all lines\u2019 details, a variable equivalent to the size of number of cache lines in a set is used (One hot usage). The variable is named access_blk_proc [] and one of its bit is assigned 1 if cache data block is present in that line number. For example, 4\u2019b1000 means line 3 is a hit.\n\n## c) blk_hit_<proc/snoop>_md\n\nThis block just looks at the access_blk_proc [] value and determines if the request is a hit in cache or not. If all bits of Access_blk_proc is \u20180\u2019 then it\u2019s not a hit else if any one of the bit is \u20181\u2019 then it is a hit. Accordingly, the signal block_hit_proc is asserted or deasserted.\n\n## d) free_block_md\n\nTo determine if there is any free block, each lines\u2019 MESI state is looked for Invalid state. If any line is Invalid, free_blk is updated with the line details (BLK1 / BLK2 / BLKL3 / BLK4 in 4-way set assoc.) and blk_free flag is also set if any free block is found.\n\nThe replacement blocks detail is provided by cache controller to cache block through lru_replacement_proc[] signal.\n\n## e) block_to_be_accessed_<proc/snoop>_md\n\nWith all these above inputs the blk_access_<proc/snoop> signal is updated in this block with details of the block which is determined to be accessed. For proc side, it is determined by first checking if blk is a hit or not (blk_hit_<proc/snoop>), if hit then based on access_blk_proc[] value blk_access_proc[] is updated, else if there is a free block (by checking blk_free flag) then free_blk value is chosen else if no free block is available then replacement needs to be done, which is given by the cache controller through lru_replacement_proc signal. For snoop side, it does not check blk_free and it does not need replacement. This blk_access_<proc/snoop> is then given to the main functional block for other operations.\n\n![]([IMAGE])\n\nFigure 2-2\n\n![]([IMAGE])\n\nFigure 2-3\n\n![]([IMAGE])\n\nFigure 2-4\n\n![]([IMAGE])\n\nFigure 2-5\n\n![]([IMAGE])\n\nFigure 2-6\n\n![]([IMAGE])\n\nFigure 2-7\n\n![]([IMAGE])\n\nFigure 2-8\n\nThe main functional block coordinates the overall functionality of the cache system. It is synchronous to clk signal, i.e. it computes the below mentioned functions only on positive edge of clock.\n\nBefore beginning the process the unit deasserts all the signals / flags.\n\n1. Processor Read Hit in L1 Cache\n\nIf the block is hit in the cache and its being only read then\n\nCache\u2019s data value is put in data_bus_cpu_lv1 of that processor and data_in_bus_cpu_lv1 is asserted\n\nbus_lv1_lv2_req_proc is deasserted\n\n## 2. Processor Read Miss\n\nIf the Block is not hit then the following possibilities can occur\n\n2.1 Free block available in the set\n\nBus access is been requested (bus_lv1_lv2_req_proc made high)\n\nWait till Access is granted (bus_lv1_lv2_gnt_proc to be made high by arbiter)\n\nOnce access granted, bus_rd and lv2_rd is raised\n\nAddress of the requested data block is put in addr_bus_lv1_lv2\n\nWait till level 2 cache / other cache provides the data; communicated by making data_in_bus_lv1_lv2 high. Level 2 cache / other caches put the data in data_bus_lv1_lv2.\n\nOnce data_in_bus_lv1_lv2 becomes high, cache_var [index_proc, blk_access_proc] is updated with value from data_bus_lv1_lv2; cache_proc_contr [index_proc, blk_access_proc] [MESI_range] is updated with updated_mesi_state from CC. Cache_proc_contr [index_proc, blk_access_proc] [Tag_range] is updated with tag_proc.\n\nAfter this operation, the block will automatically become block hit and previous mentioned Read Hit operation is carried out.\n\n## Snoop Side\n\nOn the snoop side of the caches with copies of the above requested block, following operations take place (The block is hit in other snooping cache).\n\nOther caches with copies understand that some cache is requesting for the copy with no intention to modify by looking at bus-rd signal (which was made high by above mentioned proc side process)\n\ncp_in_cache is asserted, telling level 2 to abort bus request.\n\nThe bus access is requested at snoop side (bus_lv1_lv2_req_snoop)\n\nIf already data_in_bus_lv1_lv2 is asserted and own bus request is not granted, then bus_lv1_lv2_req_snoop is deasserted immediately\n\na) If the copy is in Shared/Exclusive state\n\nShared signal is made high\n\nData is put in data_bus_lv1_lv2\n\ndata_in_bus_lv1_lv2 is made high indicating data in bus\n\nCache_proc_contr [index_proc, blk_access_snoop] [MESI_range] is changed to updated_mesi_state_snoop (Shared state)\n\nbus_lv1_lv2_req_snoop is deasserted\n\n## b)If the copy is in Modified state\n\ndata_bus_lv1_lv2 is loaded with Data from Modified copy\n\nlv2_wr is asserted to make level 2 cache update its value\n\nWait for lv2_wr_done.\n\nShared_local is made high. Shared signal will be generated in the bus based on shared_local.\n\ndata_in_bus_lv1_lv2 is made high.\n\nCache_proc_contr [index_proc, blk_access_snoop] [MESI_range] is changed to updated_mesi_state_snoop\n\nbus_lv1_lv2_req_snoop is deasserted\n\nIf no other level 1 cache has a copy then level 2 cache provides the data. After these operations, the block will automatically become block hit and Processor Read Hit operation is carried out.\n\n## 2.2 Processor Read Miss with no free block, replacement needed.\n\na) If the replacement to be done is Shared/Exclusive then the cache_proc [Index, blk_access_proc] [MESI_range] is made Invalid.\n\nb) If the replacement is in Modified state then the following is carried out.\n\nbus_lv1_lv2_req_proc is already high (refer aforementioned steps)\n\nWhen bus_lv1_lv2_gnt_proc is made high, address of the replacement block is regenerated from its TAG (stored in cache_proc_contr) and Index_proc value and is put in addr_bus_lv1_lv2.\n\ndata_bus_lv1_lv2 is loaded with the dirty data.\n\nlv2_wr is made high asking level 2 cache to update its value.\n\nOnce lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid.\n\nThese set of operations will free that block and which in turn will trigger the free block operations explained above. Then once the above free block operation bring the data from level 2 cache or other level 1 caches it is seen as hit and Processor Read Hit operation is carried out.\n\n## 3 Processor Write request\n\nbus_lv1_lv2_req_proc is made high.\n\n## 3.1 Processor Write Hit in L1 Cache with Shared / Exclusive / Modified state\n\nWhen the block is hit, then following operations are carried out based on the block\u2019s MESI state:\n\nIf the cache data block is in Modified / Exclusive state then the following is carried out\n\nThe cache_var is updated with data_bus_cpu_lv1 value.\n\ncache_proc_contr [index_proc, blk_access_proc][MESI_range] value is updated with updated_mesi_proc value.\n\ncpu_wr_done is raised.\n\nbus_lv1_lv2_req_proc is made low\n\nIf the Cache data is in Shared condition then the following is carried out\n\nOnce bus_lv1_lv2_gnt_proc is high;\n\nAddress of the block to be invalidated is regenerated from its TAG (stored in cache_proc_contr) and index_proc value and is put in addr_bus_lv1_lv2 bus.\n\nSignal \u201cinvalidate\u201d is made high asking other level 1 caches to make their copy, if present, to be Invalid.\n\nWhen all such copies are invalidated, all_invalidation_done is made high.\n\nThe cache_var is then updated with data_bus_lv1_lv2 value.\n\ncache_proc_contr [index_proc, blk_access_proc][MESI] value is updated with updated_mesi_proc value.\n\ncpu_wr_done is raised.\n\nbus_lv1_lv2_req_proc is deasserted\n\nSnoop Side for invalidation request (when block is hit at snoop and invalidate is high)\n\ncache_proc_contr [index_snoop, blk_access_snoop][MESI_range] made Invalid.\n\nSignal invalidation_done is made high.\n\nSignal shared_local is also made high to indicate which all block had the copy in Shared state.\n\n## 3.2 Processor Write miss\n\nSimilar to Read Miss, Write Miss also has two possibilities which are free block/line available and free block/line not available.\n\n## (1) Free block available\n\nThe following operations are carried out at Proc side of the requesting cache.\n\nIf a free line is available. (Processor Write miss in L1 Cache with Shared / Exclusive\n\n## / Modified state)\n\nbus_lv1_lv2_req_proc is raised.\n\nWait till bus_lv1_lv2_gnt_proc to be made high by arbiter.\n\nOnce access granted, bus_rdx and lv2_rd is raised\n\nAddress of the requested data block is put in addr_bus_lv1_lv2.\n\nWait till level 2 cache provides the data. Communicated by making data_in_bus_lv1_lv2 high. ATTENTION: data will only be provided by level 2 cache in this case because other level 1 caches will first make their copies Invalid.\n\nOnce data_in_bus_lv1_lv2 becomes high, cache_var [index_proc, blk_access_proc] is updated with value from data_bus_lv1_lv2. cache_proc_contr [index_proc, blk_access_proc] [MESI_range] is updated with updated_mesi_proc. cache_proc_contr [index_proc, blk_access_proc] [Tag_range] is updated with tag_proc.\n\nAfter this operation, the block will automatically become block hit and previously mentioned Processor Write Hit operation is carried out.\n\n## Snoop Side\n\nOn the snoop side of the level 1 caches with copies following happens (The block is hit in other snooping cache)\n\ncp_in_cache is raised.\n\na) If Copy is in Shared State\n\nSignal shared_local is made high.\n\ncache_proc_contr [index_snoop, blk_access_snoop] [MESI_range] value is updated\n\n## b) If Copy is in Exclusive state\n\ncache_proc_contr [index_snoop, blk_access_snoop] [MESI_range] value is updated\n\n## c) If Copy is in Modified state\n\nbus_lv1_lv2_req_snoop is raised to ask for access to the bus.\n\nWait for bus_lv1_lv2_gnt_snoop to be high.\n\ndata_bus_lv1_lv2 is loaded with data from Modified copy.\n\nSignal lv2_wr is asserted to make level 2 cache update its value.\n\nWait for lv2_wr_done to be high.\n\ncache_proc_contr [index_snoop, blk_access_snoop] [MESI_range] value is updated\n\nbus_lv1_lv2_req_snoop is deasserted.\n\nOnly level 2 cache provides the data. It informs the requestor by making data_in_bus_lv1_lv2 high. After this operation, the block will become block hit and previous operation is carried out.\n\n## (2) Free block not available, replacement needed.\n\nIf the replacement to be done is Shared/Exclusive then the cache_proc [Index_proc, blk_access_proc][MESI_range] is made Invalid.\n\nIf the replacement is in Modified state then the following is carried out (as dirty replacement needs to be updated in level 2 cache).\n\nWhen bus_lv1_lv2_gnt_proc is made high, address of the replacement block is regenerated from its TAG (stored in cache_proc_contr) and Index_proc value and is put in addr_bus_lv1_lv2.\n\ndata_bus_lv1_lv2 is loaded with the dirty data.\n\nlv2_wr is made high asking level 2 cache to update its value.\n\nOnce lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid.\n\n## 2.3. Timing Specifications\n\nNote: \u201cArbiter delay\u201d in below diagrams is not drawn to scale, namely not necessarily 2 cycles. The number of cycles after which the arbiter will grant the processor depends how many concurrent requests are present and their priority.\n\n![]([IMAGE])\n\nFigure 2.9: read level 1 cache hit\n\n![]([IMAGE])\n\nFigure 2.10: write level 1 cache hit\n\n![]([IMAGE])\n\nFigure 2.11: bus read, snoop side has copy in Shared/Exclusive state.\n\n![]([IMAGE])\n\nFigure 2.12: bus read, snoop side has copy in Modified state\n\n\n\nTask: list every statement that sets a requirement, constraint, invariant, ordering, address mapping, replacement behavior, or reset/initialization assumption.\nReturn {\"items\": [{\"kind\": one of [\"invariant\", \"transition\", \"ordering\", \"address_map\", \"replacement\"], \"text\": \"the spec's sentence(s), copied exactly\", \"section\": \"number on the nearest heading above it, as printed, or empty\", \"uncertain\": \"\" or a short reason}]}",
+  "raw_text": "{\"items\": [\n{\"kind\": \"invariant\", \"text\": \"There are 4 level 1 caches in the design.\", \"section\": \"2.1\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Each cache provides data service to one processor.\", \"section\": \"2.1\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"All 4 caches have the same structure and function.\", \"section\": \"2.1\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Every cache has two parts: instruction level cache and data level cache.\", \"section\": \"2.1\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Both instruction and data level cache is a 256 KB 4-way set associative cache with pseudo-LRU replacement policy.\", \"section\": \"2.1\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Contents in each data level cache can be shared by all other data level caches and MESI protocol is used to ensure data coherency.\", \"section\": \"2.1\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Data stored in instruction level cache is not shared so no coherence protocol is needed.\", \"section\": \"2.1\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Data level and instruction level cache share one bus to communicate with the processor.\", \"section\": \"2.1\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Only one of the two levels responds to the processor at a time and which one responds depends on the address.\", \"section\": \"2.1\", \"uncertain\": \"\"},\n{\"kind\": \"replacement\", \"text\": \"The state variable indicates which line should be replaced when there is no free line.\", \"section\": \"2.1.1\", \"uncertain\": \"\"},\n{\"kind\": \"transition\", \"text\": \"Every access to the set will change the state variable.\", \"section\": \"2.1.1\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Each cache line has its own MESI state: Modified, Exclusive, Shared or Invalid.\", \"section\": \"2.1.2\", \"uncertain\": \"\"},\n{\"kind\": \"transition\", \"text\": \"MESI state is updated according to the processor and bus operation.\", \"section\": \"2.1.2\", \"uncertain\": \"\"},\n{\"kind\": \"transition\", \"text\": \"Flush means writing back the Modified (dirty) block into lower memory.\", \"section\": \"2.1.2\", \"uncertain\": \"\"},\n{\"kind\": \"address_map\", \"text\": \"Any address less than 32'h4000_000 is for instruction cache and the rest is for data cache.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"The actual storage structures Cache_var and Cache_proc_contr are initialied to Invalid state while bringing up the system and hence, the testbench may assume that cache is empty initially and proceed from there.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"To enable simultaneous servicing of both processor side requests and snoop side requests, mesi_fsm_lv1 is separated into proc and snoop parts.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Since instruction cache does not share with others, MESI block is not needed.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"The main functional block coordinates the overall functionality of the cache system. It is synchronous to clk signal, i.e. it computes the below mentioned functions only on positive edge of clock.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Before beginning the process the unit deasserts all the signals / flags.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Wait till Access is granted (bus_lv1_lv2_gnt_proc to be made high by arbiter)\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Wait till level 2 cache / other cache provides the data; communicated by making data_in_bus_lv1_lv2 high.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"transition\", \"text\": \"Once data_in_bus_lv1_lv2 becomes high, cache_var [index_proc, blk_access_proc] is updated with value from data_bus_lv1_lv2; cache_proc_contr [index_proc, blk_access_proc] [MESI_range] is updated with updated_mesi_state from CC. Cache_proc_contr [index_proc, blk_access_proc] [Tag_range] is updated with tag_proc.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"After this operation, the block will automatically become block hit and previous mentioned Read Hit operation is carried out.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"If already data_in_bus_lv1_lv2 is asserted and own bus request is not granted, then bus_lv1_lv2_req_snoop is deasserted immediately\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Wait for lv2_wr_done.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"If no other level 1 cache has a copy then level 2 cache provides the data.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"transition\", \"text\": \"a) If the replacement to be done is Shared/Exclusive then the cache_proc [Index, blk_access_proc] [MESI_range] is made Invalid.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Once lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"These set of operations will free that block and which in turn will trigger the free block operations explained above.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"When all such copies are invalidated, all_invalidation_done is made high.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Wait till level 2 cache provides the data. Communicated by making data_in_bus_lv1_lv2 high. ATTENTION: data will only be provided by level 2 cache in this case because other level 1 caches will first make their copies Invalid.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Wait for bus_lv1_lv2_gnt_snoop to be high.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Wait for lv2_wr_done to be high.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Only level 2 cache provides the data. It informs the requestor by making data_in_bus_lv1_lv2 high.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"transition\", \"text\": \"If the replacement to be done is Shared/Exclusive then the cache_proc [Index_proc, blk_access_proc][MESI_range] is made Invalid.\", \"section\": \"2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Once lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid.\", \"section\": \"2.2\", \"uncertain\": \"\"}\n]}",
+  "parsed": {
+    "items": [
+      {
+        "kind": "invariant",
+        "text": "There are 4 level 1 caches in the design.",
+        "section": "2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Each cache provides data service to one processor.",
+        "section": "2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "All 4 caches have the same structure and function.",
+        "section": "2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Every cache has two parts: instruction level cache and data level cache.",
+        "section": "2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Both instruction and data level cache is a 256 KB 4-way set associative cache with pseudo-LRU replacement policy.",
+        "section": "2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Contents in each data level cache can be shared by all other data level caches and MESI protocol is used to ensure data coherency.",
+        "section": "2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Data stored in instruction level cache is not shared so no coherence protocol is needed.",
+        "section": "2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Data level and instruction level cache share one bus to communicate with the processor.",
+        "section": "2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Only one of the two levels responds to the processor at a time and which one responds depends on the address.",
+        "section": "2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "replacement",
+        "text": "The state variable indicates which line should be replaced when there is no free line.",
+        "section": "2.1.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "transition",
+        "text": "Every access to the set will change the state variable.",
+        "section": "2.1.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Each cache line has its own MESI state: Modified, Exclusive, Shared or Invalid.",
+        "section": "2.1.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "transition",
+        "text": "MESI state is updated according to the processor and bus operation.",
+        "section": "2.1.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "transition",
+        "text": "Flush means writing back the Modified (dirty) block into lower memory.",
+        "section": "2.1.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "address_map",
+        "text": "Any address less than 32'h4000_000 is for instruction cache and the rest is for data cache.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "The actual storage structures Cache_var and Cache_proc_contr are initialied to Invalid state while bringing up the system and hence, the testbench may assume that cache is empty initially and proceed from there.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "To enable simultaneous servicing of both processor side requests and snoop side requests, mesi_fsm_lv1 is separated into proc and snoop parts.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Since instruction cache does not share with others, MESI block is not needed.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "The main functional block coordinates the overall functionality of the cache system. It is synchronous to clk signal, i.e. it computes the below mentioned functions only on positive edge of clock.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Before beginning the process the unit deasserts all the signals / flags.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Wait till Access is granted (bus_lv1_lv2_gnt_proc to be made high by arbiter)",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Wait till level 2 cache / other cache provides the data; communicated by making data_in_bus_lv1_lv2 high.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "transition",
+        "text": "Once data_in_bus_lv1_lv2 becomes high, cache_var [index_proc, blk_access_proc] is updated with value from data_bus_lv1_lv2; cache_proc_contr [index_proc, blk_access_proc] [MESI_range] is updated with updated_mesi_state from CC. Cache_proc_contr [index_proc, blk_access_proc] [Tag_range] is updated with tag_proc.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "After this operation, the block will automatically become block hit and previous mentioned Read Hit operation is carried out.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "If already data_in_bus_lv1_lv2 is asserted and own bus request is not granted, then bus_lv1_lv2_req_snoop is deasserted immediately",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Wait for lv2_wr_done.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "If no other level 1 cache has a copy then level 2 cache provides the data.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "transition",
+        "text": "a) If the replacement to be done is Shared/Exclusive then the cache_proc [Index, blk_access_proc] [MESI_range] is made Invalid.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Once lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "These set of operations will free that block and which in turn will trigger the free block operations explained above.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "When all such copies are invalidated, all_invalidation_done is made high.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Wait till level 2 cache provides the data. Communicated by making data_in_bus_lv1_lv2 high. ATTENTION: data will only be provided by level 2 cache in this case because other level 1 caches will first make their copies Invalid.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Wait for bus_lv1_lv2_gnt_snoop to be high.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Wait for lv2_wr_done to be high.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Only level 2 cache provides the data. It informs the requestor by making data_in_bus_lv1_lv2 high.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "transition",
+        "text": "If the replacement to be done is Shared/Exclusive then the cache_proc [Index_proc, blk_access_proc][MESI_range] is made Invalid.",
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Once lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid.",
+        "section": "2.2",
+        "uncertain": ""
+      }
+    ]
+  }
+}

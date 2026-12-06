@@ -1,0 +1,75 @@
+{
+  "model": "protected.Claude Opus 4.1",
+  "prompt": "You are extracting information from one chapter of a hardware specification.\nUse ONLY the text below. Do not use outside knowledge of caches or MESI. Copy wording exactly as written.\nTreat every part of the chapter equally; do not skip parts or give some parts more detail than others.\nImages appear as [IMAGE] and are not visible to you; do not describe or guess their content.\nReturn ONLY a JSON object.\n\nChapter text:\n## 4 APPENDIX: ARBITER SCHEME\n\n## 4.1 General Description\n\nAn arbiter is a device used in a system to decide, for each cycle, which CPU will be allowed to access that bus. Given only one request, an arbiter promptly permits the corresponding action, delaying any second request until the first action is completed. When an arbiter gets two requests or more at once, it must decide which request to grant first.\n\nNOTE: Arbiter design is not a part of cache design but the verification environment. We provided a sample arbiter with \u201cleast recently served\u201d round robin scheme, which is explained in the following sections. You are allowed to use your own arbiter design as long as it satisfies the cache timing specifications. Since complex arbiter scheme improves fairness but could make debugging hard, you may want to choose different schemes for different tests or even manually give grant signals.\n\n## 4.2 Algorithm Description\n\nThe communication is on the 2 side: processor side and snoop side.\n\n## 4.2.1 Processor Side\n\n## Case 1:\n\nOne request is raised: When only one request is raised, it will be served on the following clock edge and priority queue will be updated. See Figure 22.\n\n## Case 2:\n\nMore than one request are raised: The requests will be observed. Least recently served process will be granted the access first. Accordingly, Pointer denoting the head will be moved to the next element in the queue and tail pointer will now point to the number of processor whose request is served. See Figure 23.\n\nAssumption: Queue is already filled in the order. Depends on the requests raised, Least recently served request will be served.\n\n<table><tr><td>Cache0</td><td>Cache1</td><td>Cache2</td><td>Cache3</td><td></td><td></td><td></td></tr><tr><td>H\u2191</td><td colspan=\"3\"><img src=\"[IMAGE]\"/></td><td colspan=\"3\"></td></tr></table>\n\nFigure 4-1:Pre-filled Queue\n\n<table><tr><td colspan=2>Cache1</td><td>Cache2</td><td>Cache3</td><td colspan=2>Cache0</td><td></td><td></td><td></td></tr><tr><td>H\u2191</td><td colspan=4>T\u2191</td><td colspan=4></td></tr></table>\n\nFigure 4-2: Request raised by Cache0\n\n<table><tr><td colspan=2>Cache1</td><td>Cache0</td><td>Cache2</td><td>Cache3</td><td></td><td></td><td></td></tr><tr><td>H</td><td colspan=7>\u2191T</td></tr></table>\n\nFigure 4-3: Request raised by Cache2 and Cache3\n\n## 4.2.2 Snoop Side\n\nOn the snoop side, access will be granted only if at least 1 processor side request is granted. No snoop side request is granted, if no processor side request is granted beforehand. At a time only one request will be granted based on a fixed priority: cache0 > cache1 > cache2 > cache3 > level 2.\n\n## 4.3 Structures and Implementation\n\nIn the structure of arbiter, top module is arbiter logic, which will control the assertion and de-assertion of grant signals. It contains the sub-modules as FIFO, Processor Side Logic and Snoop Side Logic. FIFO is nothing but the queue which is used for Processor side logic as mentioned in above section 4.2. This structure is shown in Figure X given below:\n\n![]([IMAGE])\n\nFigure 4-4\n\n## 4.4 Timing Specifications\n\n<table><tr><td>clk</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_req_proc[0]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_req_proc[1]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_gnt_proc[0]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_gnt_proc[1]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_req_snoop[2]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>bus_lv1_lv2_gnt_snoop[2]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"3\"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>\n\nFigure 4-5\n\nTask: list every statement that sets a requirement, constraint, invariant, ordering, address mapping, replacement behavior, or reset/initialization assumption.\nReturn {\"items\": [{\"kind\": one of [\"invariant\", \"transition\", \"ordering\", \"address_map\", \"replacement\"], \"text\": \"the spec's sentence(s), copied exactly\", \"section\": \"number on the nearest heading above it, as printed, or empty\", \"uncertain\": \"\" or a short reason}]}",
+  "raw_text": "{\"items\": [\n{\"kind\": \"invariant\", \"text\": \"An arbiter is a device used in a system to decide, for each cycle, which CPU will be allowed to access that bus.\", \"section\": \"4.1\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"Given only one request, an arbiter promptly permits the corresponding action, delaying any second request until the first action is completed.\", \"section\": \"4.1\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"When an arbiter gets two requests or more at once, it must decide which request to grant first.\", \"section\": \"4.1\", \"uncertain\": \"\"},\n{\"kind\": \"transition\", \"text\": \"When only one request is raised, it will be served on the following clock edge and priority queue will be updated.\", \"section\": \"4.2.1\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"The requests will be observed. Least recently served process will be granted the access first.\", \"section\": \"4.2.1\", \"uncertain\": \"\"},\n{\"kind\": \"transition\", \"text\": \"Accordingly, Pointer denoting the head will be moved to the next element in the queue and tail pointer will now point to the number of processor whose request is served.\", \"section\": \"4.2.1\", \"uncertain\": \"\"},\n{\"kind\": \"invariant\", \"text\": \"Queue is already filled in the order.\", \"section\": \"4.2.1\", \"uncertain\": \"initialization assumption\"},\n{\"kind\": \"ordering\", \"text\": \"Depends on the requests raised, Least recently served request will be served.\", \"section\": \"4.2.1\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"On the snoop side, access will be granted only if at least 1 processor side request is granted.\", \"section\": \"4.2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"No snoop side request is granted, if no processor side request is granted beforehand.\", \"section\": \"4.2.2\", \"uncertain\": \"\"},\n{\"kind\": \"ordering\", \"text\": \"At a time only one request will be granted based on a fixed priority: cache0 > cache1 > cache2 > cache3 > level 2.\", \"section\": \"4.2.2\", \"uncertain\": \"\"}\n]}",
+  "parsed": {
+    "items": [
+      {
+        "kind": "invariant",
+        "text": "An arbiter is a device used in a system to decide, for each cycle, which CPU will be allowed to access that bus.",
+        "section": "4.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "Given only one request, an arbiter promptly permits the corresponding action, delaying any second request until the first action is completed.",
+        "section": "4.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "When an arbiter gets two requests or more at once, it must decide which request to grant first.",
+        "section": "4.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "transition",
+        "text": "When only one request is raised, it will be served on the following clock edge and priority queue will be updated.",
+        "section": "4.2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "The requests will be observed. Least recently served process will be granted the access first.",
+        "section": "4.2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "transition",
+        "text": "Accordingly, Pointer denoting the head will be moved to the next element in the queue and tail pointer will now point to the number of processor whose request is served.",
+        "section": "4.2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "invariant",
+        "text": "Queue is already filled in the order.",
+        "section": "4.2.1",
+        "uncertain": "initialization assumption"
+      },
+      {
+        "kind": "ordering",
+        "text": "Depends on the requests raised, Least recently served request will be served.",
+        "section": "4.2.1",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "On the snoop side, access will be granted only if at least 1 processor side request is granted.",
+        "section": "4.2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "No snoop side request is granted, if no processor side request is granted beforehand.",
+        "section": "4.2.2",
+        "uncertain": ""
+      },
+      {
+        "kind": "ordering",
+        "text": "At a time only one request will be granted based on a fixed priority: cache0 > cache1 > cache2 > cache3 > level 2.",
+        "section": "4.2.2",
+        "uncertain": ""
+      }
+    ]
+  }
+}

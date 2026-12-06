@@ -1,0 +1,113 @@
+# DRAFT, UNREVIEWED. Not for reviewed/. Page numbers and ID references are pending.
+- term: DUT
+  definition: comprising of L1 and L2 cache systems which can be utilized for undertaking functional verification
+  aliases: []
+  refers_to: []
+  source: sec1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: PIPT
+  definition: Physically Indexed Physically Tagged Cache system
+  aliases: []
+  refers_to: []
+  source: sec1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: N-way associative cache
+  definition: 4-way in L1 and 8-way in L2
+  aliases: []
+  refers_to: []
+  source: sec1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: level 2 cache
+  definition: the second level data storage shared by all 4 level 1 caches and interacts directly with the memory
+  aliases: []
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: unified cache
+  definition: does not distinguish instructions from data
+  aliases: []
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_wrapper_lv2
+  definition: top level module of level 2 cache
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_controller_lv2
+  definition: will also follow a pseudo-LRU algorithm
+  aliases: []
+  refers_to: []
+  source: sec3.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_block_lv2
+  definition: similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: main_func_lv2 block
+  definition: all other blocks have the same functions as their counterparts in level 1 instruction cache
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: Read hit
+  definition: level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: Read miss no block replacement
+  definition: level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: Read miss with block replacement
+  definition: level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: Write hit
+  definition: level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: Write miss no block replacement
+  definition: level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: Write miss with block replacement
+  definition: level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cp_in_cache
+  definition: if cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
