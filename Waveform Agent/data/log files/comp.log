@@ -1,0 +1,741 @@
+TOOL:	xrun	22.03-s012: Started on Dec 06, 2026 at 22:46:21 CST
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+xrun: 22.03-s012: (c) Copyright 1995-2023 Cadence Design Systems, Inc.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xmvlog: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+file: ../includes/def_lv2.sv
+file: ../design/common/addr_segregator_proc.sv
+	module worklib.addr_segregator_proc:sv
+		errors: 0, warnings: 0
+file: ../design/lv2/lru_block_lv2.sv
+	module worklib.lru_block_lv2:sv
+		errors: 0, warnings: 0
+file: ../design/common/blk_hit_proc_md.sv
+	module worklib.blk_hit_proc_md:sv
+		errors: 0, warnings: 0
+file: ../design/common/access_blk_proc_md.sv
+	module worklib.access_blk_proc_md:sv
+		errors: 0, warnings: 0
+file: ../design/common/free_blk_md.sv
+	module worklib.free_blk_md:sv
+		errors: 0, warnings: 0
+file: ../design/common/blk_to_be_accessed_md.sv
+	module worklib.blk_to_be_accessed_md:sv
+		errors: 0, warnings: 0
+file: ../design/lv2/addr_segregator_proc_lv2.sv
+	module worklib.addr_segregator_proc_lv2:sv
+		errors: 0, warnings: 0
+file: ../design/lv2/main_func_lv2.sv
+	module worklib.main_func_lv2:sv
+		errors: 0, warnings: 0
+file: ../design/lv2/cache_block_lv2.sv
+	module worklib.cache_block_lv2:sv
+		errors: 0, warnings: 0
+file: ../design/lv2/cache_controller_lv2.sv
+	module worklib.cache_controller_lv2:sv
+		errors: 0, warnings: 0
+file: ../design/lv2/cache_wrapper_lv2.sv
+	module worklib.cache_wrapper_lv2:sv
+		errors: 0, warnings: 0
+file: ../includes/def_lv1.sv
+file: ../design/lv1/access_blk_snoop_md.sv
+	module worklib.access_blk_snoop_md:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/addr_segregator_snoop.sv
+	module worklib.addr_segregator_snoop:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/blk_hit_snoop_md.sv
+	module worklib.blk_hit_snoop_md:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/blk_to_be_accessed_snoop_md.sv
+	module worklib.blk_to_be_accessed_snoop_md:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/lru_block_lv1.sv
+	module worklib.lru_block_lv1:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/mesi_fsm_lv1.sv
+	module worklib.mesi_fsm_lv1:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/main_func_lv1_il.sv
+	module worklib.main_func_lv1_il:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/main_func_lv1_dl.sv
+	module worklib.main_func_lv1_dl:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/cache_controller_lv1_il.sv
+	module worklib.cache_controller_lv1_il:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/cache_controller_lv1_dl.sv
+	module worklib.cache_controller_lv1_dl:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/cache_block_lv1_il.sv
+	module worklib.cache_block_lv1_il:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/cache_block_lv1_dl.sv
+	module worklib.cache_block_lv1_dl:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/cache_wrapper_lv1_il.sv
+	module worklib.cache_wrapper_lv1_il:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/cache_wrapper_lv1_dl.sv
+	module worklib.cache_wrapper_lv1_dl:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/cache_lv1_unicore.sv
+	module worklib.cache_lv1_unicore:sv
+		errors: 0, warnings: 0
+file: ../design/lv1/cache_lv1_multicore.sv
+	module worklib.cache_lv1_multicore:sv
+		errors: 0, warnings: 0
+file: ../design/cache_top.sv
+	module worklib.cache_top:sv
+		errors: 0, warnings: 0
+file: ../gold/memory.sv
+	module worklib.memory:sv
+		errors: 0, warnings: 0
+file: ../gold/lrs_arbiter.sv
+	module worklib.lrs_arbiter:sv
+		errors: 0, warnings: 0
+file: ../uvm/cpu_lv1_interface.sv
+	interface worklib.cpu_lv1_interface:sv
+		errors: 0, warnings: 0
+file: ../uvm/system_bus_interface.sv
+	interface worklib.system_bus_interface:sv
+		errors: 0, warnings: 0
+file: ../uvm/cpu_mesi_lru_interface.sv
+	interface worklib.cpu_mesi_lru_interface:sv
+		errors: 0, warnings: 0
+file: ../uvm/cpu_apb_interface.sv
+	interface worklib.cpu_apb_interface:sv
+		errors: 0, warnings: 0
+file: ../uvm/lv2_apb_interface.sv
+	interface worklib.lv2_apb_interface:sv
+		errors: 0, warnings: 0
+file: ../uvm/cpu_pkg.sv
+	package worklib.cpu_pkg:sv
+		errors: 0, warnings: 0
+file: ../uvm/top.sv
+        uvm_config_db#(case_t)::get(null,get_full_name(),"case_type", case_type);
+                                  |
+xmvlog: *W,FUNTSK (../test/read_miss_dcache_snoop_service.sv,24|34): function called as a task without void'().
+        uvm_config_db#(case_rhd_t)::get(null,get_full_name(),"case_rhd_type", case_rhd_type);
+                                      |
+xmvlog: *W,FUNTSK (../test/read_hit_dcache.sv,24|38): function called as a task without void'().
+        uvm_config_db#(case_wmdl2_t)::get(null,get_full_name(),"case_wmdl2_type", case_wmdl2_type);
+                                        |
+xmvlog: *W,FUNTSK (../test/write_miss_dcache_l2_service.sv,24|40): function called as a task without void'().
+        uvm_config_db#(case_whd_t)::get(null,get_full_name(),"case_whd_type", case_whd_type);
+                                      |
+xmvlog: *W,FUNTSK (../test/write_hit_dcache.sv,24|38): function called as a task without void'().
+        uvm_config_db#(case_srdreq_t)::get(null,get_full_name(),"case_srdreq_type", case_srdreq_type);
+                                         |
+xmvlog: *W,FUNTSK (../test/snoop_read_request.sv,24|41): function called as a task without void'().
+        uvm_config_db#(case_swrreq_t)::get(null,get_full_name(),"case_swrreq_type", case_swrreq_type);
+                                         |
+xmvlog: *W,FUNTSK (../test/snoop_write_request.sv,24|41): function called as a task without void'().
+        uvm_config_db#(case_sinvreq_t)::get(null,get_full_name(),"case_sinvreq_type", case_sinvreq_type);
+                                          |
+xmvlog: *W,FUNTSK (../test/snoop_invalidate_request.sv,25|42): function called as a task without void'().
+	module worklib.top:sv
+		errors: 0, warnings: 7
+xmvlog: *W,SPDUSD: Include directory /opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 13
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xmelab: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+xmelab: *N,CGNSWA: (File: ./cov_conf.ccf, Line: 1): A covergroup is not (de)selected with the "-all" option of the (de)select_coverage command. Use the coverage metric "-covergroup" with the (de)select_coverage command to (de)select a covergroup.
+	Top level design units:
+		uvm_pkg
+		cdns_uvmapi
+		cdns_assert2uvm_pkg
+		cdns_uvm_pkg
+		cpu_pkg
+		top
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+
+	Extracting FSMs for coverage:
+		worklib.memory
+		worklib.lrs_arbiter
+		worklib.blk_hit_proc_md
+		worklib.addr_segregator_proc_lv2
+		worklib.free_blk_md
+		worklib.access_blk_proc_md
+		worklib.blk_to_be_accessed_md
+		worklib.main_func_lv2
+		worklib.cache_block_lv2
+		worklib.lru_block_lv2
+		worklib.cache_controller_lv2
+		worklib.cache_wrapper_lv2
+		worklib.lru_block_lv1
+		worklib.addr_segregator_proc
+		worklib.mesi_fsm_lv1
+		worklib.cache_controller_lv1_dl
+		worklib.blk_hit_snoop_md
+		worklib.addr_segregator_snoop
+		worklib.access_blk_snoop_md
+		worklib.blk_to_be_accessed_snoop_md
+		worklib.main_func_lv1_dl
+		worklib.cache_block_lv1_dl
+		worklib.cache_wrapper_lv1_dl
+		worklib.cache_controller_lv1_il
+		worklib.main_func_lv1_il
+		worklib.cache_block_lv1_il
+		worklib.cache_wrapper_lv1_il
+		worklib.cache_lv1_unicore
+		worklib.cache_lv1_multicore
+		worklib.cache_top
+		worklib.top
+	Total FSMs extracted = 0
+xmelab: *W,COVPFT: FSM and Toggle Coverage is not supported for the package: "uvm_pkg". There might be other such packages in the design.
+xmelab: *W,COVMLE: (/mnt/shared-scratch/Hu_J/aashikhab/walkthrough_for_agentic_testing/csce_714_project_all_sol_SP25/project/design/lv2/main_func_lv2.sv:65):Toggle coverage disabled for object  'cache_var'  across all instances of the module/generate as its size '67108864' is greater than the allowed limit '2^16'. You can change the allowed limit for toggle coverage of multi-dimensional objects using  [<max_bits_base2_exponent>] argument of -sv_mda option of set_toggle_scoring  CCF command. The valid values for this option are 10,12,14,16,18,20,22,24.
+xmelab: *W,COVMLE: (/mnt/shared-scratch/Hu_J/aashikhab/walkthrough_for_agentic_testing/csce_714_project_all_sol_SP25/project/design/lv2/main_func_lv2.sv:66):Toggle coverage disabled for object  'cache_proc_contr'  across all instances of the module/generate as its size '29360128' is greater than the allowed limit '2^16'. You can change the allowed limit for toggle coverage of multi-dimensional objects using  [<max_bits_base2_exponent>] argument of -sv_mda option of set_toggle_scoring  CCF command. The valid values for this option are 10,12,14,16,18,20,22,24.
+xmelab: *W,COVMLE: (/mnt/shared-scratch/Hu_J/aashikhab/walkthrough_for_agentic_testing/csce_714_project_all_sol_SP25/project/design/lv2/lru_block_lv2.sv:36):Toggle coverage disabled for object  'lru_var'  across all instances of the module/generate as its size '1835008' is greater than the allowed limit '2^16'. You can change the allowed limit for toggle coverage of multi-dimensional objects using  [<max_bits_base2_exponent>] argument of -sv_mda option of set_toggle_scoring  CCF command. The valid values for this option are 10,12,14,16,18,20,22,24.
+xmelab: *W,COVMLE: (/mnt/shared-scratch/Hu_J/aashikhab/walkthrough_for_agentic_testing/csce_714_project_all_sol_SP25/project/design/lv1/main_func_lv1_dl.sv:86):Toggle coverage disabled for object  'cache_var'  across all instances of the module/generate as its size '2097152' is greater than the allowed limit '2^16'. You can change the allowed limit for toggle coverage of multi-dimensional objects using  [<max_bits_base2_exponent>] argument of -sv_mda option of set_toggle_scoring  CCF command. The valid values for this option are 10,12,14,16,18,20,22,24.
+xmelab: *W,COVMLE: (/mnt/shared-scratch/Hu_J/aashikhab/walkthrough_for_agentic_testing/csce_714_project_all_sol_SP25/project/design/lv1/main_func_lv1_dl.sv:87):Toggle coverage disabled for object  'cache_proc_contr'  across all instances of the module/generate as its size '1179648' is greater than the allowed limit '2^16'. You can change the allowed limit for toggle coverage of multi-dimensional objects using  [<max_bits_base2_exponent>] argument of -sv_mda option of set_toggle_scoring  CCF command. The valid values for this option are 10,12,14,16,18,20,22,24.
+xmelab: *W,COVMLE: (/mnt/shared-scratch/Hu_J/aashikhab/walkthrough_for_agentic_testing/csce_714_project_all_sol_SP25/project/design/lv1/main_func_lv1_il.sv:60):Toggle coverage disabled for object  'cache_var'  across all instances of the module/generate as its size '2097152' is greater than the allowed limit '2^16'. You can change the allowed limit for toggle coverage of multi-dimensional objects using  [<max_bits_base2_exponent>] argument of -sv_mda option of set_toggle_scoring  CCF command. The valid values for this option are 10,12,14,16,18,20,22,24.
+xmelab: *W,COVMLE: (/mnt/shared-scratch/Hu_J/aashikhab/walkthrough_for_agentic_testing/csce_714_project_all_sol_SP25/project/design/lv1/main_func_lv1_il.sv:61):Toggle coverage disabled for object  'cache_proc_contr'  across all instances of the module/generate as its size '1179648' is greater than the allowed limit '2^16'. You can change the allowed limit for toggle coverage of multi-dimensional objects using  [<max_bits_base2_exponent>] argument of -sv_mda option of set_toggle_scoring  CCF command. The valid values for this option are 10,12,14,16,18,20,22,24.
+	Building instance overlay tables: 
+virtual class uvm_void;
+                     |
+xmelab: *W,COVUCC (/opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_misc.svh,37|21): Block and Expression coverage types are not supported inside SystemVerilog classes. Use CCF command to enable type-based block and expression control coverage. There may also be other such classes in the design.
+xmelab: *W,COVEOS: Currently, by default, coverage is not scored for expressions containing struct datatypes. In 13.1 release, such expressions can be scored using the "set_expr_scoring -struct" coverage configuration file command. In subsequent releases, the default scoring of expressions containing struct datatypes will be enabled. This change may prevent refinements from 13.1 release to be applied on coverage databases generated using subsequent releases in the default mode.
+xmelab: *W,COVEOI: Currently, by default, expression coverage is not scored for an expression containing supported operators if that expression contains an inside operator. Such an expression can be scored using the "set_expr_scoring -inside" coverage configuration file command. In future releases, the scoring of expressions containing inside operators will be enabled by default. This change may prevent merge of and refinements from older coverage databases.
+.................... Done
+	Enabling instrumentation for coverage types: block expression FSM toggle functional
+	Generating native compiled code:
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xmvlog_cg: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+		worklib.cache_block_lv1_il:sv <0x5efdab9b>
+			streams:   1, words:   224
+		worklib.cache_wrapper_lv1_il:sv <0x73a37819>
+			streams:   1, words:   102
+		worklib.blk_to_be_accessed_snoop_md:sv <0x08eca8a6>
+			streams:   1, words:  1601
+		worklib.blk_to_be_accessed_md:sv <0x3f0003a1>
+			streams:   1, words:  2165
+		worklib.addr_segregator_snoop:sv <0x7b36afd1>
+			streams:   2, words:  2353
+		worklib.blk_hit_snoop_md:sv <0x15038bbd>
+			streams:   1, words:  1877
+		worklib.blk_hit_proc_md:sv <0x6fe73237>
+			streams:   1, words:  1787
+		worklib.mesi_fsm_lv1:sv <0x45331816>
+			streams:   2, words:  7983
+		worklib.addr_segregator_proc:sv <0x1749a19c>
+			streams:   2, words:  2266
+		worklib.cache_lv1_unicore:sv <0x7a5b2258>
+			streams:  11, words:  5848
+		worklib.lru_block_lv2:sv <0x290ead25>
+			streams:   2, words: 13100
+		worklib.blk_to_be_accessed_md:sv <0x59b78320>
+			streams:   1, words:  2165
+		worklib.addr_segregator_proc_lv2:sv <0x3e1b66f0>
+			streams:   2, words:  2273
+		worklib.blk_hit_proc_md:sv <0x1787ab59>
+			streams:   1, words:  1787
+		worklib.cache_wrapper_lv2:sv <0x253de5db>
+			streams:   6, words:  3100
+		worklib.lrs_arbiter:sv <0x14bec5b8>
+			streams:  22, words: 21382
+		worklib.memory:sv <0x1a04eefe>
+			streams:   5, words:  3463
+		worklib.top:sv <0x6c4070aa>
+			streams: 3024, words: 3251981
+		worklib.system_bus_interface:sv <0x093554c0>
+			streams: 113, words: 96900
+		worklib.free_blk_md:sv <0x5a5a3906>
+			streams:   9, words:  3885
+		worklib.access_blk_proc_md:sv <0x7c7f4ea3>
+			streams:  17, words:  7082
+		worklib.main_func_lv2:sv <0x3c8cd36b>
+			streams:  36, words: 29095
+		worklib.access_blk_snoop_md:sv <0x090f84ab>
+			streams:   9, words:  5886
+		worklib.main_func_lv1_dl:sv <0x4e523061>
+			streams:  63, words: 64699
+		worklib.free_blk_md:sv <0x4c0284dc>
+			streams:   5, words:  3317
+		worklib.access_blk_proc_md:sv <0x3eebe30a>
+			streams:   9, words:  5796
+		worklib.main_func_lv1_il:sv <0x1ad357cc>
+			streams:  23, words: 16014
+		worklib.lv2_apb_interface:sv <0x26e22bd5>
+			streams: 174, words: 120784
+		worklib.cpu_lv1_interface:sv <0x21852d8d>
+			streams:  40, words: 34326
+		worklib.cache_top:sv <0x05555154>
+			streams:   8, words:  3803
+		worklib.cache_lv1_multicore:sv <0x4ee974d7>
+			streams:  39, words: 28019
+		worklib.cpu_mesi_lru_interface:sv <0x322d241e>
+			streams:  26, words: 23387
+		worklib.lru_block_lv1:sv <0x30278dc3>
+			streams:   2, words:  6068
+		worklib.cpu_apb_interface:sv <0x123dff93>
+			streams: 187, words: 128219
+		worklib.cdns_uvm_pkg:sv <0x61f3999d>
+			streams: 179, words: 250985
+		worklib.cdns_uvmapi:svp <0x424cd8e9>
+			streams:  27, words: 25199
+		worklib.cdns_assert2uvm_pkg:sv <0x303cd7b3>
+			streams:   3, words:  1377
+		worklib.uvm_pkg:sv <0x3c05cf96>
+			streams: 5099, words: 6406936
+    integer i;
+            |
+xmelab: *W,COVUTA (../design/common/access_blk_proc_md.sv,32|12): Toggle coverage is not supported for SystemVerilog integer, real, string, dynamic array, sparse memory and reference ports. It is also not supported for VHDL multi-dimensional array and array of record. There may also be other such objects in the design.
+	Building instance specific data structures.
+xmelab: *W,CGPIDF: Covergroup "per_instance" option , by default, is set as 0.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                       Instances  Unique
+		Modules:                     128      31
+		Interfaces:                   14       5
+		Verilog packages:              5       5
+		Resolved nets:                 8       4
+		Registers:                 20743   12187
+		Scalar wires:                315       -
+		Expanded wires:               16       4
+		Vectored wires:              588       -
+		Named events:                113      61
+		Always blocks:              1048     416
+		Initial blocks:              832     352
+		Clocking blocks:               5       2
+		Parallel blocks:              41      42
+		Cont. assignments:           508     236
+		Pseudo assignments:           36      30
+		Assertions:                  285     120
+		Covergroup Instances:          0      10
+		Sparse arrays:                 3       -
+		SV Class declarations:       256     370
+		SV Class specializations:    542     542
+		Simulation timescale:        1ns
+	Writing initial simulation snapshot: worklib.top:sv
+TOOL:	xrun	22.03-s012: Exiting on Dec 06, 2026 at 22:46:27 CST  (total: 00:00:06)

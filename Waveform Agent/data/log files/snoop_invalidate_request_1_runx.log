@@ -1,0 +1,1212 @@
+TOOL:	xrun	22.03-s012: Started on Dec 06, 2026 at 22:46:51 CST
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+xrun: 22.03-s012: (c) Copyright 1995-2023 Cadence Design Systems, Inc.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+Loading snapshot worklib.top:sv .................... Done
+SVSEED set from command line: 23233
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/coe/cadence/XCELIUM/tools/xcelium/files/xmsimrc
+xcelium> source /opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv/files/tcl/uvm_sim.tcl
+xcelium> database -open waves -into waves.shm -default
+Created default SHM database waves
+xcelium> probe -create top -all -memories -depth all -tasks -functions -all -database waves -waveform 
+xmsim: *W,PRFRTNEV: (-FUNCTION) Database must be opened in -EVENT mode to capture calling scope data.
+xmsim: *W,PRLDYN: The design contains dynamic objects. The "-all" option excludes dynamic objects to improve performance. To enable probing of dynamic objects the "-all -dynamic" options should be added to the probe command.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_wrapper_lv2.inst_cache_block_lv2.inst_main_func_lv2.cache_var" of 2097152 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 2097152' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_wrapper_lv2.inst_cache_block_lv2.inst_main_func_lv2.cache_proc_contr" of 2097152 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 2097152' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_wrapper_lv2.inst_cache_controller_lv2.inst_lru_block_lv2.lru_var" of 262144 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 262144' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_0.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_0.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_0.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_0.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_1.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_1.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_1.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_1.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_2.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_2.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_2.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_2.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_3.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_3.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_3.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_3.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+Created probe 1
+xcelium> database -open waves_vcd -vcd -into waves.vcd 
+Created VCD database waves_vcd
+xcelium> probe -create top -all -depth all -database waves_vcd
+Created probe 2
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (22.03-s012)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO ../uvm/top.sv(334) @ 0: reporter [TOP] Starting UVM test
+UVM_INFO @ 0: reporter [RNTST] Running test snoop_invalidate_request...
+UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+----------------------------------------------------------------------
+Name                        Type                      Size  Value     
+----------------------------------------------------------------------
+uvm_test_top                snoop_invalidate_request  -     @3027     
+  tb                        env                       -     @3149     
+    cpu[0]                  cpu_agent_c               -     @3181     
+      driver                cpu_driver_c              -     @4992     
+        rsp_port            uvm_analysis_port         -     @5143     
+          recording_detail  integral                  32    'd1       
+        seq_item_port       uvm_seq_item_pull_port    -     @5094     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+      monitor               cpu_monitor_c             -     @4320     
+        mon_out             uvm_analysis_port         -     @4375     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+      sequencer             cpu_sequencer_c           -     @4406     
+        rsp_export          uvm_analysis_export       -     @4463     
+          recording_detail  integral                  32    'd1       
+        seq_item_export     uvm_seq_item_pull_imp     -     @5013     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+        arbitration_queue   array                     0     -         
+        lock_queue          array                     0     -         
+        num_last_reqs       integral                  32    'd1       
+        num_last_rsps       integral                  32    'd1       
+      is_active             uvm_active_passive_enum   1     UVM_ACTIVE
+      recording_detail      integral                  32    'd1       
+    cpu[1]                  cpu_agent_c               -     @3180     
+      driver                cpu_driver_c              -     @5854     
+        rsp_port            uvm_analysis_port         -     @5999     
+          recording_detail  integral                  32    'd1       
+        seq_item_port       uvm_seq_item_pull_port    -     @5951     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+      monitor               cpu_monitor_c             -     @5200     
+        mon_out             uvm_analysis_port         -     @5248     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+      sequencer             cpu_sequencer_c           -     @5278     
+        rsp_export          uvm_analysis_export       -     @5334     
+          recording_detail  integral                  32    'd1       
+        seq_item_export     uvm_seq_item_pull_imp     -     @5874     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+        arbitration_queue   array                     0     -         
+        lock_queue          array                     0     -         
+        num_last_reqs       integral                  32    'd1       
+        num_last_rsps       integral                  32    'd1       
+      is_active             uvm_active_passive_enum   1     UVM_ACTIVE
+      recording_detail      integral                  32    'd1       
+    cpu[2]                  cpu_agent_c               -     @3210     
+      driver                cpu_driver_c              -     @6702     
+        rsp_port            uvm_analysis_port         -     @6847     
+          recording_detail  integral                  32    'd1       
+        seq_item_port       uvm_seq_item_pull_port    -     @6799     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+      monitor               cpu_monitor_c             -     @6048     
+        mon_out             uvm_analysis_port         -     @6096     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+      sequencer             cpu_sequencer_c           -     @6126     
+        rsp_export          uvm_analysis_export       -     @6182     
+          recording_detail  integral                  32    'd1       
+        seq_item_export     uvm_seq_item_pull_imp     -     @6722     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+        arbitration_queue   array                     0     -         
+        lock_queue          array                     0     -         
+        num_last_reqs       integral                  32    'd1       
+        num_last_rsps       integral                  32    'd1       
+      is_active             uvm_active_passive_enum   1     UVM_ACTIVE
+      recording_detail      integral                  32    'd1       
+    cpu[3]                  cpu_agent_c               -     @3240     
+      driver                cpu_driver_c              -     @7550     
+        rsp_port            uvm_analysis_port         -     @7695     
+          recording_detail  integral                  32    'd1       
+        seq_item_port       uvm_seq_item_pull_port    -     @7647     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+      monitor               cpu_monitor_c             -     @6896     
+        mon_out             uvm_analysis_port         -     @6944     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+      sequencer             cpu_sequencer_c           -     @6974     
+        rsp_export          uvm_analysis_export       -     @7030     
+          recording_detail  integral                  32    'd1       
+        seq_item_export     uvm_seq_item_pull_imp     -     @7570     
+          recording_detail  integral                  32    'd1       
+        recording_detail    integral                  32    'd1       
+        arbitration_queue   array                     0     -         
+        lock_queue          array                     0     -         
+        num_last_reqs       integral                  32    'd1       
+        num_last_rsps       integral                  32    'd1       
+      is_active             uvm_active_passive_enum   1     UVM_ACTIVE
+      recording_detail      integral                  32    'd1       
+    sb                      cache_scoreboard_c        -     @4023     
+      sb_cpu0m              uvm_analysis_imp_cpu0m    -     @4089     
+        recording_detail    integral                  32    'd1       
+      sb_cpu1m              uvm_analysis_imp_cpu1m    -     @4140     
+        recording_detail    integral                  32    'd1       
+      sb_cpu2m              uvm_analysis_imp_cpu2m    -     @4189     
+        recording_detail    integral                  32    'd1       
+      sb_cpu3m              uvm_analysis_imp_cpu3m    -     @4238     
+        recording_detail    integral                  32    'd1       
+      sb_sbus               uvm_analysis_imp_sbus     -     @4287     
+        recording_detail    integral                  32    'd1       
+      recording_detail      integral                  32    'd1       
+    sbus_monitor            system_bus_monitor_c      -     @3888     
+      sbus_out              uvm_analysis_port         -     @3990     
+        recording_detail    integral                  32    'd1       
+      recording_detail      integral                  32    'd1       
+    vsequencer              virtual_sequencer_c       -     @3270     
+      rsp_export            uvm_analysis_export       -     @3359     
+        recording_detail    integral                  32    'd1       
+      seq_item_export       uvm_seq_item_pull_imp     -     @3909     
+        recording_detail    integral                  32    'd1       
+      recording_detail      integral                  32    'd1       
+      arbitration_queue     array                     0     -         
+      lock_queue            array                     0     -         
+      num_last_reqs         integral                  32    'd1       
+      num_last_rsps         integral                  32    'd1       
+    recording_detail        integral                  32    'd1       
+----------------------------------------------------------------------
+
+UVM_INFO ../test/snoop_invalidate_request.sv(105) @ 0: uvm_test_top [snoop_invalidate_request] Executing snoop_invalidate_request test
+SDI/Verilog Transaction Recording Facility Version 22.03-s012
+SDI2 Transaction Recording API Version 22.03-s012
+UVM_INFO ../uvm/system_bus_monitor_c.sv(103) @ 0: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] RUN Phase
+UVM_INFO ../uvm/cache_scoreboard_c.sv(66) @ 0: uvm_test_top.tb.sb [cache_scoreboard_c] RUN Phase
+UVM_INFO ../uvm/cpu_monitor_c.sv(55) @ 0: uvm_test_top.tb.cpu[3].monitor [cpu_monitor_c] RUN Phase
+UVM_INFO ../uvm/cpu_driver_c.sv(44) @ 0: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] RUN Phase
+UVM_INFO ../uvm/cpu_monitor_c.sv(55) @ 0: uvm_test_top.tb.cpu[2].monitor [cpu_monitor_c] RUN Phase
+UVM_INFO ../uvm/cpu_driver_c.sv(44) @ 0: uvm_test_top.tb.cpu[2].driver [cpu_driver_c] RUN Phase
+UVM_INFO ../uvm/cpu_monitor_c.sv(55) @ 0: uvm_test_top.tb.cpu[1].monitor [cpu_monitor_c] RUN Phase
+UVM_INFO ../uvm/cpu_driver_c.sv(44) @ 0: uvm_test_top.tb.cpu[1].driver [cpu_driver_c] RUN Phase
+UVM_INFO ../uvm/cpu_monitor_c.sv(55) @ 0: uvm_test_top.tb.cpu[0].monitor [cpu_monitor_c] RUN Phase
+UVM_INFO ../uvm/cpu_driver_c.sv(44) @ 0: uvm_test_top.tb.cpu[0].driver [cpu_driver_c] RUN Phase
+UVM_INFO ../uvm/virtual_seqs.sv(46) @ 0: uvm_test_top.tb.vsequencer@@snoop_invalidate_request_seq [snoop_invalidate_request_seq] raise_objection
+UVM_INFO ../uvm/virtual_seqs.sv(47) @ 0: uvm_test_top.tb.vsequencer@@snoop_invalidate_request_seq [snoop_invalidate_request_seq] Main Processor=3	SP1=0	SP2=1
+UVM_INFO ../test/snoop_invalidate_request.sv(26) @ 0: uvm_test_top.tb.vsequencer@@snoop_invalidate_request_seq [snoop_invalidate_request_seq] Case to run is CPU0_CPLX_SINVREQ
+UVM_INFO ../uvm/cpu_driver_c.sv(62) @ 0: uvm_test_top.tb.cpu[0].driver [cpu_driver_c] Input Data to Send:
+---------------------------------------------------------------------------------------------------------------
+Name                           Type               Size  Value                                                  
+---------------------------------------------------------------------------------------------------------------
+trans                          cpu_transaction_c  -     @8163                                                  
+  data                         integral           32    'haaaa5555                                             
+  address                      integral           32    'h4b181542                                             
+  request_type                 request_t          1     READ_REQ                                               
+  access_cache_type            access_cache_t     1     DCACHE_ACC                                             
+  begin_time                   time               64    0                                                      
+  depth                        int                32    'd2                                                    
+  parent sequence (name)       string             28    snoop_invalidate_request_seq                           
+  parent sequence (full name)  string             55    uvm_test_top.tb.vsequencer.snoop_invalidate_request_seq
+  sequencer                    string             32    uvm_test_top.tb.cpu[0].sequencer                       
+---------------------------------------------------------------------------------------------------------------
+
+UVM_INFO ../uvm/system_bus_monitor_c.sv(109) @ 225: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet creation triggered
+UVM_INFO ../uvm/system_bus_monitor_c.sv(116) @ 225: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Counter started
+xmsim: *E,ASRTST (../uvm/system_bus_interface.sv,210): (time 245 NS) Assertion top.inst_system_bus_if.assert_lv2_rd_when_bus_rd_rdx has failed 
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 245: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 255: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 265: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 275: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 285: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 295: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 305: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 315: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 325: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 335: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 345: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 355: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 365: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 375: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 385: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+        $rose(signal_1) |-> ## [1:TIMEOUT_VAL] $rose(signal_2) ##1 ($fell(signal_1) or $isunknown(signal_1)) ##1 ($fell(signal_2) or $isunknown(signal_2));
+                                                   |
+xmsim: *E,ASRTST (../uvm/system_bus_interface.sv,141): (time 395 NS) Assertion top.inst_system_bus_if.assert_bus_rd_rdx_resp_time has failed (16 cycles, starting 245 NS)
+UVM_ERROR ../uvm/system_bus_interface.sv(143) @ 395: reporter [system_bus_interface] Assertion assert_bus_rd_rdx_resp Failed: data_in_bus_lv1_lv2 not asserted within 15 cycles after either bus_rd or bus_rdx goes high or sequence not valid
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 395: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 405: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 415: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 425: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 435: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 445: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 455: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 465: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 475: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 485: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 495: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 505: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 515: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 525: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 535: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 545: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 555: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 565: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 575: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 585: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 595: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 605: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 615: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 625: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 635: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 645: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 655: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 665: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 675: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 685: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 695: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 705: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 715: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 725: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 735: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 745: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 755: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 765: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 775: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 785: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 795: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 805: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 815: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 825: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 835: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 845: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 855: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 865: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 875: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 885: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 895: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 905: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 915: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 925: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 935: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 945: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 955: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 965: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 975: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 985: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 995: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1005: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1015: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1025: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1035: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1045: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1055: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1065: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1075: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1085: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1095: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1105: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1115: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1125: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1135: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1145: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1155: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1165: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1175: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1185: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1195: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1205: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+        $rose(signal_1) |-> ## [1:TIMEOUT_VAL] $rose(signal_2) ##1 $fell(signal_1) ##1 !signal_2;
+                                                   |
+xmsim: *E,ASRTST (../uvm/cpu_lv1_interface.sv,104): (time 1215 NS) Assertion top.inst_cpu_lv1_if[0].assert_cpu_rd_resp_time has failed (101 cycles, starting 215 NS)
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1215: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/cpu_lv1_interface.sv(106) @ 1215: reporter [cpu_lv1_interface] Assertion assert_cpu_rd_resp_time Failed: data_in_bus_cpu_lv1 not asserted within 100 cycles after cpu_rd goes high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1225: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1235: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1245: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1255: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1265: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1275: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1285: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1295: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1305: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1315: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1325: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_INFO ../uvm/system_bus_monitor_c.sv(228) @ 1335: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet to be written
+     (access_state && !pready) |=> penable);
+                                         |
+xmsim: *E,ASRTST (../uvm/cpu_apb_interface.sv,218): (time 1335 NS) Assertion top.inst_cpu_apb_if[0].master_access_penable_stable has failed (2 cycles, starting 1325 NS)
+     (access_state && !pready) |=> $stable(psel));
+                                         |
+xmsim: *E,ASRTST (../uvm/cpu_apb_interface.sv,221): (time 1335 NS) Assertion top.inst_cpu_apb_if[0].master_access_psel_stable has failed (2 cycles, starting 1325 NS)
+     (access_state && !pready) |=> $stable(paddr));
+                                         |
+xmsim: *E,ASRTST (../uvm/cpu_apb_interface.sv,224): (time 1335 NS) Assertion top.inst_cpu_apb_if[0].master_access_paddr_stable has failed (2 cycles, starting 1325 NS)
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1335: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_INFO ../uvm/cpu_driver_c.sv(85) @ 1355: uvm_test_top.tb.cpu[0].driver [cpu_driver_c] Ended Driving transaction
+UVM_INFO ../uvm/cpu_driver_c.sv(62) @ 1355: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Input Data to Send:
+---------------------------------------------------------------------------------------------------------------
+Name                           Type               Size  Value                                                  
+---------------------------------------------------------------------------------------------------------------
+trans                          cpu_transaction_c  -     @8057                                                  
+  data                         integral           32    'haaaa5555                                             
+  address                      integral           32    'h4b181542                                             
+  request_type                 request_t          1     READ_REQ                                               
+  access_cache_type            access_cache_t     1     DCACHE_ACC                                             
+  begin_time                   time               64    1355                                                   
+  depth                        int                32    'd2                                                    
+  parent sequence (name)       string             28    snoop_invalidate_request_seq                           
+  parent sequence (full name)  string             55    uvm_test_top.tb.vsequencer.snoop_invalidate_request_seq
+  sequencer                    string             32    uvm_test_top.tb.cpu[3].sequencer                       
+---------------------------------------------------------------------------------------------------------------
+
+UVM_INFO ../uvm/system_bus_monitor_c.sv(109) @ 1515: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet creation triggered
+UVM_INFO ../uvm/system_bus_monitor_c.sv(116) @ 1515: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Counter started
+xmsim: *E,ASRTST (../uvm/system_bus_interface.sv,210): (time 1535 NS) Assertion top.inst_system_bus_if.assert_lv2_rd_when_bus_rd_rdx has failed 
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1535: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1545: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1555: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1565: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1575: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1585: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1595: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1605: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1615: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1625: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1635: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1645: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1655: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1665: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1675: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+        $rose(signal_1) |-> ## [1:TIMEOUT_VAL] $rose(signal_2) ##1 ($fell(signal_1) or $isunknown(signal_1)) ##1 ($fell(signal_2) or $isunknown(signal_2));
+                                                   |
+xmsim: *E,ASRTST (../uvm/system_bus_interface.sv,141): (time 1685 NS) Assertion top.inst_system_bus_if.assert_bus_rd_rdx_resp_time has failed (16 cycles, starting 1535 NS)
+UVM_ERROR ../uvm/system_bus_interface.sv(143) @ 1685: reporter [system_bus_interface] Assertion assert_bus_rd_rdx_resp Failed: data_in_bus_lv1_lv2 not asserted within 15 cycles after either bus_rd or bus_rdx goes high or sequence not valid
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1685: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1695: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1705: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1715: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1725: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1735: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1745: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1755: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1765: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1775: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1785: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1795: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1805: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1815: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1825: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1835: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1845: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1855: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1865: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1875: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1885: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1895: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1905: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1915: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1925: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1935: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1945: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1955: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1965: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1975: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1985: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 1995: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2005: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2015: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2025: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2035: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2045: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2055: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2065: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2075: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2085: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2095: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2105: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2115: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2125: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2135: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2145: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2155: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2165: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2175: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2185: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2195: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2205: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2215: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2225: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2235: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2245: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2255: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2265: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2275: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2285: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2295: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2305: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2315: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2325: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2335: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2345: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2355: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2365: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2375: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2385: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2395: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2405: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2415: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2425: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2435: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2445: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2455: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2465: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2475: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2485: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2495: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+        $rose(signal_1) |-> ## [1:TIMEOUT_VAL] $rose(signal_2) ##1 $fell(signal_1) ##1 !signal_2;
+                                                   |
+xmsim: *E,ASRTST (../uvm/cpu_lv1_interface.sv,104): (time 2505 NS) Assertion top.inst_cpu_lv1_if[3].assert_cpu_rd_resp_time has failed (101 cycles, starting 1505 NS)
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2505: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/cpu_lv1_interface.sv(106) @ 2505: reporter [cpu_lv1_interface] Assertion assert_cpu_rd_resp_time Failed: data_in_bus_cpu_lv1 not asserted within 100 cycles after cpu_rd goes high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2515: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2525: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2535: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2545: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2555: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2565: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2575: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2585: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2595: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2605: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2615: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_INFO ../uvm/system_bus_monitor_c.sv(228) @ 2625: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet to be written
+     (access_state && !pready) |=> penable);
+                                         |
+xmsim: *E,ASRTST (../uvm/cpu_apb_interface.sv,218): (time 2625 NS) Assertion top.inst_cpu_apb_if[3].master_access_penable_stable has failed (2 cycles, starting 2615 NS)
+     (access_state && !pready) |=> $stable(psel));
+                                         |
+xmsim: *E,ASRTST (../uvm/cpu_apb_interface.sv,221): (time 2625 NS) Assertion top.inst_cpu_apb_if[3].master_access_psel_stable has failed (2 cycles, starting 2615 NS)
+     (access_state && !pready) |=> $stable(paddr));
+                                         |
+xmsim: *E,ASRTST (../uvm/cpu_apb_interface.sv,224): (time 2625 NS) Assertion top.inst_cpu_apb_if[3].master_access_paddr_stable has failed (2 cycles, starting 2615 NS)
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 2625: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_INFO ../uvm/cpu_driver_c.sv(85) @ 2645: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Ended Driving transaction
+UVM_INFO ../uvm/cpu_driver_c.sv(62) @ 2645: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Input Data to Send:
+---------------------------------------------------------------------------------------------------------------
+Name                           Type               Size  Value                                                  
+---------------------------------------------------------------------------------------------------------------
+trans                          cpu_transaction_c  -     @8029                                                  
+  data                         integral           32    'h82aa9b81                                             
+  address                      integral           32    'hf7a496cf                                             
+  request_type                 request_t          1     WRITE_REQ                                              
+  access_cache_type            access_cache_t     1     DCACHE_ACC                                             
+  begin_time                   time               64    2645                                                   
+  depth                        int                32    'd2                                                    
+  parent sequence (name)       string             28    snoop_invalidate_request_seq                           
+  parent sequence (full name)  string             55    uvm_test_top.tb.vsequencer.snoop_invalidate_request_seq
+  sequencer                    string             32    uvm_test_top.tb.cpu[3].sequencer                       
+---------------------------------------------------------------------------------------------------------------
+
+UVM_INFO ../uvm/system_bus_monitor_c.sv(109) @ 2685: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet creation triggered
+UVM_INFO ../uvm/system_bus_monitor_c.sv(116) @ 2685: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Counter started
+UVM_INFO ../uvm/system_bus_monitor_c.sv(200) @ 2765: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Bus read or bus readX successful
+UVM_INFO ../uvm/system_bus_monitor_c.sv(228) @ 2775: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet to be written
+LRU_UPDATE for LV1 block 3 and index 25b3, new lru_var 0x0 
+UVM_INFO ../uvm/cache_scoreboard_c.sv(539) @ 2795: uvm_test_top.tb.sb [cache_scoreboard_c] cpu_mon_packet from CPU3:
+--------------------------------------------------
+Name            Type              Size  Value     
+--------------------------------------------------
+packet          cpu_mon_packet_c  -     @8006     
+  dat           integral          32    'h82aa9b81
+  address       integral          32    'h4b181542
+  num_cycles    integral          32    'h82      
+  illegal       integral          1     'h0       
+  request_type  request_t         1     READ_REQ  
+  addr_type     addr_t            32    DCACHE    
+--------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(293) @ 2795: uvm_test_top.tb.sb [cache_scoreboard_c] CHECK_DATA CPU3
+UVM_ERROR ../uvm/cache_scoreboard_c.sv(297) @ 2795: uvm_test_top.tb.sb [cache_scoreboard_c] Data MISMATCH!!! expected = aaaa5555 received = 82aa9b81
+UVM_INFO @ 2795: reporter [MISCMP] Miscompare for expected.rd_data: lhs = 'haaaa5555 : rhs = 'h0
+UVM_ERROR ../uvm/sbus_packet_c.sv(107) @ 2795: reporter@@expected [sbus_packet_c] Request is not serviced by expected block on system bus
+UVM_INFO @ 2795: reporter [MISCMP] 1 Miscompare(s) for object s_packet@8016 vs. expected@7964
+UVM_ERROR ../uvm/cache_scoreboard_c.sv(433) @ 2795: uvm_test_top.tb.sb [cache_scoreboard_c] System bus activity MISMATCH!!!
+UVM_INFO ../uvm/cache_scoreboard_c.sv(434) @ 2795: uvm_test_top.tb.sb [cache_scoreboard_c] Expected SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+expected                     sbus_packet_c   -     @7964     
+  bus_req_type               bus_req_t       32    BUS_RD    
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC3 
+  req_address                integral        32    'h4b181540
+  bus_req_snoop              integral        4     'h0       
+  req_serviced_by            serv_by_t       32    SERV_L2   
+  rd_data                    integral        32    'haaaa5555
+  wr_data_snoop              integral        32    'h0       
+  snoop_wr_req_flag          integral        1     'h0       
+  cp_in_cache                integral        1     'h0       
+  shared                     integral        1     'h0       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(435) @ 2795: uvm_test_top.tb.sb [cache_scoreboard_c] Received SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+s_packet                     sbus_packet_c   -     @8016     
+  bus_req_type               bus_req_t       32    BUS_RD    
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC3 
+  req_address                integral        32    'h4b181540
+  bus_req_snoop              integral        4     'h0       
+  req_serviced_by            serv_by_t       32    SERV_NONE 
+  rd_data                    integral        32    'h0       
+  wr_data_snoop              integral        32    'h0       
+  snoop_wr_req_flag          integral        1     'h0       
+  cp_in_cache                integral        1     'h0       
+  shared                     integral        1     'h0       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(137) @ 2795: uvm_test_top.tb.sb [cache_scoreboard_c] Starting cache set fill
+UVM_INFO ../uvm/cache_scoreboard_c.sv(482) @ 2795: uvm_test_top.tb.sb [cache_scoreboard_c] Miss=1
+UVM_INFO ../uvm/cache_scoreboard_c.sv(213) @ 2795: uvm_test_top.tb.sb [cache_scoreboard_c] LRU STATE INFO! set index=550 lrustate=000 line accessed/replaced = 3
+UVM_INFO ../uvm/cpu_driver_c.sv(85) @ 2815: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Ended Driving transaction
+UVM_INFO ../uvm/cpu_driver_c.sv(62) @ 2815: uvm_test_top.tb.cpu[0].driver [cpu_driver_c] Input Data to Send:
+---------------------------------------------------------------------------------------------------------------
+Name                           Type               Size  Value                                                  
+---------------------------------------------------------------------------------------------------------------
+trans                          cpu_transaction_c  -     @546                                                   
+  data                         integral           32    'hb140c3c2                                             
+  address                      integral           32    'h4b181542                                             
+  request_type                 request_t          1     WRITE_REQ                                              
+  access_cache_type            access_cache_t     1     DCACHE_ACC                                             
+  begin_time                   time               64    2815                                                   
+  depth                        int                32    'd2                                                    
+  parent sequence (name)       string             28    snoop_invalidate_request_seq                           
+  parent sequence (full name)  string             55    uvm_test_top.tb.vsequencer.snoop_invalidate_request_seq
+  sequencer                    string             32    uvm_test_top.tb.cpu[0].sequencer                       
+---------------------------------------------------------------------------------------------------------------
+
+UVM_INFO ../uvm/cpu_driver_c.sv(62) @ 2845: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Input Data to Send:
+---------------------------------------------------------------------------------------------------------------
+Name                           Type               Size  Value                                                  
+---------------------------------------------------------------------------------------------------------------
+trans2                         cpu_transaction_c  -     @7903                                                  
+  data                         integral           32    'h5555aaaa                                             
+  address                      integral           32    'hf7a496cf                                             
+  request_type                 request_t          1     READ_REQ                                               
+  access_cache_type            access_cache_t     1     DCACHE_ACC                                             
+  begin_time                   time               64    2845                                                   
+  depth                        int                32    'd2                                                    
+  parent sequence (name)       string             28    snoop_invalidate_request_seq                           
+  parent sequence (full name)  string             55    uvm_test_top.tb.vsequencer.snoop_invalidate_request_seq
+  sequencer                    string             32    uvm_test_top.tb.cpu[3].sequencer                       
+---------------------------------------------------------------------------------------------------------------
+
+UVM_INFO ../uvm/system_bus_monitor_c.sv(109) @ 2935: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet creation triggered
+UVM_INFO ../uvm/system_bus_monitor_c.sv(116) @ 2935: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Counter started
+UVM_INFO ../uvm/system_bus_monitor_c.sv(200) @ 3015: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Bus read or bus readX successful
+UVM_INFO ../uvm/system_bus_monitor_c.sv(228) @ 3025: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet to be written
+LRU_UPDATE for LV1 block 3 and index 550, new lru_var 0x0 
+UVM_INFO ../uvm/cache_scoreboard_c.sv(515) @ 3045: uvm_test_top.tb.sb [cache_scoreboard_c] cpu_mon_packet from CPU0:
+--------------------------------------------------
+Name            Type              Size  Value     
+--------------------------------------------------
+packet          cpu_mon_packet_c  -     @8077     
+  dat           integral          32    'hb140c3c2
+  address       integral          32    'h4b181542
+  num_cycles    integral          32    'h11c     
+  illegal       integral          1     'h0       
+  request_type  request_t         1     READ_REQ  
+  addr_type     addr_t            32    DCACHE    
+--------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(293) @ 3045: uvm_test_top.tb.sb [cache_scoreboard_c] CHECK_DATA CPU0
+UVM_ERROR ../uvm/cache_scoreboard_c.sv(297) @ 3045: uvm_test_top.tb.sb [cache_scoreboard_c] Data MISMATCH!!! expected = 82aa9b81 received = b140c3c2
+UVM_INFO @ 3045: reporter [MISCMP] Miscompare for expected.rd_data: lhs = 'h82aa9b81 : rhs = 'h0
+UVM_ERROR ../uvm/sbus_packet_c.sv(95) @ 3045: reporter@@expected [sbus_packet_c] Request is can be serviced by snoop processor, but it is not done
+UVM_INFO @ 3045: reporter [MISCMP] 3 Miscompare(s) (1 shown) for object s_packet@8084 vs. expected@8144
+UVM_ERROR ../uvm/cache_scoreboard_c.sv(433) @ 3045: uvm_test_top.tb.sb [cache_scoreboard_c] System bus activity MISMATCH!!!
+UVM_INFO ../uvm/cache_scoreboard_c.sv(434) @ 3045: uvm_test_top.tb.sb [cache_scoreboard_c] Expected SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+expected                     sbus_packet_c   -     @8144     
+  bus_req_type               bus_req_t       32    BUS_RD    
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC0 
+  req_address                integral        32    'h4b181540
+  bus_req_snoop              integral        4     'h8       
+  req_serviced_by            serv_by_t       32    SERV_NONE 
+  rd_data                    integral        32    'h82aa9b81
+  wr_data_snoop              integral        32    'h0       
+  snoop_wr_req_flag          integral        1     'h0       
+  cp_in_cache                integral        1     'h1       
+  shared                     integral        1     'h1       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(435) @ 3045: uvm_test_top.tb.sb [cache_scoreboard_c] Received SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+s_packet                     sbus_packet_c   -     @8084     
+  bus_req_type               bus_req_t       32    BUS_RD    
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC0 
+  req_address                integral        32    'h4b181540
+  bus_req_snoop              integral        4     'h0       
+  req_serviced_by            serv_by_t       32    SERV_NONE 
+  rd_data                    integral        32    'h0       
+  wr_data_snoop              integral        32    'h0       
+  snoop_wr_req_flag          integral        1     'h0       
+  cp_in_cache                integral        1     'h0       
+  shared                     integral        1     'h0       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(137) @ 3045: uvm_test_top.tb.sb [cache_scoreboard_c] Starting cache set fill
+UVM_INFO ../uvm/cache_scoreboard_c.sv(482) @ 3045: uvm_test_top.tb.sb [cache_scoreboard_c] Miss=1
+UVM_INFO ../uvm/cache_scoreboard_c.sv(213) @ 3045: uvm_test_top.tb.sb [cache_scoreboard_c] LRU STATE INFO! set index=550 lrustate=000 line accessed/replaced = 3
+UVM_INFO ../uvm/cpu_driver_c.sv(85) @ 3065: uvm_test_top.tb.cpu[0].driver [cpu_driver_c] Ended Driving transaction
+LRU_UPDATE for LV1 block 3 and index 25b3, new lru_var 0x0 
+UVM_INFO ../uvm/cache_scoreboard_c.sv(539) @ 3085: uvm_test_top.tb.sb [cache_scoreboard_c] cpu_mon_packet from CPU3:
+--------------------------------------------------
+Name            Type              Size  Value     
+--------------------------------------------------
+packet          cpu_mon_packet_c  -     @7990     
+  dat           integral          32    'h82aa9b81
+  address       integral          32    'hf7a496cf
+  num_cycles    integral          32    'h2       
+  illegal       integral          1     'h0       
+  request_type  request_t         1     READ_REQ  
+  addr_type     addr_t            32    DCACHE    
+--------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(293) @ 3085: uvm_test_top.tb.sb [cache_scoreboard_c] CHECK_DATA CPU3
+UVM_ERROR ../uvm/cache_scoreboard_c.sv(297) @ 3085: uvm_test_top.tb.sb [cache_scoreboard_c] Data MISMATCH!!! expected = 5555aaaa received = 82aa9b81
+UVM_INFO @ 3085: reporter [MISCMP] Miscompare for expected.bus_req_type: lhs = BUS_RD : rhs = BUS_RDX
+UVM_INFO @ 3085: reporter [MISCMP] 1 Miscompare(s) for object s_packet@7986 vs. expected@7919
+UVM_ERROR ../uvm/cache_scoreboard_c.sv(433) @ 3085: uvm_test_top.tb.sb [cache_scoreboard_c] System bus activity MISMATCH!!!
+UVM_INFO ../uvm/cache_scoreboard_c.sv(434) @ 3085: uvm_test_top.tb.sb [cache_scoreboard_c] Expected SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+expected                     sbus_packet_c   -     @7919     
+  bus_req_type               bus_req_t       32    BUS_RD    
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC3 
+  req_address                integral        32    'hf7a496cc
+  bus_req_snoop              integral        4     'h0       
+  req_serviced_by            serv_by_t       32    SERV_L2   
+  rd_data                    integral        32    'h5555aaaa
+  wr_data_snoop              integral        32    'h0       
+  snoop_wr_req_flag          integral        1     'h0       
+  cp_in_cache                integral        1     'h0       
+  shared                     integral        1     'h0       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(435) @ 3085: uvm_test_top.tb.sb [cache_scoreboard_c] Received SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+s_packet                     sbus_packet_c   -     @7986     
+  bus_req_type               bus_req_t       32    BUS_RDX   
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC3 
+  req_address                integral        32    'hf7a496cc
+  bus_req_snoop              integral        4     'h0       
+  req_serviced_by            serv_by_t       32    SERV_L2   
+  rd_data                    integral        32    'h5555aaaa
+  wr_data_snoop              integral        32    'h0       
+  snoop_wr_req_flag          integral        1     'h0       
+  cp_in_cache                integral        1     'h0       
+  shared                     integral        1     'h0       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(137) @ 3085: uvm_test_top.tb.sb [cache_scoreboard_c] Starting cache set fill
+UVM_INFO ../uvm/cache_scoreboard_c.sv(482) @ 3085: uvm_test_top.tb.sb [cache_scoreboard_c] Miss=1
+UVM_INFO ../uvm/cache_scoreboard_c.sv(213) @ 3085: uvm_test_top.tb.sb [cache_scoreboard_c] LRU STATE INFO! set index=25b3 lrustate=000 line accessed/replaced = 3
+UVM_INFO ../uvm/cpu_driver_c.sv(85) @ 3095: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Ended Driving transaction
+UVM_INFO ../uvm/cpu_driver_c.sv(62) @ 3095: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Input Data to Send:
+---------------------------------------------------------------------------------------------------------------
+Name                           Type               Size  Value                                                  
+---------------------------------------------------------------------------------------------------------------
+trans                          cpu_transaction_c  -     @8010                                                  
+  data                         integral           32    'hf28c5b69                                             
+  address                      integral           32    'h4b181542                                             
+  request_type                 request_t          1     WRITE_REQ                                              
+  access_cache_type            access_cache_t     1     DCACHE_ACC                                             
+  begin_time                   time               64    3095                                                   
+  depth                        int                32    'd2                                                    
+  parent sequence (name)       string             28    snoop_invalidate_request_seq                           
+  parent sequence (full name)  string             55    uvm_test_top.tb.vsequencer.snoop_invalidate_request_seq
+  sequencer                    string             32    uvm_test_top.tb.cpu[3].sequencer                       
+---------------------------------------------------------------------------------------------------------------
+
+UVM_INFO ../uvm/system_bus_monitor_c.sv(109) @ 3325: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet creation triggered
+UVM_INFO ../uvm/system_bus_monitor_c.sv(116) @ 3325: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Counter started
+UVM_INFO ../uvm/system_bus_monitor_c.sv(179) @ 3355: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Snoop is granted access
+UVM_INFO ../uvm/system_bus_monitor_c.sv(190) @ 3365: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Snoop wrote some data
+UVM_INFO ../uvm/system_bus_monitor_c.sv(200) @ 3425: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Bus read or bus readX successful
+UVM_INFO ../uvm/system_bus_monitor_c.sv(228) @ 3435: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet to be written
+LRU_UPDATE for LV1 block 3 and index 550, new lru_var 0x0 
+UVM_INFO ../uvm/cache_scoreboard_c.sv(539) @ 3455: uvm_test_top.tb.sb [cache_scoreboard_c] cpu_mon_packet from CPU3:
+--------------------------------------------------
+Name            Type              Size  Value     
+--------------------------------------------------
+packet          cpu_mon_packet_c  -     @7942     
+  dat           integral          32    'hf28c5b69
+  address       integral          32    'h4b181542
+  num_cycles    integral          32    'hf       
+  illegal       integral          1     'h0       
+  request_type  request_t         1     WRITE_REQ 
+  addr_type     addr_t            32    DCACHE    
+--------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(274) @ 3455: uvm_test_top.tb.sb [cache_scoreboard_c] CHECK_DATA CPU3
+WRITE Request
+UVM_INFO @ 3455: reporter [MISCMP] Miscompare for expected.bus_req_type: lhs = INVALIDATE : rhs = BUS_RDX
+UVM_ERROR ../uvm/sbus_packet_c.sv(101) @ 3455: reporter@@expected [sbus_packet_c] Request is serviced by Level2. This is not Expected
+UVM_INFO @ 3455: reporter [MISCMP] 1 Miscompare(s) for object s_packet@7994 vs. expected@8116
+UVM_ERROR ../uvm/cache_scoreboard_c.sv(433) @ 3455: uvm_test_top.tb.sb [cache_scoreboard_c] System bus activity MISMATCH!!!
+UVM_INFO ../uvm/cache_scoreboard_c.sv(434) @ 3455: uvm_test_top.tb.sb [cache_scoreboard_c] Expected SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+expected                     sbus_packet_c   -     @8116     
+  bus_req_type               bus_req_t       32    INVALIDATE
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC3 
+  req_address                integral        32    'h4b181540
+  bus_req_snoop              integral        4     'h0       
+  req_serviced_by            serv_by_t       32    SERV_NONE 
+  rd_data                    integral        32    'h0       
+  wr_data_snoop              integral        32    'h0       
+  snoop_wr_req_flag          integral        1     'h0       
+  cp_in_cache                integral        1     'h0       
+  shared                     integral        1     'h0       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(435) @ 3455: uvm_test_top.tb.sb [cache_scoreboard_c] Received SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+s_packet                     sbus_packet_c   -     @7994     
+  bus_req_type               bus_req_t       32    BUS_RDX   
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC3 
+  req_address                integral        32    'h4b181540
+  bus_req_snoop              integral        4     'h1       
+  req_serviced_by            serv_by_t       32    SERV_L2   
+  rd_data                    integral        32    'hb140c3c2
+  wr_data_snoop              integral        32    'hb140c3c2
+  snoop_wr_req_flag          integral        1     'h1       
+  cp_in_cache                integral        1     'h1       
+  shared                     integral        1     'h0       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(482) @ 3455: uvm_test_top.tb.sb [cache_scoreboard_c] Miss=0
+UVM_INFO ../uvm/cache_scoreboard_c.sv(213) @ 3455: uvm_test_top.tb.sb [cache_scoreboard_c] LRU STATE INFO! set index=550 lrustate=000 line accessed/replaced = 3
+UVM_INFO ../uvm/cpu_driver_c.sv(85) @ 3475: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Ended Driving transaction
+UVM_INFO ../uvm/cpu_driver_c.sv(62) @ 3475: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Input Data to Send:
+---------------------------------------------------------------------------------------------------------------
+Name                           Type               Size  Value                                                  
+---------------------------------------------------------------------------------------------------------------
+trans                          cpu_transaction_c  -     @7875                                                  
+  data                         integral           32    'haaaa5555                                             
+  address                      integral           32    'h4b181542                                             
+  request_type                 request_t          1     READ_REQ                                               
+  access_cache_type            access_cache_t     1     DCACHE_ACC                                             
+  begin_time                   time               64    3475                                                   
+  depth                        int                32    'd2                                                    
+  parent sequence (name)       string             28    snoop_invalidate_request_seq                           
+  parent sequence (full name)  string             55    uvm_test_top.tb.vsequencer.snoop_invalidate_request_seq
+  sequencer                    string             32    uvm_test_top.tb.cpu[3].sequencer                       
+---------------------------------------------------------------------------------------------------------------
+
+LRU_UPDATE for LV1 block 3 and index 550, new lru_var 0x0 
+UVM_INFO ../uvm/cache_scoreboard_c.sv(539) @ 3655: uvm_test_top.tb.sb [cache_scoreboard_c] cpu_mon_packet from CPU3:
+--------------------------------------------------
+Name            Type              Size  Value     
+--------------------------------------------------
+packet          cpu_mon_packet_c  -     @7860     
+  dat           integral          32    'hf28c5b69
+  address       integral          32    'h4b181542
+  num_cycles    integral          32    'h2       
+  illegal       integral          1     'h0       
+  request_type  request_t         1     READ_REQ  
+  addr_type     addr_t            32    DCACHE    
+--------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(293) @ 3655: uvm_test_top.tb.sb [cache_scoreboard_c] CHECK_DATA CPU3
+UVM_INFO ../uvm/cache_scoreboard_c.sv(295) @ 3655: uvm_test_top.tb.sb [cache_scoreboard_c] Data match!!! expected = f28c5b69 received = f28c5b69
+UVM_INFO ../uvm/cache_scoreboard_c.sv(424) @ 3655: uvm_test_top.tb.sb [cache_scoreboard_c] No System bus activity expected!! match for this request
+UVM_INFO ../uvm/cache_scoreboard_c.sv(482) @ 3655: uvm_test_top.tb.sb [cache_scoreboard_c] Miss=0
+UVM_INFO ../uvm/cache_scoreboard_c.sv(213) @ 3655: uvm_test_top.tb.sb [cache_scoreboard_c] LRU STATE INFO! set index=550 lrustate=000 line accessed/replaced = 3
+UVM_INFO ../uvm/cpu_driver_c.sv(85) @ 3665: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Ended Driving transaction
+UVM_INFO ../uvm/cpu_driver_c.sv(62) @ 3665: uvm_test_top.tb.cpu[0].driver [cpu_driver_c] Input Data to Send:
+---------------------------------------------------------------------------------------------------------------
+Name                           Type               Size  Value                                                  
+---------------------------------------------------------------------------------------------------------------
+trans                          cpu_transaction_c  -     @8121                                                  
+  data                         integral           32    'haaaa5555                                             
+  address                      integral           32    'h4b181542                                             
+  request_type                 request_t          1     READ_REQ                                               
+  access_cache_type            access_cache_t     1     DCACHE_ACC                                             
+  begin_time                   time               64    3665                                                   
+  depth                        int                32    'd2                                                    
+  parent sequence (name)       string             28    snoop_invalidate_request_seq                           
+  parent sequence (full name)  string             55    uvm_test_top.tb.vsequencer.snoop_invalidate_request_seq
+  sequencer                    string             32    uvm_test_top.tb.cpu[0].sequencer                       
+---------------------------------------------------------------------------------------------------------------
+
+UVM_INFO ../uvm/system_bus_monitor_c.sv(109) @ 3805: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet creation triggered
+UVM_INFO ../uvm/system_bus_monitor_c.sv(116) @ 3805: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Counter started
+xmsim: *E,ASRTST (../uvm/system_bus_interface.sv,210): (time 3825 NS) Assertion top.inst_system_bus_if.assert_lv2_rd_when_bus_rd_rdx has failed 
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 3825: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_INFO ../uvm/system_bus_monitor_c.sv(179) @ 3835: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Snoop is granted access
+xmsim: *E,ASRTST (../uvm/system_bus_interface.sv,61): (time 3835 NS) Assertion top.inst_system_bus_if.assert_read_response has failed 
+UVM_ERROR ../uvm/system_bus_interface.sv(63) @ 3835: reporter [system_bus_interface] Assertion assert_read_response Failed: lv2_rd not asserted before either data_in_bus_lv1_lv2 or cp_in_cache goes high 
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 3835: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_INFO ../uvm/system_bus_monitor_c.sv(190) @ 3845: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Snoop wrote some data
+UVM_ERROR ../uvm/system_bus_interface.sv(63) @ 3845: reporter [system_bus_interface] Assertion assert_read_response Failed: lv2_rd not asserted before either data_in_bus_lv1_lv2 or cp_in_cache goes high 
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 3845: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_ERROR ../uvm/system_bus_interface.sv(63) @ 3855: reporter [system_bus_interface] Assertion assert_read_response Failed: lv2_rd not asserted before either data_in_bus_lv1_lv2 or cp_in_cache goes high 
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 3855: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_INFO ../uvm/system_bus_monitor_c.sv(200) @ 3865: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Bus read or bus readX successful
+UVM_ERROR ../uvm/system_bus_interface.sv(63) @ 3865: reporter [system_bus_interface] Assertion assert_read_response Failed: lv2_rd not asserted before either data_in_bus_lv1_lv2 or cp_in_cache goes high 
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 3865: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+UVM_INFO ../uvm/system_bus_monitor_c.sv(228) @ 3875: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet to be written
+UVM_ERROR ../uvm/system_bus_interface.sv(63) @ 3875: reporter [system_bus_interface] Assertion assert_read_response Failed: lv2_rd not asserted before either data_in_bus_lv1_lv2 or cp_in_cache goes high 
+UVM_ERROR ../uvm/system_bus_interface.sv(212) @ 3875: reporter [system_bus_interface] Assertion assert_lv2_rd_when_bus_rd_rdx Failed: Either bus_rd or bus_rdx is high, but lv2_rd is not high
+LRU_UPDATE for LV1 block 3 and index 550, new lru_var 0x0 
+UVM_ERROR ../uvm/system_bus_interface.sv(63) @ 3885: reporter [system_bus_interface] Assertion assert_read_response Failed: lv2_rd not asserted before either data_in_bus_lv1_lv2 or cp_in_cache goes high 
+UVM_INFO ../uvm/cache_scoreboard_c.sv(515) @ 3905: uvm_test_top.tb.sb [cache_scoreboard_c] cpu_mon_packet from CPU0:
+--------------------------------------------------
+Name            Type              Size  Value     
+--------------------------------------------------
+packet          cpu_mon_packet_c  -     @7935     
+  dat           integral          32    'hf28c5b69
+  address       integral          32    'h4b181542
+  num_cycles    integral          32    'hb       
+  illegal       integral          1     'h0       
+  request_type  request_t         1     READ_REQ  
+  addr_type     addr_t            32    DCACHE    
+--------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(293) @ 3905: uvm_test_top.tb.sb [cache_scoreboard_c] CHECK_DATA CPU0
+UVM_INFO ../uvm/cache_scoreboard_c.sv(295) @ 3905: uvm_test_top.tb.sb [cache_scoreboard_c] Data match!!! expected = f28c5b69 received = f28c5b69
+UVM_INFO @ 3905: reporter [MISCMP] Miscompare for expected.bus_req_type: lhs = BUS_RD : rhs = BUS_RDX
+UVM_ERROR ../uvm/sbus_packet_c.sv(101) @ 3905: reporter@@expected [sbus_packet_c] Request is serviced by Level2. This is not Expected
+UVM_INFO @ 3905: reporter [MISCMP] 1 Miscompare(s) for object s_packet@7898 vs. expected@546
+UVM_ERROR ../uvm/cache_scoreboard_c.sv(433) @ 3905: uvm_test_top.tb.sb [cache_scoreboard_c] System bus activity MISMATCH!!!
+UVM_INFO ../uvm/cache_scoreboard_c.sv(434) @ 3905: uvm_test_top.tb.sb [cache_scoreboard_c] Expected SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+expected                     sbus_packet_c   -     @546      
+  bus_req_type               bus_req_t       32    BUS_RD    
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC0 
+  req_address                integral        32    'h4b181540
+  bus_req_snoop              integral        4     'h8       
+  req_serviced_by            serv_by_t       32    SERV_NONE 
+  rd_data                    integral        32    'hf28c5b69
+  wr_data_snoop              integral        32    'hf28c5b69
+  snoop_wr_req_flag          integral        1     'h1       
+  cp_in_cache                integral        1     'h1       
+  shared                     integral        1     'h1       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(435) @ 3905: uvm_test_top.tb.sb [cache_scoreboard_c] Received SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+s_packet                     sbus_packet_c   -     @7898     
+  bus_req_type               bus_req_t       32    BUS_RDX   
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC0 
+  req_address                integral        32    'h4b181540
+  bus_req_snoop              integral        4     'h0       
+  req_serviced_by            serv_by_t       32    SERV_L2   
+  rd_data                    integral        32    'haaaa5555
+  wr_data_snoop              integral        32    'h0       
+  snoop_wr_req_flag          integral        1     'h0       
+  cp_in_cache                integral        1     'h0       
+  shared                     integral        1     'h0       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(142) @ 3905: uvm_test_top.tb.sb [cache_scoreboard_c] Way empty
+UVM_INFO ../uvm/cache_scoreboard_c.sv(482) @ 3905: uvm_test_top.tb.sb [cache_scoreboard_c] Miss=1
+UVM_INFO ../uvm/cache_scoreboard_c.sv(213) @ 3905: uvm_test_top.tb.sb [cache_scoreboard_c] LRU STATE INFO! set index=550 lrustate=000 line accessed/replaced = 3
+UVM_INFO ../uvm/cpu_driver_c.sv(85) @ 3915: uvm_test_top.tb.cpu[0].driver [cpu_driver_c] Ended Driving transaction
+UVM_INFO ../uvm/virtual_seqs.sv(54) @ 3915: uvm_test_top.tb.vsequencer@@snoop_invalidate_request_seq [snoop_invalidate_request_seq] drop_objection
+UVM_INFO /opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 3915: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_ERROR ../uvm/cache_scoreboard_c.sv(450) @ 3915: uvm_test_top.tb.sb [cache_scoreboard_c] Additional System Bus activity is observed for CPU0
+UVM_INFO ../uvm/cache_scoreboard_c.sv(459) @ 3915: uvm_test_top.tb.sb [cache_scoreboard_c] Received SBUS Packet 0:
+--------------------------------------------------------------
+Name                         Type            Size  Value      
+--------------------------------------------------------------
+s_packet                     sbus_packet_c   -     @8095      
+  bus_req_type               bus_req_t       32    BUS_RD     
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC0  
+  req_address                integral        32    'h4b181540 
+  bus_req_snoop              integral        4     'h8        
+  req_serviced_by            serv_by_t       32    SERV_SNOOP3
+  rd_data                    integral        32    'hf28c5b69 
+  wr_data_snoop              integral        32    'hf28c5b69 
+  snoop_wr_req_flag          integral        1     'h1        
+  cp_in_cache                integral        1     'h1        
+  shared                     integral        1     'h1        
+  service_time               integral        32    'h0        
+  proc_evict_dirty_blk_addr  integral        32    'h0        
+  proc_evict_dirty_blk_data  integral        32    'h0        
+  proc_evict_dirty_blk_flag  integral        1     'h0        
+--------------------------------------------------------------
+
+---Test Summary---
+
+---Final Test Status---
+
+Test FAIL
+xmsim: *E,ERRSEV (../test/base_test.sv,65): (time 3915 NS).
+top.base_test.report_phase
+ _____ _    ___ _
+|  ___/ \  |_ _| |
+| |_ / _ \  | || |
+|  _/ ___ \ | || |___
+|_|/_/   \_\___|_____|
+
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  113
+UVM_WARNING :    0
+UVM_ERROR :  249
+UVM_FATAL :    0
+** Report counts by id
+[MISCMP]    10
+[RNTST]     1
+[TEST_DONE]     1
+[TOP]     1
+[UVMTOP]     1
+[cache_scoreboard_c]    52
+[cpu_driver_c]    20
+[cpu_lv1_interface]     2
+[cpu_monitor_c]     4
+[sbus_packet_c]     4
+[snoop_invalidate_request]     1
+[snoop_invalidate_request_seq]     4
+[system_bus_interface]   234
+[system_bus_monitor_c]    27
+Simulation complete via $finish(1) at time 3915 NS + 50
+/opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> exit
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_current_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_current_mesi_state@2874_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 81.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_updated_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_updated_mesi_state@2875_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 82.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_proc_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_mesi_proc_trans@2876_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 128.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_snoop_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_mesi_snoop_trans@2877_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 129.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_lru_state@2878_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 164.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_lru_trans@2879_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 206.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_current_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_current_mesi_state@2880_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 81.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_updated_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_updated_mesi_state@2881_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 82.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_proc_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_mesi_proc_trans@2882_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 128.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_snoop_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_mesi_snoop_trans@2883_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 129.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_lru_state@2884_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 164.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_lru_trans@2885_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 206.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_current_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_current_mesi_state@2886_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 81.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_updated_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_updated_mesi_state@2887_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 82.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_proc_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_mesi_proc_trans@2888_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 128.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_snoop_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_mesi_snoop_trans@2889_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 129.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_lru_state@2890_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 164.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_lru_trans@2891_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 206.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_current_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_current_mesi_state@2892_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 81.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_updated_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_updated_mesi_state@2893_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 82.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_proc_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_mesi_proc_trans@2894_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 128.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_snoop_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_mesi_snoop_trans@2895_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 129.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_lru_state@2896_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 164.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_lru_trans@2897_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 206.
+
+coverage setup:
+  workdir  :  ./cov_work
+  dutinst  :  top(top)
+  scope    :  scope
+  testname :  snoop_invalidate_request
+  Coverage database dumped with the set_code_fine_grained_merging command during elaboration.
+
+coverage files:
+  model(design data) :  ./cov_work/scope/icc_38a35e35_1f1f61f2.ucm (reused)
+  data               :  ./cov_work/scope/snoop_invalidate_request/icc_38a35e35_1f1f61f2.ucd
+TOOL:	xrun	22.03-s012: Exiting on Dec 06, 2026 at 22:46:52 CST  (total: 00:00:01)

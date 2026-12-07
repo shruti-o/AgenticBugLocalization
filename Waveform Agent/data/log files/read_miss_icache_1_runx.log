@@ -1,0 +1,471 @@
+TOOL:	xrun	22.03-s012: Started on Dec 06, 2026 at 22:46:27 CST
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+xrun: 22.03-s012: (c) Copyright 1995-2023 Cadence Design Systems, Inc.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xrun: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+SOFTINCLUDE $SYSTEM_CDS_LIB_DIR/cds.lib
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,3): cds.lib Invalid environment variable ''.
+DEFINE basic $CDK_DIR/lib/basic
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,4): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Analog_Parts $CDK_DIR/lib/NCSU_Analog_Parts
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,5): cds.lib Invalid environment variable ''.
+DEFINE NCSU_Digital_Parts $CDK_DIR/lib/NCSU_Digital_Parts
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,6): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami06 $CDK_DIR/lib/NCSU_TechLib_ami06
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,8): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_ami16 $CDK_DIR/lib/NCSU_TechLib_ami16
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,9): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_hp06 $CDK_DIR/lib/NCSU_TechLib_hp06
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,10): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02 $CDK_DIR/lib/NCSU_TechLib_tsmc02
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,11): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc02d $CDK_DIR/lib/NCSU_TechLib_tsmc02d
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,12): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03 $CDK_DIR/lib/NCSU_TechLib_tsmc03
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,13): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc03d $CDK_DIR/lib/NCSU_TechLib_tsmc03d
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,14): cds.lib Invalid environment variable ''.
+DEFINE NCSU_TechLib_tsmc04_4M2P $CDK_DIR/lib/NCSU_TechLib_tsmc04_4M2P
+|
+xmsim: *W,DLCVAR (/home/ugrads/a/aashikhab/cds.lib,15): cds.lib Invalid environment variable ''.
+Loading snapshot worklib.top:sv .................... Done
+SVSEED set from command line: 10868
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/coe/cadence/XCELIUM/tools/xcelium/files/xmsimrc
+xcelium> source /opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv/files/tcl/uvm_sim.tcl
+xcelium> database -open waves -into waves.shm -default
+Created default SHM database waves
+xcelium> probe -create top -all -memories -depth all -tasks -functions -all -database waves -waveform 
+xmsim: *W,PRFRTNEV: (-FUNCTION) Database must be opened in -EVENT mode to capture calling scope data.
+xmsim: *W,PRLDYN: The design contains dynamic objects. The "-all" option excludes dynamic objects to improve performance. To enable probing of dynamic objects the "-all -dynamic" options should be added to the probe command.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_wrapper_lv2.inst_cache_block_lv2.inst_main_func_lv2.cache_var" of 2097152 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 2097152' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_wrapper_lv2.inst_cache_block_lv2.inst_main_func_lv2.cache_proc_contr" of 2097152 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 2097152' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_wrapper_lv2.inst_cache_controller_lv2.inst_lru_block_lv2.lru_var" of 262144 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 262144' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_0.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_0.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_0.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_0.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_1.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_1.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_1.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_1.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_2.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_2.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_2.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_2.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_3.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_3.inst_cache_wrapper_lv1_dl.inst_cache_block_lv1_dl.inst_main_func_lv1_dl.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_3.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_var" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+xmsim: *W,LMTMSG: unpacked array at "top.inst_cache_top.inst_cache_lv1_multicore.inst_cache_lv1_unicore_3.inst_cache_wrapper_lv1_il.inst_cache_block_lv1_il.inst_main_func_lv1_il.cache_proc_contr" of 65536 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 65536' to adjust limit.
+Created probe 1
+xcelium> database -open waves_vcd -vcd -into waves.vcd 
+Created VCD database waves_vcd
+xcelium> probe -create top -all -depth all -database waves_vcd
+Created probe 2
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (22.03-s012)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO ../uvm/top.sv(334) @ 0: reporter [TOP] Starting UVM test
+UVM_INFO @ 0: reporter [RNTST] Running test read_miss_icache...
+UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+---------------------------------------------------------------------
+Name                        Type                     Size  Value     
+---------------------------------------------------------------------
+uvm_test_top                read_miss_icache         -     @3027     
+  tb                        env                      -     @3136     
+    cpu[0]                  cpu_agent_c              -     @3168     
+      driver                cpu_driver_c             -     @4979     
+        rsp_port            uvm_analysis_port        -     @5130     
+          recording_detail  integral                 32    'd1       
+        seq_item_port       uvm_seq_item_pull_port   -     @5081     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+      monitor               cpu_monitor_c            -     @4307     
+        mon_out             uvm_analysis_port        -     @4362     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+      sequencer             cpu_sequencer_c          -     @4393     
+        rsp_export          uvm_analysis_export      -     @4450     
+          recording_detail  integral                 32    'd1       
+        seq_item_export     uvm_seq_item_pull_imp    -     @5000     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+        arbitration_queue   array                    0     -         
+        lock_queue          array                    0     -         
+        num_last_reqs       integral                 32    'd1       
+        num_last_rsps       integral                 32    'd1       
+      is_active             uvm_active_passive_enum  1     UVM_ACTIVE
+      recording_detail      integral                 32    'd1       
+    cpu[1]                  cpu_agent_c              -     @3167     
+      driver                cpu_driver_c             -     @5841     
+        rsp_port            uvm_analysis_port        -     @5986     
+          recording_detail  integral                 32    'd1       
+        seq_item_port       uvm_seq_item_pull_port   -     @5938     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+      monitor               cpu_monitor_c            -     @5187     
+        mon_out             uvm_analysis_port        -     @5235     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+      sequencer             cpu_sequencer_c          -     @5265     
+        rsp_export          uvm_analysis_export      -     @5321     
+          recording_detail  integral                 32    'd1       
+        seq_item_export     uvm_seq_item_pull_imp    -     @5861     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+        arbitration_queue   array                    0     -         
+        lock_queue          array                    0     -         
+        num_last_reqs       integral                 32    'd1       
+        num_last_rsps       integral                 32    'd1       
+      is_active             uvm_active_passive_enum  1     UVM_ACTIVE
+      recording_detail      integral                 32    'd1       
+    cpu[2]                  cpu_agent_c              -     @3197     
+      driver                cpu_driver_c             -     @6689     
+        rsp_port            uvm_analysis_port        -     @6834     
+          recording_detail  integral                 32    'd1       
+        seq_item_port       uvm_seq_item_pull_port   -     @6786     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+      monitor               cpu_monitor_c            -     @6035     
+        mon_out             uvm_analysis_port        -     @6083     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+      sequencer             cpu_sequencer_c          -     @6113     
+        rsp_export          uvm_analysis_export      -     @6169     
+          recording_detail  integral                 32    'd1       
+        seq_item_export     uvm_seq_item_pull_imp    -     @6709     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+        arbitration_queue   array                    0     -         
+        lock_queue          array                    0     -         
+        num_last_reqs       integral                 32    'd1       
+        num_last_rsps       integral                 32    'd1       
+      is_active             uvm_active_passive_enum  1     UVM_ACTIVE
+      recording_detail      integral                 32    'd1       
+    cpu[3]                  cpu_agent_c              -     @3227     
+      driver                cpu_driver_c             -     @7537     
+        rsp_port            uvm_analysis_port        -     @7682     
+          recording_detail  integral                 32    'd1       
+        seq_item_port       uvm_seq_item_pull_port   -     @7634     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+      monitor               cpu_monitor_c            -     @6883     
+        mon_out             uvm_analysis_port        -     @6931     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+      sequencer             cpu_sequencer_c          -     @6961     
+        rsp_export          uvm_analysis_export      -     @7017     
+          recording_detail  integral                 32    'd1       
+        seq_item_export     uvm_seq_item_pull_imp    -     @7557     
+          recording_detail  integral                 32    'd1       
+        recording_detail    integral                 32    'd1       
+        arbitration_queue   array                    0     -         
+        lock_queue          array                    0     -         
+        num_last_reqs       integral                 32    'd1       
+        num_last_rsps       integral                 32    'd1       
+      is_active             uvm_active_passive_enum  1     UVM_ACTIVE
+      recording_detail      integral                 32    'd1       
+    sb                      cache_scoreboard_c       -     @4010     
+      sb_cpu0m              uvm_analysis_imp_cpu0m   -     @4076     
+        recording_detail    integral                 32    'd1       
+      sb_cpu1m              uvm_analysis_imp_cpu1m   -     @4127     
+        recording_detail    integral                 32    'd1       
+      sb_cpu2m              uvm_analysis_imp_cpu2m   -     @4176     
+        recording_detail    integral                 32    'd1       
+      sb_cpu3m              uvm_analysis_imp_cpu3m   -     @4225     
+        recording_detail    integral                 32    'd1       
+      sb_sbus               uvm_analysis_imp_sbus    -     @4274     
+        recording_detail    integral                 32    'd1       
+      recording_detail      integral                 32    'd1       
+    sbus_monitor            system_bus_monitor_c     -     @3875     
+      sbus_out              uvm_analysis_port        -     @3977     
+        recording_detail    integral                 32    'd1       
+      recording_detail      integral                 32    'd1       
+    vsequencer              virtual_sequencer_c      -     @3257     
+      rsp_export            uvm_analysis_export      -     @3346     
+        recording_detail    integral                 32    'd1       
+      seq_item_export       uvm_seq_item_pull_imp    -     @3896     
+        recording_detail    integral                 32    'd1       
+      recording_detail      integral                 32    'd1       
+      arbitration_queue     array                    0     -         
+      lock_queue            array                    0     -         
+      num_last_reqs         integral                 32    'd1       
+      num_last_rsps         integral                 32    'd1       
+    recording_detail        integral                 32    'd1       
+---------------------------------------------------------------------
+
+UVM_INFO ../test/read_miss_icache.sv(44) @ 0: uvm_test_top [read_miss_icache] Executing read_miss_icache test
+SDI/Verilog Transaction Recording Facility Version 22.03-s012
+SDI2 Transaction Recording API Version 22.03-s012
+UVM_INFO ../uvm/system_bus_monitor_c.sv(103) @ 0: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] RUN Phase
+UVM_INFO ../uvm/cache_scoreboard_c.sv(66) @ 0: uvm_test_top.tb.sb [cache_scoreboard_c] RUN Phase
+UVM_INFO ../uvm/cpu_monitor_c.sv(55) @ 0: uvm_test_top.tb.cpu[3].monitor [cpu_monitor_c] RUN Phase
+UVM_INFO ../uvm/cpu_driver_c.sv(44) @ 0: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] RUN Phase
+UVM_INFO ../uvm/cpu_monitor_c.sv(55) @ 0: uvm_test_top.tb.cpu[2].monitor [cpu_monitor_c] RUN Phase
+UVM_INFO ../uvm/cpu_driver_c.sv(44) @ 0: uvm_test_top.tb.cpu[2].driver [cpu_driver_c] RUN Phase
+UVM_INFO ../uvm/cpu_monitor_c.sv(55) @ 0: uvm_test_top.tb.cpu[1].monitor [cpu_monitor_c] RUN Phase
+UVM_INFO ../uvm/cpu_driver_c.sv(44) @ 0: uvm_test_top.tb.cpu[1].driver [cpu_driver_c] RUN Phase
+UVM_INFO ../uvm/cpu_monitor_c.sv(55) @ 0: uvm_test_top.tb.cpu[0].monitor [cpu_monitor_c] RUN Phase
+UVM_INFO ../uvm/cpu_driver_c.sv(44) @ 0: uvm_test_top.tb.cpu[0].driver [cpu_driver_c] RUN Phase
+UVM_INFO ../uvm/virtual_seqs.sv(46) @ 0: uvm_test_top.tb.vsequencer@@read_miss_icache_seq [read_miss_icache_seq] raise_objection
+UVM_INFO ../uvm/virtual_seqs.sv(47) @ 0: uvm_test_top.tb.vsequencer@@read_miss_icache_seq [read_miss_icache_seq] Main Processor=3	SP1=2	SP2=1
+UVM_INFO ../uvm/cpu_driver_c.sv(62) @ 0: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Input Data to Send:
+-------------------------------------------------------------------------------------------------------
+Name                           Type               Size  Value                                          
+-------------------------------------------------------------------------------------------------------
+trans                          cpu_transaction_c  -     @8152                                          
+  data                         integral           32    'h5555aaaa                                     
+  address                      integral           32    'h9b32e8d                                      
+  request_type                 request_t          1     READ_REQ                                       
+  access_cache_type            access_cache_t     1     ICACHE_ACC                                     
+  begin_time                   time               64    0                                              
+  depth                        int                32    'd2                                            
+  parent sequence (name)       string             20    read_miss_icache_seq                           
+  parent sequence (full name)  string             47    uvm_test_top.tb.vsequencer.read_miss_icache_seq
+  sequencer                    string             32    uvm_test_top.tb.cpu[3].sequencer               
+-------------------------------------------------------------------------------------------------------
+
+UVM_INFO ../uvm/system_bus_monitor_c.sv(109) @ 135: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet creation triggered
+UVM_INFO ../uvm/system_bus_monitor_c.sv(116) @ 135: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Counter started
+UVM_INFO ../uvm/system_bus_monitor_c.sv(200) @ 215: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Bus read or bus readX successful
+UVM_INFO ../uvm/system_bus_monitor_c.sv(228) @ 225: uvm_test_top.tb.sbus_monitor [system_bus_monitor_c] Packet to be written
+LRU_UPDATE for LV1 block 3 and index ba3, new lru_var 0x0 
+UVM_INFO ../uvm/cache_scoreboard_c.sv(539) @ 255: uvm_test_top.tb.sb [cache_scoreboard_c] cpu_mon_packet from CPU3:
+--------------------------------------------------
+Name            Type              Size  Value     
+--------------------------------------------------
+packet          cpu_mon_packet_c  -     @8062     
+  dat           integral          32    'h5555aaaa
+  address       integral          32    'h9b32e8d 
+  num_cycles    integral          32    'hd       
+  illegal       integral          1     'h0       
+  request_type  request_t         1     READ_REQ  
+  addr_type     addr_t            32    ICACHE    
+--------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(293) @ 255: uvm_test_top.tb.sb [cache_scoreboard_c] CHECK_DATA CPU3
+UVM_INFO ../uvm/cache_scoreboard_c.sv(295) @ 255: uvm_test_top.tb.sb [cache_scoreboard_c] Data match!!! expected = 5555aaaa received = 5555aaaa
+UVM_INFO ../uvm/cache_scoreboard_c.sv(430) @ 255: uvm_test_top.tb.sb [cache_scoreboard_c] System bus activity matched for this request
+UVM_INFO ../uvm/cache_scoreboard_c.sv(431) @ 255: uvm_test_top.tb.sb [cache_scoreboard_c] Expected & Received SBUS Packet 
+-------------------------------------------------------------
+Name                         Type            Size  Value     
+-------------------------------------------------------------
+s_packet                     sbus_packet_c   -     @8076     
+  bus_req_type               bus_req_t       32    ICACHE_RD 
+  bus_req_proc_num           bus_req_proc_t  32    REQ_PROC3 
+  req_address                integral        32    'h9b32e8c 
+  bus_req_snoop              integral        4     'h0       
+  req_serviced_by            serv_by_t       32    SERV_L2   
+  rd_data                    integral        32    'h5555aaaa
+  wr_data_snoop              integral        32    'h0       
+  snoop_wr_req_flag          integral        1     'h0       
+  cp_in_cache                integral        1     'h0       
+  shared                     integral        1     'h0       
+  service_time               integral        32    'h0       
+  proc_evict_dirty_blk_addr  integral        32    'h0       
+  proc_evict_dirty_blk_data  integral        32    'h0       
+  proc_evict_dirty_blk_flag  integral        1     'h0       
+-------------------------------------------------------------
+
+UVM_INFO ../uvm/cache_scoreboard_c.sv(107) @ 255: uvm_test_top.tb.sb [cache_scoreboard_c] Starting cache set fill
+UVM_INFO ../uvm/cache_scoreboard_c.sv(482) @ 255: uvm_test_top.tb.sb [cache_scoreboard_c] Miss=1
+UVM_INFO ../uvm/cache_scoreboard_c.sv(198) @ 255: uvm_test_top.tb.sb [cache_scoreboard_c] LRU STATE INFO! set index=ba3 lrustate=000 line accessed/replaced =           3
+UVM_INFO ../uvm/cpu_driver_c.sv(85) @ 265: uvm_test_top.tb.cpu[3].driver [cpu_driver_c] Ended Driving transaction
+UVM_INFO ../uvm/virtual_seqs.sv(54) @ 265: uvm_test_top.tb.vsequencer@@read_miss_icache_seq [read_miss_icache_seq] drop_objection
+UVM_INFO /opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 265: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+---Test Summary---
+
+---Final Test Status---
+
+Test PASS
+ ____   _    ____ ____
+|  _ \ / \  / ___/ ___|
+| |_) / _ \ \___ \___ \
+|  __/ ___ \ ___) |__) |
+|_| /_/   \_\____/____/
+
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   32
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[TOP]     1
+[UVMTOP]     1
+[cache_scoreboard_c]     9
+[cpu_driver_c]     6
+[cpu_monitor_c]     4
+[read_miss_icache]     1
+[read_miss_icache_seq]     3
+[system_bus_monitor_c]     5
+Simulation complete via $finish(1) at time 265 NS + 50
+/opt/coe/cadence/XCELIUM/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> exit
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_current_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_current_mesi_state@2874_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 81.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_updated_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_updated_mesi_state@2875_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 82.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_proc_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_mesi_proc_trans@2876_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 128.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_snoop_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_mesi_snoop_trans@2877_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 129.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_lru_state@2878_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 164.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[0].inst_cover_lru_trans@2879_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 206.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_current_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_current_mesi_state@2880_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 81.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_updated_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_updated_mesi_state@2881_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 82.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_proc_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_mesi_proc_trans@2882_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 128.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_snoop_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_mesi_snoop_trans@2883_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 129.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_lru_state@2884_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 164.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[1].inst_cover_lru_trans@2885_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 206.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_current_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_current_mesi_state@2886_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 81.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_updated_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_updated_mesi_state@2887_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 82.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_proc_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_mesi_proc_trans@2888_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 128.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_snoop_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_mesi_snoop_trans@2889_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 129.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_lru_state@2890_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 164.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[2].inst_cover_lru_trans@2891_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 206.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_current_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_current_mesi_state@2892_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 81.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_updated_mesi_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_updated_mesi_state@2893_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 82.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_proc_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_mesi_proc_trans@2894_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 128.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_mesi_snoop_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_mesi_snoop_trans@2895_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 129.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_state" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_lru_state@2896_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 164.
+xmsim: *W,CGDEFN: Default name "cpu_mesi_lru_interface#(32'h00000002,32'h00000002,2'h0,2'h1,2'h2,2'h3,2'h0,2'h1,2'h2,2'h3).inst_cover_lru_trans" will be generated for covergroup instance "top.inst_cpu_mesi_lru_if[3].inst_cover_lru_trans@2897_1" as the name of the covergroup instance is not specified explicitly: ../uvm/cpu_mesi_lru_interface.sv, 206.
+
+coverage setup:
+  workdir  :  ./cov_work
+  dutinst  :  top(top)
+  scope    :  scope
+  testname :  read_miss_icache
+  Coverage database dumped with the set_code_fine_grained_merging command during elaboration.
+
+coverage files:
+  model(design data) :  ./cov_work/scope/icc_38a35e35_1f1f61f2.ucm
+  data               :  ./cov_work/scope/read_miss_icache/icc_38a35e35_1f1f61f2.ucd
+TOOL:	xrun	22.03-s012: Exiting on Dec 06, 2026 at 22:46:29 CST  (total: 00:00:02)
