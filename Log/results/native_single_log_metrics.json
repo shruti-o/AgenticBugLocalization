@@ -1,0 +1,46 @@
+{
+  "status": "FAIL",
+  "error_events": 79,
+  "severity_counts": {
+    "SIM_ERROR": 57,
+    "UVM_ERROR": 22
+  },
+  "failure_occurrences": 63,
+  "packet_count": 42,
+  "transaction_count": 112,
+  "scope": "single_log_deterministic_experiment",
+  "summary_bytes": 484862,
+  "selected_bytes": 30073,
+  "recurring_failure_signatures": 8,
+  "unique_failure_signatures": 1,
+  "recurring_failure_sequences": 7,
+  "selection_counts": {
+    "failure_timeline": {
+      "available": 31,
+      "selected": 1,
+      "omitted": 30
+    },
+    "reported_mismatches": {
+      "available": 6,
+      "selected": 0,
+      "omitted": 6
+    },
+    "prior_packets": {
+      "available": 13,
+      "selected": 13,
+      "omitted": 0
+    },
+    "prior_transactions": {
+      "available": 29,
+      "selected": 23,
+      "omitted": 6
+    },
+    "catalog_records": {
+      "available": 233,
+      "selected": 48,
+      "omitted": 185
+    }
+  },
+  "supported_recurring_sequence_patterns": 0,
+  "llm_api_calls": 0
+}

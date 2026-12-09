@@ -1,0 +1,3 @@
+# Development history
+
+These files preserve the earlier implementation versions supplied with the fall progress archive, with their original relative paths under this folder. They capture iterative changes to parsing, validation, prompts, LLM diagnostics, stage splitting, and evaluation. They are retained for research documentation, not as supported standalone applications. Some historical modules import current package names; use the current `Log/` implementation for new runs. No Git chronology or commit timestamps have been fabricated. The empty original `test_log_parser.py` is a placeholder, not a completed test suite.

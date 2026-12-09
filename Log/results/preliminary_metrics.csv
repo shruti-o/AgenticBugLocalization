@@ -1,0 +1,4 @@
+trial,simulation_logs,passing_simulations,failing_simulations,api_calls,elapsed_seconds,llm_latency_seconds,input_tokens,output_tokens,total_tokens,findings,findings_with_complete_reference_coverage,evidence_requests,valid_references,total_references,cited_affected_run_claims,affected_run_claims,consistency_checks_passed,consistency_checks_total,selected_evidence_bytes
+Regression Trial 12,22,18,4,4,108.546,108.468,29739,11942,41681,13,10,4,43,43,27,33,24,24,
+Regression Trial 13,22,18,4,4,103.562,103.481,30930,10857,41787,13,13,4,49,49,38,38,24,24,30636
+Single-File Trial 1,1,0,1,4,85.174,85.096,21883,8797,30680,11,11,4,39,39,11,11,9,9,19120
