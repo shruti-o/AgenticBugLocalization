@@ -2,6 +2,7 @@ import glob
 import json
 import os
 import re
+from datetime import datetime
 
 from llm.client import LLMClient
 from agents.rtl_agent import RTLAgent
@@ -57,7 +58,7 @@ def run_agent_tests(rtl_dir, logs_dir, spec_path):
 
     for test_type in ["with_hypothesis", "without_hypothesis"]:
         hypothesis = (
-            "The MESI state transitions of the processor do not look consistent with the specifications on read requests."
+            "The evict flag's behavior is not consistent with the specifications on read request misses behavior"
             if test_type == "with_hypothesis" else None
         )
         print(f"\n=== {test_type.upper()} ===")
@@ -71,7 +72,10 @@ def run_agent_tests(rtl_dir, logs_dir, spec_path):
             code_structure=code_structure,
         )
 
-        base = os.path.join(results_dir, f"all_logs_{test_type}")
+        # timestamped so each run keeps its own results, e.g. all_logs_with_hypothesis_20261215_143005
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        base = os.path.join(results_dir, f"all_logs_{test_type}_{stamp}")
+        print(f"Saving results to {base}.json / {base}_transcript.txt")
         with open(base + "_transcript.txt", "w") as f:
             f.write(agent.last_transcript)
 
@@ -79,6 +83,15 @@ def run_agent_tests(rtl_dir, logs_dir, spec_path):
             out = result["result"].model_dump_json(indent=2)
             with open(base + ".json", "w") as f:
                 f.write(out)
+            print(out)
+        elif result["status"] == "PARTIAL":
+            # the run stopped early (e.g. LLM timeout); save what the agent had found so far
+            out = json.dumps({"status": "PARTIAL", "error": result["error"],
+                              "salvaged_by": result.get("salvaged_by"),
+                              "result": result["result"].model_dump()}, indent=2)
+            with open(base + ".json", "w") as f:
+                f.write(out)
+            print("PARTIAL RESULT (stopped early):", result["error"])
             print(out)
         else:
             with open(base + ".json", "w") as f:

@@ -91,31 +91,78 @@ class RTLSearch:
     # ========================
     # EXTRACT MODULE CONNECTIONS
     # ========================
+    # Words that can precede "(" in RTL but never name a module type or instance.
+    _NOT_INSTANCE = {
+        "module", "endmodule", "macromodule", "input", "output", "inout", "wire", "reg", "logic", "always",
+        "always_ff", "always_comb", "always_latch", "begin", "end", "if", "else", "case", "casez", "casex",
+        "endcase", "assign", "parameter", "localparam", "posedge", "negedge", "or", "and", "not", "default",
+        "integer", "genvar", "generate", "endgenerate", "for", "while", "repeat", "forever", "function",
+        "endfunction", "task", "endtask", "initial", "return", "typedef", "enum", "struct", "wait", "assert",
+    }
+
     def extract_module_connections(self, file_path: str) -> List[Dict]:
         """
-        Find all module instantiations and port connections in an RTL file.
-        Returns list of dict: {'module_instance', 'module_type', 'line_no', 'port_map'}
+        Find all module instantiations and port connections in an RTL file, including parameterized ones:
+            type inst ( .port(sig), ... );
+            type #( .P(V), ... ) inst ( .port(sig), ... );
+        Parentheses are matched with a balance count (port expressions may contain parentheses) and comments are
+        ignored. Returns list of dict: {'module_instance', 'module_type', 'line_no', 'port_map'}, where line_no is
+        the line of the module type and port_map maps port name -> connected expression (named connections only).
         """
-        results = []
-        file_text = Path(file_path).read_text(encoding="utf-8", errors="replace")
-        # Basic regex for module instantiation: type inst (...);
-        inst_pattern = re.compile(r'(\w+)\s+(\w+)\s*\((.*?)\);', re.DOTALL)
-        for match in inst_pattern.finditer(file_text):
-            module_type, instance, ports_str = match.groups()
+        text = Path(file_path).read_text(encoding="utf-8", errors="replace")
+        # blank out comments but keep newlines, so line numbers stay correct
+        text = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.DOTALL)
+        text = re.sub(r"//[^\n]*", "", text)
+
+        def after_matching_paren(i):
+            """Index just after the ')' that closes the '(' at text[i], or -1."""
+            depth = 0
+            for j in range(i, len(text)):
+                if text[j] == "(":
+                    depth += 1
+                elif text[j] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        return j + 1
+            return -1
+
+        head = re.compile(r"\b([A-Za-z_]\w*)\s*(#\s*\()?")
+        inst = re.compile(r"\s*([A-Za-z_]\w*)\s*(\[[^\]]*\]\s*)?\(")    # instance name, optional array range
+        port = re.compile(r"\.(\w+)\s*\(")
+        results, pos = [], 0
+        while True:
+            m = head.search(text, pos)
+            if not m:
+                return results
+            pos = m.end()
+            module_type = m.group(1)
+            if module_type.lower() in self._NOT_INSTANCE:
+                continue
+            k = m.end()
+            if m.group(2):                                  # skip the #( parameter list )
+                k = after_matching_paren(m.end() - 1)
+                if k < 0:
+                    continue
+            m2 = inst.match(text, k)
+            if not m2 or m2.group(1).lower() in self._NOT_INSTANCE:
+                continue
+            end = after_matching_paren(m2.end() - 1)
+            if end < 0 or not re.match(r"\s*;", text[end:]):
+                continue
+            body = text[m2.end():end - 1]
             port_map = {}
-            # Parse port connections:
-            ports = re.findall(r'\.(\w+)\s*\(([^)]*)\)', ports_str)
-            for port, sig in ports:
-                port_map[port.strip()] = sig.strip()
-            # Guess line number by counting newlines before
-            line_no = file_text[:match.start()].count('\n') + 1
-            results.append({
-                "module_instance": instance,
-                "module_type": module_type,
-                "line_no": line_no,
-                "port_map": port_map
-            })
-        return results
+            for pm in port.finditer(body):
+                close = after_matching_paren(m2.end() + pm.end() - 1)
+                if close > 0:
+                    port_map[pm.group(1)] = " ".join(text[m2.end() + pm.end():close - 1].split())
+            if port_map or not body.strip():               # named ports, or an instance with no ports
+                results.append({
+                    "module_instance": m2.group(1),
+                    "module_type": module_type,
+                    "line_no": text.count("\n", 0, m.start()) + 1,
+                    "port_map": port_map,
+                })
+                pos = end
 
     # ========================
     # EXTRACT ALWAYS BLOCKS
