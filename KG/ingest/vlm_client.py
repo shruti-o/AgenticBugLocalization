@@ -40,12 +40,15 @@ def ask(prompt, image_path=None, max_tokens=4000):
         "stream": False
     }
     r = requests.post(f"{ENDPOINT}/api/chat/completions", headers=headers, data=json.dumps(data))
-    resp = r.json()
+    try:
+        resp = r.json()
+    except Exception:
+        raise RuntimeError(f"HTTP {r.status_code}, not JSON: {r.text[:600]}")
     try:
         # TAMU's API might return a different structure
         return resp["choices"][0]["message"]["content"]
     except Exception:
-        return resp
+        raise RuntimeError(f"HTTP {r.status_code}, unexpected reply: {str(resp)[:600]}")
 
 if __name__ == "__main__":
     import sys

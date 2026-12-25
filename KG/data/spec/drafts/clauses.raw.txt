@@ -1,0 +1,120 @@
+Looking at the PDF pages provided, I can extract the clause information. Based on the page markers in the PDF, I'll create the clauses.csv entries:
+
+```json
+[
+  {
+    "clause_id": "sec1",
+    "section": "1",
+    "title": "Introduction",
+    "page": "1"
+  },
+  {
+    "clause_id": "sec2",
+    "section": "2",
+    "title": "Level 1 Cache Design",
+    "page": "2"
+  },
+  {
+    "clause_id": "sec2.1",
+    "section": "2.1",
+    "title": "General Description",
+    "page": "2"
+  },
+  {
+    "clause_id": "sec2.1.1",
+    "section": "2.1.1",
+    "title": "Pseudo-LRU Algorithm",
+    "page": "2"
+  },
+  {
+    "clause_id": "sec2.1.2",
+    "section": "2.1.2",
+    "title": "MESI protocol",
+    "page": "2"
+  },
+  {
+    "clause_id": "sec2.2",
+    "section": "2.2",
+    "title": "Structures and Implementation",
+    "page": "3"
+  },
+  {
+    "clause_id": "sec2.3",
+    "section": "2.3",
+    "title": "Timing Specifications",
+    "page": "13"
+  },
+  {
+    "clause_id": "sec3",
+    "section": "3",
+    "title": "Level 2 Cache Design",
+    "page": "15"
+  },
+  {
+    "clause_id": "sec3.1",
+    "section": "3.1",
+    "title": "General Description",
+    "page": "15"
+  },
+  {
+    "clause_id": "sec3.2",
+    "section": "3.2",
+    "title": "Algorithm Description",
+    "page": "15"
+  },
+  {
+    "clause_id": "sec3.3",
+    "section": "3.3",
+    "title": "Structures and Implementation",
+    "page": "15"
+  },
+  {
+    "clause_id": "sec3.4",
+    "section": "3.4",
+    "title": "Timing Specifications",
+    "page": "18"
+  },
+  {
+    "clause_id": "sec4",
+    "section": "4",
+    "title": "APPENDIX: ARBITER SCHEME",
+    "page": "20"
+  },
+  {
+    "clause_id": "sec4.1",
+    "section": "4.1",
+    "title": "General Description",
+    "page": "20"
+  },
+  {
+    "clause_id": "sec4.2",
+    "section": "4.2",
+    "title": "Algorithm Description",
+    "page": "20"
+  },
+  {
+    "clause_id": "sec4.2.1",
+    "section": "4.2.1",
+    "title": "Processor Side",
+    "page": "20"
+  },
+  {
+    "clause_id": "sec4.2.2",
+    "section": "4.2.2",
+    "title": "Snoop Side",
+    "page": "21"
+  },
+  {
+    "clause_id": "sec4.3",
+    "section": "4.3",
+    "title": "Structures and Implementation",
+    "page": "21"
+  },
+  {
+    "clause_id": "sec4.4",
+    "section": "4.4",
+    "title": "Timing Specifications",
+    "page": "22"
+  }
+]
+```

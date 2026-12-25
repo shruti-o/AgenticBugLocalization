@@ -15,10 +15,15 @@ def chapters():
     text = pathlib.Path(MD).read_text(encoding="utf-8")
     text = re.sub(r"data:image/\w+;base64,[A-Za-z0-9+/=]+", "[IMAGE]", text)
     text = text.replace("\\_", "_").replace("&lt;", "<").replace("&gt;", ">")  # prompt-only cleanup
-    parts = re.split(r"(?m)^(?=## (?:1\. Introduction|2\. Level 1 Cache Design|3 Level 2 Cache Design|4 APPENDIX))", text)
-    if parts and not parts[0].startswith("## "):
-        parts[1] = parts[0] + parts[1]
-        parts = parts[1:]
+    pieces = re.split(r"(?m)^(?=## )", text)
+    parts, cur = [], ""
+    for piece in pieces:
+        if cur and len(cur) + len(piece) > 8000:
+            parts.append(cur)
+            cur = ""
+        cur += piece
+    if cur:
+        parts.append(cur)
     return parts
 
 COMMON = """You are extracting information from one chapter of a hardware specification.
@@ -42,15 +47,24 @@ INSTR = {
           '"section": "number on the nearest heading above it, as printed, or empty", "uncertain": "" or a short reason}]}',
 }
 
+import hashlib
+FORMATS = pathlib.Path("data/spec/FORMATS.md").read_text(encoding="utf-8")
+FORMATS_SHA = hashlib.sha256(FORMATS.encode()).hexdigest()[:12]
 kind = sys.argv[1]
 parts = chapters()
 want = [int(x) for x in sys.argv[2:]] or list(range(1, len(parts) + 1))
 RAW.mkdir(parents=True, exist_ok=True)
 
 for n in want:
-    prompt = COMMON.format(chapter=parts[n - 1]) + "\n" + INSTR[kind]
-    raw = vlm_client.ask(prompt, None, max_tokens=8000)
-    rec = {"model": vlm_client.MODEL, "prompt": prompt, "raw_text": raw, "parsed": None}
+    prompt = ("Your output must follow this file-format specification exactly. "
+              "Do not add, rename or drop fields.\n<formats>\n" + FORMATS + "\n</formats>\n\n"
+              + COMMON.format(chapter=parts[n - 1]) + "\n" + INSTR[kind])
+    try:
+        raw = vlm_client.ask(prompt, None, max_tokens=3000)
+    except Exception as e:
+        print(f"part {n}: FAILED, rerun it later: {str(e)[:150]}")
+        continue
+    rec = {"model": vlm_client.MODEL, "formats_sha": FORMATS_SHA, "prompt": prompt, "raw_text": raw, "parsed": None}
     m = re.search(r"\{.*\}", raw, re.S)
     try:
         rec["parsed"] = json.loads(m.group(0))
@@ -62,7 +76,7 @@ for n in want:
 
 # assemble from every saved chapter file for this kind
 items = []
-for f in sorted(RAW.glob(f"{kind}_ch*.json")):
+for f in sorted(RAW.glob(f"{kind}_ch*.json"), key=lambda f: int(re.search(r"_ch(\d+)", f.stem).group(1))):
     n = int(re.search(r"_ch(\d+)", f.stem).group(1))
     p = json.loads(f.read_text(encoding="utf-8"))["parsed"]
     for it in (p or {}).get("items", []):

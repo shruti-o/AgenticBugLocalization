@@ -1,0 +1,8 @@
+message_id,name,kind,description,source,attrs,confidence,flag_reason
+MSG_BUS_RD,bus_rd,bus_request,Request for read on bus,sec2.1.2/p3,,high,
+MSG_BUS_RDX,bus_rdx,bus_request,Request for read on bus with intention to modify,sec2.1.2/p3,,high,
+MSG_INVALIDATE,invalidate,bus_request,"Signal ""invalidate"" is made high asking other level 1 caches to make their copy, if present, to be Invalid",sec2.2/p11,,high,
+MSG_LV2_RD,lv2_rd,l2_request,,sec2.2/p8,,high,
+MSG_LV2_WR,lv2_wr,l2_request,is asserted to make level 2 cache update its value,sec2.2/p9,,high,
+MSG_MEM_RD,mem_rd,l2_request,mem_rd is asserted. Address is loaded in addr_bus_lv2_mem,sec3.3/p17,,high,
+MSG_MEM_WR,mem_wr,l2_request,mem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem,sec3.3/p18,,high,

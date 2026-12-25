@@ -1,0 +1,12 @@
+# design.yaml: design-specific allowed values (FORMATS.md Section 4). Real spec values.
+design: mesi_l1
+spec_version: "Multicore MESI Based Cache Design HAS, ver 2.5.2"
+fsms: [proc, snoop]
+state_reset: {proc: ST_PROC_I, snoop: ST_SNOOP_I}   # REVIEW: from spec sec2.2 text (storage initialized to Invalid at bring-up)
+event_kinds: [processor, snoop]
+message_kinds: [bus_request, l2_request, response]
+signal_kinds: [control, address, data, status]
+signal_directions: [input, output, inout]
+rule_kinds: [invariant, transition, ordering, address_map, replacement]
+step_kinds: [set, clear, wait, decide, transfer]
+actors: [proc_side, snoop_side, arbiter, l2, other_l1]

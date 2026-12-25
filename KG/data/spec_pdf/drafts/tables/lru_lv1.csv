@@ -1,0 +1,9 @@
+state,refer_to,replacement,next_state,source,confidence,flag_reason
+00x,,line 0,,sec2.1.1/p2/table2-1,,
+01x,,line 1,,sec2.1.1/p2/table2-1,,
+1x0,,line 2,,sec2.1.1/p2/table2-1,,
+1x1,,line 3,,sec2.1.1/p2/table2-1,,
+,line 0,,11-,sec2.1.1/p2/table2-1,,
+,line 1,,10-,sec2.1.1/p2/table2-1,,
+,line 2,,0-1,sec2.1.1/p2/table2-1,,
+,line 3,,0-0,sec2.1.1/p2/table2-1,,

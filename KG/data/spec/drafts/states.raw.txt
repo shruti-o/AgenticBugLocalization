@@ -1,0 +1,94 @@
+Looking at the spec comprehensively, I can see that the MESI FSM is implemented with separate proc and snoop sides as described in section 2.2. Let me revise the states.csv based on the complete specification:
+
+```json
+[
+  {
+    "state_id": "ST_PROC_M",
+    "fsm": "proc",
+    "name": "Modified",
+    "description": "",
+    "encoding": "",
+    "source": "sec2.1.2/p3/fig2-1;sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "state_id": "ST_PROC_E",
+    "fsm": "proc",
+    "name": "Exclusive",
+    "description": "",
+    "encoding": "",
+    "source": "sec2.1.2/p3/fig2-1;sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "state_id": "ST_PROC_S",
+    "fsm": "proc",
+    "name": "Shared",
+    "description": "",
+    "encoding": "",
+    "source": "sec2.1.2/p3/fig2-1;sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "state_id": "ST_PROC_I",
+    "fsm": "proc",
+    "name": "Invalid",
+    "description": "",
+    "encoding": "",
+    "source": "sec2.1.2/p3/fig2-1;sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "state_id": "ST_SNOOP_M",
+    "fsm": "snoop",
+    "name": "Modified",
+    "description": "",
+    "encoding": "",
+    "source": "sec2.1.2/p3/fig2-1;sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "state_id": "ST_SNOOP_E",
+    "fsm": "snoop",
+    "name": "Exclusive",
+    "description": "",
+    "encoding": "",
+    "source": "sec2.1.2/p3/fig2-1;sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "state_id": "ST_SNOOP_S",
+    "fsm": "snoop",
+    "name": "Shared",
+    "description": "",
+    "encoding": "",
+    "source": "sec2.1.2/p3/fig2-1;sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "state_id": "ST_SNOOP_I",
+    "fsm": "snoop",
+    "name": "Invalid",
+    "description": "",
+    "encoding": "",
+    "source": "sec2.1.2/p3/fig2-1;sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  }
+]
+```

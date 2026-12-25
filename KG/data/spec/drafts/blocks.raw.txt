@@ -1,0 +1,358 @@
+Looking at the specification, I can extract the following blocks from the structural descriptions:
+
+```json
+[
+  {
+    "block_id": "BLK_CACHE_LV1_MULTICORE",
+    "name": "cache_lv1_multicore",
+    "parent": "",
+    "implements": "",
+    "description": "The top level module of level 1 cache",
+    "source": "sec2.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CACHE_LV1_UNICORE",
+    "name": "cache_lv1_unicore",
+    "parent": "BLK_CACHE_LV1_MULTICORE",
+    "implements": "",
+    "description": "responsible for serving the requests of one processor",
+    "source": "sec2.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CACHE_WRAPPER_LV1_DL",
+    "name": "cache_wrapper_lv1_dl",
+    "parent": "BLK_CACHE_LV1_UNICORE",
+    "implements": "",
+    "description": "data cache module",
+    "source": "sec2.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CACHE_WRAPPER_LV1_IL",
+    "name": "cache_wrapper_lv1_il",
+    "parent": "BLK_CACHE_LV1_UNICORE",
+    "implements": "",
+    "description": "instruction cache module",
+    "source": "sec2.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CMD_SWITCH",
+    "name": "cmd_switch",
+    "parent": "BLK_CACHE_LV1_UNICORE",
+    "implements": "",
+    "description": "decide which cache wrapper should respond to the processor requests",
+    "source": "sec2.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_REQ_SWITCH",
+    "name": "req_switch",
+    "parent": "BLK_CACHE_LV1_UNICORE",
+    "implements": "",
+    "description": "decide which cache wrapper should respond to the processor requests",
+    "source": "sec2.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CACHE_CONTROLLER_LV1_DL",
+    "name": "cache_controller_lv1_dl",
+    "parent": "BLK_CACHE_WRAPPER_LV1_DL",
+    "implements": "",
+    "description": "encompasses the FSMs of MESI and Pseudo LRU function",
+    "source": "sec2.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CACHE_BLOCK_LV1_DL",
+    "name": "cache_block_lv1_dl",
+    "parent": "BLK_CACHE_WRAPPER_LV1_DL",
+    "implements": "",
+    "description": "",
+    "source": "sec2.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CACHE_CONTROLLER_LV1_IL",
+    "name": "cache_controller_lv1_il",
+    "parent": "BLK_CACHE_WRAPPER_LV1_IL",
+    "implements": "",
+    "description": "has only LRU block",
+    "source": "sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CACHE_BLOCK_LV1_IL",
+    "name": "cache_block_lv1_il",
+    "parent": "BLK_CACHE_WRAPPER_LV1_IL",
+    "implements": "",
+    "description": "",
+    "source": "sec2.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_MESI_FSM_LV1",
+    "name": "mesi_fsm_lv1",
+    "parent": "BLK_CACHE_CONTROLLER_LV1_DL",
+    "implements": "",
+    "description": "separated into proc and snoop parts",
+    "source": "sec2.2/p3;sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_LRU_BLOCK_LV1",
+    "name": "lru_block_lv1",
+    "parent": "BLK_CACHE_CONTROLLER_LV1_DL",
+    "implements": "",
+    "description": "LRU state storage is incorporated inside the LRU block itself with register named lru_var",
+    "source": "sec2.2/p3;sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_MAIN_FUNC_LV1_DL",
+    "name": "main_func_lv1_dl",
+    "parent": "BLK_CACHE_BLOCK_LV1_DL",
+    "implements": "",
+    "description": "main functional block",
+    "source": "sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_ADDR_SEGREGATOR_PROC",
+    "name": "addr_segregator_proc",
+    "parent": "BLK_CACHE_BLOCK_LV1_DL",
+    "implements": "",
+    "description": "separates index, tag and blk_offset details from the address",
+    "source": "sec2.2/p5",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_ADDR_SEGREGATOR_SNOOP",
+    "name": "addr_segregator_snoop",
+    "parent": "BLK_CACHE_BLOCK_LV1_DL",
+    "implements": "",
+    "description": "separates index, tag and blk_offset details from the address",
+    "source": "sec2.2/p5",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_ACCESS_BLK_PROC_MD",
+    "name": "access_blk_proc_md",
+    "parent": "BLK_CACHE_BLOCK_LV1_DL",
+    "implements": "",
+    "description": "looks into all the cache lines of the particular cache set to determine if the data block is present in the cache or not",
+    "source": "sec2.2/p5",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_ACCESS_BLK_SNOOP_MD",
+    "name": "access_blk_snoop_md",
+    "parent": "BLK_CACHE_BLOCK_LV1_DL",
+    "implements": "",
+    "description": "looks into all the cache lines of the particular cache set to determine if the data block is present in the cache or not",
+    "source": "sec2.2/p5",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_BLK_HIT_PROC_MD",
+    "name": "blk_hit_proc_md",
+    "parent": "BLK_CACHE_BLOCK_LV1_DL",
+    "implements": "",
+    "description": "looks at the access_blk_proc [] value and determines if the request is a hit in cache or not",
+    "source": "sec2.2/p5",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_BLK_HIT_SNOOP_MD",
+    "name": "blk_hit_snoop_md",
+    "parent": "BLK_CACHE_BLOCK_LV1_DL",
+    "implements": "",
+    "description": "looks at the access_blk_snoop [] value and determines if the request is a hit in cache or not",
+    "source": "sec2.2/p5",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_FREE_BLOCK_MD",
+    "name": "free_block_md",
+    "parent": "BLK_CACHE_BLOCK_LV1_DL",
+    "implements": "",
+    "description": "To determine if there is any free block, each lines' MESI state is looked for Invalid state",
+    "source": "sec2.2/p5",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_BLOCK_TO_BE_ACCESSED_PROC_MD",
+    "name": "block_to_be_accessed_proc_md",
+    "parent": "BLK_CACHE_BLOCK_LV1_DL",
+    "implements": "",
+    "description": "the blk_access_proc signal is updated in this block with details of the block which is determined to be accessed",
+    "source": "sec2.2/p5",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_BLOCK_TO_BE_ACCESSED_SNOOP_MD",
+    "name": "block_to_be_accessed_snoop_md",
+    "parent": "BLK_CACHE_BLOCK_LV1_DL",
+    "implements": "",
+    "description": "the blk_access_snoop signal is updated in this block with details of the block which is determined to be accessed",
+    "source": "sec2.2/p5",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_MAIN_FUNC_LV1_IL",
+    "name": "main_func_lv1_il",
+    "parent": "BLK_CACHE_BLOCK_LV1_IL",
+    "implements": "",
+    "description": "",
+    "source": "sec2.2/p7/fig2-6",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CACHE_WRAPPER_LV2",
+    "name": "cache_wrapper_lv2",
+    "parent": "",
+    "implements": "",
+    "description": "The top level module of level 2 cache",
+    "source": "sec3.3/p15",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CACHE_CONTROLLER_LV2",
+    "name": "cache_controller_lv2",
+    "parent": "BLK_CACHE_WRAPPER_LV2",
+    "implements": "",
+    "description": "has a similar structure to cache_controller_lv1_il",
+    "source": "sec3.3/p15",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_CACHE_BLOCK_LV2",
+    "name": "cache_block_lv2",
+    "parent": "BLK_CACHE_WRAPPER_LV2",
+    "implements": "",
+    "description": "similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed",
+    "source": "sec3.3/p15",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_LRU_BLOCK_LV2",
+    "name": "lru_block_lv2",
+    "parent": "BLK_CACHE_CONTROLLER_LV2",
+    "implements": "",
+    "description": "",
+    "source": "sec3.3/p16/fig3-2",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_MAIN_FUNC_LV2",
+    "name": "main_func_lv2",
+    "parent": "BLK_CACHE_BLOCK_LV2",
+    "implements": "",
+    "description": "",
+    "source": "sec3.3/p17",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_ARBITER_LOGIC",
+    "name": "arbiter logic",
+    "parent": "",
+    "implements": "",
+    "description": "top module is arbiter logic, which will control the assertion and de-assertion of grant signals",
+    "source": "sec4.3/p21",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_FIFO",
+    "name": "FIFO",
+    "parent": "BLK_ARBITER_LOGIC",
+    "implements": "",
+    "description": "nothing but the queue which is used for Processor side logic",
+    "source": "sec4.3/p21",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_PROCESSOR_SIDE_LOGIC",
+    "name": "Processor Side Logic",
+    "parent": "BLK_ARBITER_LOGIC",
+    "implements": "",
+    "description": "",
+    "source": "sec4.3/p21",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "block_id": "BLK_SNOOP_SIDE_LOGIC",
+    "name": "Snoop Side Logic",
+    "parent": "BLK_ARBITER_LOGIC",
+    "implements": "",
+    "description": "",
+    "source": "sec4.3/p21",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  }
+]
+```

@@ -1,0 +1,62 @@
+Looking at the spec comprehensively, I need to extract events that trigger the FSMs. Based on the spec:
+
+1. The MESI FSM diagram (Figure 2-1) shows events like pr_rd, pr_wr, bus_rd, bus_rdx
+2. Section 2.2 mentions the proc FSM "looks at cpu_rd and cpu_wr from processor" (p4)
+3. Section 2.2 mentions the snoop FSM "looks at lv1 lv2 bus signals such as bus_rd and bus_rdx" and "handles invalidation requests" (p4)
+
+The spec clearly states there are two FSMs (proc and snoop) as confirmed in design.yaml. Events need to be assigned to the FSM that reacts to them.
+
+```json
+[
+  {
+    "event_id": "EV_CPU_RD",
+    "fsm": "proc",
+    "name": "pr_rd",
+    "kind": "processor",
+    "observes_message": "",
+    "signal": "SIG_CPU_RD",
+    "description": "Processor Read Request",
+    "source": "sec2.1.2/p3;sec2.2/p4"
+  },
+  {
+    "event_id": "EV_CPU_WR",
+    "fsm": "proc",
+    "name": "pr_wr",
+    "kind": "processor",
+    "observes_message": "",
+    "signal": "SIG_CPU_WR",
+    "description": "Processor Write Request",
+    "source": "sec2.1.2/p3;sec2.2/p4"
+  },
+  {
+    "event_id": "EV_BUS_RD",
+    "fsm": "snoop",
+    "name": "bus_rd",
+    "kind": "snoop",
+    "observes_message": "MSG_BUS_RD",
+    "signal": "SIG_BUS_RD",
+    "description": "Request for read on bus",
+    "source": "sec2.1.2/p3;sec2.2/p4"
+  },
+  {
+    "event_id": "EV_BUS_RDX",
+    "fsm": "snoop",
+    "name": "bus_rdx",
+    "kind": "snoop",
+    "observes_message": "MSG_BUS_RDX",
+    "signal": "SIG_BUS_RDX",
+    "description": "Request for read on bus with intention to modify",
+    "source": "sec2.1.2/p3;sec2.2/p4"
+  },
+  {
+    "event_id": "EV_INVALIDATE",
+    "fsm": "snoop",
+    "name": "invalidate",
+    "kind": "snoop",
+    "observes_message": "MSG_INVALIDATE",
+    "signal": "SIG_INVALIDATE",
+    "description": "",
+    "source": "sec2.1.2/p3;sec2.2/p4"
+  }
+]
+```

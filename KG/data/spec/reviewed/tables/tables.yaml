@@ -1,0 +1,42 @@
+- table: lru_lv1
+  inputs:
+  - state
+  - refer_to
+  outputs:
+  - replacement
+  - next_state
+  description: Pseudo-LRU Algorithm for Level 1 cache
+  source: sec2.1.1/p2/table2-1
+  confidence: high
+  flag_reason: ''
+- table: lru_lv2
+  inputs:
+  - state
+  - refer_to
+  outputs:
+  - replacement
+  - next_state
+  description: Pseudo-LRU Algorithm for Level 2 cache
+  source: sec3.2/p15/table3-1
+  confidence: high
+  flag_reason: ''
+- table: cache_var_storage
+  inputs:
+  - storage_location
+  outputs:
+  - set_number
+  - line_number
+  description: cache_var storage location mapping
+  source: sec2.2/p4/table2-1
+  confidence: high
+  flag_reason: ''
+- table: cache_proc_contr_storage
+  inputs:
+  - storage_location
+  outputs:
+  - set_number
+  - line_number
+  description: cache_proc_contr storage location mapping
+  source: sec2.2/p4/table2-1
+  confidence: high
+  flag_reason: ''

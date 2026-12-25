@@ -1,0 +1,111 @@
+Looking through the specification for rules (invariants, constraints, ordering requirements, etc.), I can extract the following:
+
+```json
+[
+  {
+    "rule_id": "R_001",
+    "kind": "invariant",
+    "text": "The actual storage structures Cache_var and Cache_proc_contr are initialied to Invalid state while bringing up the system",
+    "applies_to": ["ST_PROC_I", "ST_SNOOP_I"],
+    "source": "sec2.2/p4"
+  },
+  {
+    "rule_id": "R_002",
+    "kind": "invariant",
+    "text": "Any address less than 32'h4000_000 is for instruction cache and the rest is for data cache",
+    "applies_to": ["BLK_CACHE_WRAPPER_LV1_IL", "BLK_CACHE_WRAPPER_LV1_DL"],
+    "source": "sec2.2/p3"
+  },
+  {
+    "rule_id": "R_003",
+    "kind": "invariant",
+    "text": "Only one of the two levels responds to the processor at a time and which one responds depends on the address",
+    "applies_to": ["BLK_CACHE_WRAPPER_LV1_IL", "BLK_CACHE_WRAPPER_LV1_DL"],
+    "source": "sec2.1/p2"
+  },
+  {
+    "rule_id": "R_004",
+    "kind": "ordering",
+    "text": "It is synchronous to clk signal, i.e. it computes the below mentioned functions only on positive edge of clock",
+    "applies_to": ["BLK_MAIN_FUNC_LV1_DL"],
+    "source": "sec2.2/p8"
+  },
+  {
+    "rule_id": "R_005",
+    "kind": "invariant",
+    "text": "ATTENTION: data will only be provided by level 2 cache in this case because other level 1 caches will first make their copies Invalid",
+    "applies_to": ["SC_PROC_WR_MISS_FREE"],
+    "source": "sec2.2/p12"
+  },
+  {
+    "rule_id": "R_006",
+    "kind": "ordering",
+    "text": "On the snoop side, access will be granted only if at least 1 processor side request is granted. No snoop side request is granted, if no processor side request is granted beforehand",
+    "applies_to": ["BLK_SNOOP_SIDE_LOGIC"],
+    "source": "sec4.2.2/p21"
+  },
+  {
+    "rule_id": "R_007",
+    "kind": "ordering",
+    "text": "At a time only one request will be granted based on a fixed priority: cache0 > cache1 > cache2 > cache3 > level 2",
+    "applies_to": ["BLK_SNOOP_SIDE_LOGIC"],
+    "source": "sec4.2.2/p21"
+  },
+  {
+    "rule_id": "R_008",
+    "kind": "invariant",
+    "text": "If cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed",
+    "applies_to": ["BLK_MAIN_FUNC_LV2", "SIG_CP_IN_CACHE", "SIG_BUS_LV1_LV2_REQ_LV2"],
+    "source": "sec3.3/p18"
+  },
+  {
+    "rule_id": "R_009",
+    "kind": "invariant",
+    "text": "Data stored in instruction level cache is not shared so no coherence protocol is needed",
+    "applies_to": ["BLK_CACHE_WRAPPER_LV1_IL"],
+    "source": "sec2.1/p2"
+  },
+  {
+    "rule_id": "R_010",
+    "kind": "invariant",
+    "text": "Contents in each data level cache can be shared by all other data level caches and MESI protocol is used to ensure data coherency",
+    "applies_to": ["BLK_CACHE_WRAPPER_LV1_DL"],
+    "source": "sec2.1/p2"
+  },
+  {
+    "rule_id": "R_011",
+    "kind": "ordering",
+    "text": "If already data_in_bus_lv1_lv2 is asserted and own bus request is not granted, then bus_lv1_lv2_req_snoop is deasserted immediately",
+    "applies_to": ["SC_SNOOP_RD_SHARED_EX", "SIG_DATA_IN_BUS_LV1_LV2", "SIG_BUS_LV1_LV2_REQ_SNOOP"],
+    "source": "sec2.2/p9"
+  },
+  {
+    "rule_id": "R_012",
+    "kind": "replacement",
+    "text": "The state variable indicates which line should be replaced when there is no free line",
+    "applies_to": ["BLK_LRU_BLOCK_LV1"],
+    "source": "sec2.1.1/p2"
+  },
+  {
+    "rule_id": "R_013",
+    "kind": "replacement",
+    "text": "Every access to the set will change the state variable",
+    "applies_to": ["BLK_LRU_BLOCK_LV1"],
+    "source": "sec2.1.1/p2"
+  },
+  {
+    "rule_id": "R_014",
+    "kind": "invariant",
+    "text": "Given only one request, an arbiter promptly permits the corresponding action, delaying any second request until the first action is completed",
+    "applies_to": ["BLK_ARBITER_LOGIC"],
+    "source": "sec4.1/p20"
+  },
+  {
+    "rule_id": "R_015",
+    "kind": "ordering",
+    "text": "When an arbiter gets two requests or more at once, it must decide which request to grant first",
+    "applies_to": ["BLK_ARBITER_LOGIC"],
+    "source": "sec4.1/p20"
+  }
+]
+```

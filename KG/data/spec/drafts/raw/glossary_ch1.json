@@ -1,7 +1,8 @@
 {
-  "model": "protected.Claude Opus 4.1",
-  "prompt": "You are extracting information from one chapter of a hardware specification.\nUse ONLY the text below. Do not use outside knowledge of caches or MESI. Copy wording exactly as written.\nTreat every part of the chapter equally; do not skip parts or give some parts more detail than others.\nImages appear as [IMAGE] and are not visible to you; do not describe or guess their content.\nReturn ONLY a JSON object.\n\nChapter text:\n# Multicore MESI Based Cache Design HAS\n\nVer. 2.5.2\n\n## 1. Introduction\n\nThe Design is targeted at developing a DUT comprising of L1 and L2 cache systems which can be utilized for undertaking functional verification. The DUT works in an environment which contains 4 processor stubs for each L1, a bus system to carry out transactions among L1 caches and also between L1 & L2, an arbiter to determine bus access, and a stub for main memory. The DUT implements functional aspects of L1 cache coherency protocols and hence may not contain performance upgrades/components. The basic block representation of the system is as shown below:\n\n![]([IMAGE])\n\nFigure 1-1\n\nThe basic design specifications are based on following\n\n1. 32 bit 4 core processor system\n\n2. L1 cache for each processor with Shared L2 memory.\n\n3. Communication between L1 & L2 and among L1s happens through system bus.\n\n4. The Grant/Access of the Bus is decided by an Arbiter\n\n5. Memory is a stub which is assumed to serve all its requests\n\n6. Physically Indexed Physically Tagged Cache system (PIPT) \u2013 no TLB\n\n7. Data and instruction caches are separated in L1. But L2 is a unified cache.\n\n8. N-way associative cache: 4-way in L1 and 8-way in L2.\n\n9. MESI based coherency protocol in L1.\n\n10. Pseudo LRU replacement policy.\n\n11. Write-back and write allocate scheme.\n\n12. No write buffers.\n\n\n\nTask: list every term, signal name, message name or abbreviation that this text itself defines or explains.\nReturn {\"items\": [{\"term\": \"...\", \"definition\": \"the spec's own words, copied exactly\", \"aliases\": [\"other names the spec itself states\"], \"section\": \"number on the nearest heading above it, as printed, or empty\", \"uncertain\": \"\" or a short reason}]}",
-  "raw_text": "Looking through the text for terms that are defined or explained:\n\n```json\n{\n  \"items\": [\n    {\n      \"term\": \"DUT\",\n      \"definition\": \"comprising of L1 and L2 cache systems which can be utilized for undertaking functional verification\",\n      \"aliases\": [],\n      \"section\": \"1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"PIPT\",\n      \"definition\": \"Physically Indexed Physically Tagged Cache system\",\n      \"aliases\": [],\n      \"section\": \"1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"N-way associative cache\",\n      \"definition\": \"4-way in L1 and 8-way in L2\",\n      \"aliases\": [],\n      \"section\": \"1\",\n      \"uncertain\": \"\"\n    }\n  ]\n}\n```",
+  "model": "claude-opus-4-1",
+  "formats_sha": "9b864839ec97",
+  "prompt": "Your output must follow this file-format specification exactly. Do not add, rename or drop fields.\n<formats>\n# FORMATS.md: Spec File Formats (v1)\n\n\nThis file is the **blueprint** for every spec file we feed into the KG. It defines the shape only: which\nfiles exist, their columns, and how to write them. The content of every row comes from the spec.\n\n\nIt is the contract between **Spec Extraction** (writes the files) and **Neo4j** (reads them). If both follow\nit, combining is just swapping placeholder files for real ones.\n\n\n**Principle:** the KG states what the spec says, in the clearest form for an agent. Nothing is added,\nselected, highlighted, or worded based on knowledge of any bug.\n\n\nExamples below use placeholder names (`ST_A`, `EV_X`, `SIG_REQ`) on purpose. Do not copy them as data.\n\n\n---\n\n\n## 1. Queries the KG must answer\n\n\nEvery column exists because one of these needs it.\n\n\n| # | Query (kg_tools) | Answers |\n|---|---|---|\n| Q1 | `next_state(fsm, state, event)` | all specified outcomes with conditions, actions, messages |\n| Q2 | `expected_states(accesses)` | replays an ordered list of events through Q1 |\n| Q3 | `messages_for(fsm, state, event)` | which messages/requests the spec says are issued |\n| Q4 | `scenario_steps(scenario)` | ordered steps and the signals set or waited on |\n| Q5 | `find_scenario(event, condition)` | which procedure applies |\n| Q6 | `signal_info(signal)` | spec meaning, and which steps use it |\n| Q7 | `rules_for(id)` | rules on a state, signal, scenario, etc. |\n| Q8 | `table_lookup(table, inputs)` | any lookup table in the spec |\n| Q9 | `where_specified(function)` | which block the spec says implements it |\n| Q10 | `lookup(term)`, `source_of(id)` | glossary and spec location |\n\n\n---\n\n\n## 2. Folder layout\n\n\n```\ndata/spec/\n\u251c\u2500\u2500 design.yaml           design-specific settings (allowed values)\n\u251c\u2500\u2500 drafts/               VLM/MinerU output, may contain UNCLEAR, NEVER loaded\n\u2514\u2500\u2500 reviewed/             human-approved files, the only input to the KG\n   \u251c\u2500\u2500 clauses.csv\n   \u251c\u2500\u2500 states.csv\n   \u251c\u2500\u2500 events.csv\n   \u251c\u2500\u2500 transitions.csv\n   \u251c\u2500\u2500 messages.csv\n   \u251c\u2500\u2500 signals.csv\n   \u251c\u2500\u2500 blocks.csv\n   \u251c\u2500\u2500 scenarios.yaml\n   \u251c\u2500\u2500 rules.yaml\n   \u251c\u2500\u2500 glossary.yaml\n   \u251c\u2500\u2500 tables/\n   \u2502   \u251c\u2500\u2500 tables.yaml        index of lookup tables\n   \u2502   \u2514\u2500\u2500 <table_name>.csv\n   \u2514\u2500\u2500 manifest.yaml     who reviewed each file and when\n```\n\n\n- `drafts/` files use the same columns as `reviewed/`, plus `confidence` and `flag_reason`.\n- A file moves to `reviewed/` only after a human approves it and signs it in `manifest.yaml`.\n\n\n---\n\n\n## 3. Global conventions\n\n\n| Topic | Rule |\n|---|---|\n| Encoding | UTF-8, comma-separated, one header row, quote cells containing commas |\n| IDs | Prefix + name or number, uppercase, no spaces: `ST_`, `EV_`, `MSG_`, `SIG_`, `TR_`, `R_`, `SC_`, `BLK_` |\n| IDs are permanent | Never reuse or rename an ID. A removed ID stays retired. |\n| References | Always by ID, never by name |\n| Names | Exactly as written in the spec |\n| Lists in one cell | `;` with no spaces: `SIG_A;SIG_B` |\n| Empty cell | The spec does not say |\n| `unspecified` | The spec explicitly says it is not specified |\n| `unconditional` | The spec clearly says it always happens (only in `condition`) |\n| `UNCLEAR` | Drafts only. Rejected in `reviewed/` |\n| Never invent | Not in the spec = empty. No textbook knowledge, no RTL, no debug knowledge. |\n| Completeness | Extract the whole spec section evenly. Do not extract some parts in more detail than others. |\n| Neutral wording | Use the spec's words. No notes like \"important\", \"often wrong\", \"check this\". |\n| `source` | Required on every row: `sec<section>/p<page>[/table<N>\\|/fig<N>]`. Several: `;` |\n| `attrs` | Optional last column on every CSV: `key=value;key=value` |\n\n\n---\n\n\n## 4. design.yaml\n\n\nA new design changes only this file, not the code. Values below are for our MESI design.\n\n\n```yaml\ndesign: mesi_l1\nspec_version: \"<title / revision of the spec PDF>\"\nfsms: [proc, snoop]                 # FSMs defined by the spec\nstate_reset: {proc: <id>, snoop: <id>}\nevent_kinds: [processor, snoop]\nmessage_kinds: [bus_request, l2_request, response]\nsignal_kinds: [control, address, data, status]\nsignal_directions: [input, output, inout]\nrule_kinds: [invariant, transition, ordering, address_map, replacement]\nstep_kinds: [set, clear, wait, decide, transfer]\nactors: [proc_side, snoop_side, arbiter, l2, other_l1]\n```\n\n\n---\n\n\n## 5. CSV files\n\n\n### clauses.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| clause_id | yes | Same string used in `source` |\n| section | yes | Section number |\n| title | yes | Section title |\n| page | yes | Page |\n\n\n### states.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| state_id | yes | Unique ID (one per FSM) |\n| fsm | yes | From `design.yaml` |\n| name | yes | As in the spec |\n| description | no | Spec's description |\n| encoding | no | Only if the spec defines it |\n| source | yes | |\n\n\n### events.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| event_id | yes | Unique ID |\n| fsm | yes | FSM that reacts to it |\n| name | yes | As in the spec |\n| kind | yes | From `design.yaml` |\n| observes_message | no | If the event is observing a message, its ID |\n| signal | no | Signal that indicates it, if the spec says |\n| description | no | |\n| source | yes | |\n\n\nIf the spec treats variants of an event differently (e.g. hit vs miss), they are separate events.\n\n\n### messages.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| message_id | yes | Unique ID |\n| name | yes | As in the spec |\n| kind | yes | From `design.yaml` |\n| description | no | |\n| source | yes | |\n\n\n### transitions.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| transition_id | yes | Unique ID |\n| fsm | yes | From `design.yaml` |\n| from | yes | State ID |\n| event | yes | Event ID |\n| condition | yes | Guard in the spec's words, `unconditional`, or `unspecified` |\n| to | yes | State ID |\n| actions | no | What the spec says happens, `;`-separated |\n| emits | no | Message IDs |\n| scenario | no | Scenario ID that details the steps |\n| source | yes | |\n\n\nRules:\n- **\"A or B causes it\" = one row per event.** Each trigger is explicit.\n- **\"A and B together cause it\" = one row**, with both written in `condition`.\n- **Several outcomes for one (fsm, from, event)** are separate rows with different conditions.\n- Conditions in the spec's words, not rewritten into logic.\n\n\n```\ntransition_id,fsm,from,event,condition,to,actions,emits,scenario,source\nTR_001,fsmA,ST_A,EV_X,condition 1 as worded in spec,ST_B,,MSG_P,,figN/pN\nTR_002,fsmA,ST_A,EV_X,condition 2 as worded in spec,ST_C,,MSG_P,,figN/pN\nTR_003,fsmA,ST_B,EV_Y,unconditional,ST_A,action text,,SC_01,secN/pN\n```\n\n\n### signals.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| signal_id | yes | Unique ID |\n| name | yes | As in the spec |\n| kind | no | From `design.yaml` |\n| width | no | If the spec gives it |\n| direction | no | If the spec gives it |\n| description | no | Spec's description |\n| carries | no | Message IDs, only if the spec says so |\n| source | yes | |\n\n\nOnly signals the spec defines. RTL-only names go in `name_map.yaml` (separate).\n\n\n### blocks.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| block_id | yes | Unique ID |\n| name | yes | As in the spec |\n| parent | no | Block ID of the containing block |\n| implements | no | IDs it implements: FSMs, tables, scenarios |\n| description | no | |\n| source | yes | |\n\n\nOnly structure the spec itself states.\n\n\n---\n\n\n## 6. YAML files\n\n\n### scenarios.yaml (ordered procedures)\n\n\n```yaml\n- scenario_id: SC_01\n name: \"<scenario title as in the spec>\"\n fsm: fsmA\n trigger: EV_X\n condition: \"<spec's condition>\"\n source: secN/pN\n steps:\n   - {n: 1, actor: actor1, kind: set,  signals: [SIG_REQ], text: \"<spec's words>\"}\n   - {n: 2, actor: actor1, kind: wait, signals: [SIG_GNT], text: \"<spec's words>\"}\n   - {n: 3, actor: actor1, kind: set,  signals: [SIG_A, SIG_B], when: \"<optional condition>\", text: \"<spec's words>\"}\n```\n\n\nStep fields: `n` (order), `actor`, `kind`, `signals` (IDs), `tables` (lookup tables used),\n`when` (optional condition), `text` (spec's words). List every step the spec lists, in its order.\n\n\n### rules.yaml\n\n\n```yaml\n- rule_id: R_001\n kind: invariant\n text: \"<spec's sentence>\"\n applies_to: [<IDs>]\n source: secN/pN\n```\n\n\n### glossary.yaml\n\n\n```yaml\n- term: <term>\n definition: \"<spec's definition>\"\n aliases: [<other names in the spec>]\n refers_to: [<IDs>]\n source: secN/pN\n```\n\n\n### tables/tables.yaml + tables/*.csv\n\n\n```yaml\n- table: <table_name>\n inputs: [<column>]\n outputs: [<column>]\n description: \"<spec's caption>\"\n source: secN/pN/tableN\n```\n\n\nEach CSV has the input columns, output columns and `source`. Copy values exactly as in the spec,\nincluding don't-cares (`x`).\n\n\n### manifest.yaml (human sign-off, checked by Gate 3)\n\n\n```yaml\n- file: transitions.csv\n reviewed_by: <name>\n reviewed_on: <YYYY-MM-DD>\n spec_version: \"<same as design.yaml>\"\n rows: <count>\n notes: \"<what was changed from the draft>\"\n```\n\n\n---\n\n\n## 7. How files become the graph\n\n\n| File | Nodes | Edges |\n|---|---|---|\n| clauses.csv | `Clause` | |\n| states.csv | `State` | |\n| events.csv | `Event` | `OBSERVES` \u2192 Message, `INDICATED_BY` \u2192 Signal |\n| messages.csv | `Message` | |\n| transitions.csv | `Transition` | `FROM`, `TO` \u2192 State; `TRIGGERS` from Event; `EMITS` \u2192 Message; `DETAILED_BY` \u2192 Scenario; `TRANSITION` State \u2192 State (drawing) |\n| signals.csv | `Signal` | `CARRIES` \u2192 Message (only if filled) |\n| blocks.csv | `Block` | `PART_OF` \u2192 Block; `IMPLEMENTS` \u2192 Scenario, Table |\n| scenarios.yaml | `Scenario`, `Step` | `TRIGGERED_BY` \u2192 Event; `HAS_STEP` \u2192 Step; `NEXT` Step \u2192 Step; `SETS` / `WAITS_FOR` \u2192 Signal; `USES` \u2192 Table |\n| rules.yaml | `Rule` | `CONSTRAINS` \u2192 each ID in `applies_to` |\n| glossary.yaml | `Term` | `REFERS_TO` \u2192 any |\n| tables/ | `Table`, `TableRow` | `ROW_OF` \u2192 Table |\n| every row | | `DEFINED_IN` \u2192 Clause |\n\n\n---\n\n\n## 8. Validator checks (Gate 3)\n\n\n- Required columns present and non-empty; IDs unique and correctly prefixed.\n- Every reference points to an existing ID of the right type.\n- Every `fsm`, `kind`, `actor`, `direction` value is in `design.yaml`.\n- Every row has a valid `source`; no `UNCLEAR` in `reviewed/`.\n- Same `(fsm, from, event)` rows have different conditions.\n- Scenario steps numbered 1..n with no gaps.\n- Table rows use only the inputs and outputs in `tables.yaml`.\n- Every file in `reviewed/` has a `manifest.yaml` entry.\n\n\n---\n\n\n## 9. Changing this format\n\n\n1. Add optional columns only. Never rename or delete one.\n2. Both of us agree before any change.\n3. Bump the version and add a changelog line.\n4. Update `schema.py` and the validator, fill the new field from the spec, review, wipe and reload.\n\n\n## 10. Open items\n\n\n- Does the spec define state encodings? If not, `encoding` stays empty.\n- Exact section, page, table and figure numbering of our spec.\n- Which lookup tables the spec gives explicitly vs only in prose.\n\n\n## Changelog\n\n\n- v0: initial proposal.\n- v1: added FSM sides, one-row-per-trigger rule, event variants, scenarios, blocks, lookup tables, query list.\n\n\n</formats>\n\nYou are extracting information from one chapter of a hardware specification.\nUse ONLY the text below. Do not use outside knowledge of caches or MESI. Copy wording exactly as written.\nTreat every part of the chapter equally; do not skip parts or give some parts more detail than others.\nImages appear as [IMAGE] and are not visible to you; do not describe or guess their content.\nReturn ONLY a JSON object.\n\nChapter text:\n# Multicore MESI Based Cache Design HAS\n\nVer. 2.5.2\n\n## 1. Introduction\n\nThe Design is targeted at developing a DUT comprising of L1 and L2 cache systems which can be utilized for undertaking functional verification. The DUT works in an environment which contains 4 processor stubs for each L1, a bus system to carry out transactions among L1 caches and also between L1 & L2, an arbiter to determine bus access, and a stub for main memory. The DUT implements functional aspects of L1 cache coherency protocols and hence may not contain performance upgrades/components. The basic block representation of the system is as shown below:\n\n![]([IMAGE])\n\nFigure 1-1\n\nThe basic design specifications are based on following\n\n1. 32 bit 4 core processor system\n\n2. L1 cache for each processor with Shared L2 memory.\n\n3. Communication between L1 & L2 and among L1s happens through system bus.\n\n4. The Grant/Access of the Bus is decided by an Arbiter\n\n5. Memory is a stub which is assumed to serve all its requests\n\n6. Physically Indexed Physically Tagged Cache system (PIPT) \u2013 no TLB\n\n7. Data and instruction caches are separated in L1. But L2 is a unified cache.\n\n8. N-way associative cache: 4-way in L1 and 8-way in L2.\n\n9. MESI based coherency protocol in L1.\n\n10. Pseudo LRU replacement policy.\n\n11. Write-back and write allocate scheme.\n\n12. No write buffers.\n\n## 2. Level 1 Cache Design\n\n## 2.1. General Description\n\nThe level 1 caches are the first level data storage which interact directly with processors. There are 4 level 1 caches in the design. Each cache provides data service to one processor. All 4 caches have the same structure and function. Every cache has two parts: instruction level cache and data level cache. Both instruction and data level cache is a 256 KB 4-way set associative cache with pseudo-LRU replacement policy. Contents in each data level cache can be shared by all other data level caches and MESI protocol is used to ensure data coherency. Data stored in instruction level cache is not shared so no coherence protocol is needed. Data level and instruction level cache share one bus to communicate with the processor. Only one of the two levels responds to the processor at a time and which one responds depends on the address.\n\n## 2.1. Algorithm Description\n\n## 2.1.1 Pseudo-LRU Algorithm\n\nThe level 1 cache follows a pseudo-LRU algorithm. Each set has a state variable to record its status. The state variable indicates which line should be replaced when there is no free line. Every access to the set will change the state variable. The LRU state - replacement relation and next state transition are shown in table 2-1.\n\n<table><tbody><tr><td>state</td><td>replacement</td><td rowspan=\"5\"></td><td>refer to</td><td>next state</td></tr><tr><td>00x</td><td>line 0</td><td>line 0</td><td>11-</td></tr><tr><td>01x</td><td>line 1</td><td>line 1</td><td>10-</td></tr><tr><td>1x0</td><td>line 2</td><td>line 2</td><td>0-1</td></tr><tr><td>1x1</td><td>line 3</td><td>line 3</td><td>0-0</td></tr></tbody></table>\n\nTable 2-1 (\u2018x\u2019 means don\u2019t care, \u2018-\u2019 means unchanged)\n\n## 2.1.2 MESI protocol\n\nEach cache line has its own MESI state: Modified, Exclusive, Shared or Invalid. MESI state is updated according to the processor and bus operation. The MESI state transition diagram is shown in Fig. 2-1\n\n![]([IMAGE])\n\nFigure 2-1\n\nThe two components of the transition arrows are <For what the request is raised> / <what operation needs to be carried out>. Eg: bus_rdx / flush means When a bus_rdx request is raised for a cache data block from a Modified state, flush operation needs to be carried out along with MESI state change. Flush means writing back the Modified (dirty) block into lower memory. pr_wr \u2013 Processor Write Request; pr_rd - Processor Read Request, bus_rd \u2013 Request for read on bus ; bus_rdx \u2013 Request for read on bus with intention to modify. \u2018shared\u2019 is an additional signal used in this MESI implementation.\n\n## 2.2. Structures and Implementation\n\nThe top level module of level 1 cache is cache_lv1_multicore. It consists of 4 cache_lv1_unicore modules. Each unicore module is responsible for serving the requests of one processor. A cache_lv1_unicore module has data and instruction cache modules named cache_wrapper_lv1_dl and cache_wrapper_lv1_il. Data and instruction cache use different address segments. Any address less than 32\u2019h4000_000 is for instruction cache and the rest is for data cache. In cache_lv1_unicore level there are cmd_switch and req_switch to decide which cache wrapper should respond to the processor requests. The wrapper level the basic cache component consisting of a cache block and cache controller. So the cache_wrapper_lv1_dl has two sub modules: cache_controller_lv1_dl and cache_block_lv1_dl. Similarly, cache_wrapper_lv1_dl has two modules with the same names but has suffix _il.\n\nThe cache_controller_lv1_dl encompasses the FSMs of MESI and Pseudo LRU function, which are implemented in mesi_fsm_lv1 module and lru_block_lv1 module respectively.\n\nTo enable simultaneous servicing of both processor side requests and snoop side requests, mesi_fsm_lv1 is separated into proc and snoop parts. The proc\u2019s MESI FSM looks at cpu_rd and cpu_wr from processor along the current MESI state of the block. The next state of the MESI for the block is generated based on this FSM and communicated to cache_block_lv1_dl. The snoop\u2019s MESI looks at lv1 lv2 bus signals such as bus_rd and bus_rdx along with current snoop side MESI state. In addition, snoop also handles invalidation requests.\n\nUnlike MESI, pseudo LRU needs LRU state storage units for each set only. Hence, LRU state storage is incorporated inside the LRU block itself with register named lru_var. The LRU functionality has two parts: one to determine the replacement block based on current LRU state and another to update LRU state based on what block being accessed in a set.\n\nThe cache_controller_lv1_il has only LRU block. Since instruction cache does not share with others, MESI block is not needed.\n\nThe cache_block_lv1_dl consists of a main functional block \u201cmain_func_lv1_dl\u201d and other supporting modules. Supporting modules are divided into processor side and snoop side, indicated by \u201cproc\u201d and \u201csnoop\u201d in their names.\n\nThe cache storage \u201ccache_var\u201d and cache tag/MESI storage \u201ccache_proc_contr\u201d reside in main functional block. They are implemented based on below examples.\n\n| storage location | cache_var | set number | line number |\n| --- | --- | --- | --- |\n| [0] | Data | set 0 | line 0 |\n| [1] |  |  | line 1 |\n| [2] |  |  | line 2 |\n| [3] |  |  | line 3 |\n| [4] |  | set 1 | line 0 |\n| [5] |  |  | line 1 |\n| [6] |  |  | line 2 |\n| [7] |  |  | line 3 |\n| \u2026 |  | \u2026 | \u2026 |\n\n<table><tbody><tr><td>storage location</td><td colspan=\"2\">cache_proc_contr</td><td>set number</td><td>line number</td></tr><tr><td>[0]</td><td>Tag</td><td>MESI</td><td>set 0</td><td>line 0</td></tr><tr><td>[1]</td><td></td><td></td><td></td><td>line 1</td></tr><tr><td>[2]</td><td></td><td></td><td></td><td>line 2</td></tr><tr><td>[3]</td><td></td><td></td><td></td><td>line 3</td></tr><tr><td>[4]</td><td></td><td></td><td>set 1</td><td>line 0</td></tr><tr><td>[5]</td><td></td><td></td><td></td><td>line 1</td></tr><tr><td>[6]</td><td></td><td></td><td></td><td>line 2</td></tr><tr><td>[7]</td><td></td><td></td><td></td><td>line 3</td></tr><tr><td>\u2026</td><td></td><td></td><td>\u2026</td><td>\u2026</td></tr></tbody></table>\n\nTable 2-1\n\nThe actual storage structures Cache_var and Cache_proc_contr are initialied to Invalid state while bringing up the system and hence, the testbench may assume that cache is empty initially and proceed from there.\n\n## a) addr_segregator_<proc/snoop>\n\nThe addr_segregator_<proc/snoop> units separates index, tag and blk_offset details from the address and place them in index_<proc/snoop>, tag_<proc/snoop> and blk_offset_<proc/snoop>.\n\n\n\nTask: list every term, signal name, message name or abbreviation that this text itself defines or explains.\nReturn {\"items\": [{\"term\": \"...\", \"definition\": \"the spec's own words, copied exactly\", \"aliases\": [\"other names the spec itself states\"], \"section\": \"number on the nearest heading above it, as printed, or empty\", \"uncertain\": \"\" or a short reason}]}",
+  "raw_text": "```json\n{\n  \"items\": [\n    {\n      \"term\": \"DUT\",\n      \"definition\": \"comprising of L1 and L2 cache systems which can be utilized for undertaking functional verification\",\n      \"aliases\": [],\n      \"section\": \"1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"PIPT\",\n      \"definition\": \"Physically Indexed Physically Tagged Cache system\",\n      \"aliases\": [],\n      \"section\": \"1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"MESI\",\n      \"definition\": \"Modified, Exclusive, Shared or Invalid\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"Modified\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"spec lists as MESI state but doesn't define it\"\n    },\n    {\n      \"term\": \"Exclusive\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"spec lists as MESI state but doesn't define it\"\n    },\n    {\n      \"term\": \"Shared\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"spec lists as MESI state but doesn't define it\"\n    },\n    {\n      \"term\": \"Invalid\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"spec lists as MESI state but doesn't define it\"\n    },\n    {\n      \"term\": \"pr_wr\",\n      \"definition\": \"Processor Write Request\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"pr_rd\",\n      \"definition\": \"Processor Read Request\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"bus_rd\",\n      \"definition\": \"Request for read on bus\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"bus_rdx\",\n      \"definition\": \"Request for read on bus with intention to modify\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"Flush\",\n      \"definition\": \"writing back the Modified (dirty) block into lower memory\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"shared\",\n      \"definition\": \"an additional signal used in this MESI implementation\",\n      \"aliases\": [],\n      \"section\": \"2.1.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_lv1_multicore\",\n      \"definition\": \"The top level module of level 1 cache\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_lv1_unicore\",\n      \"definition\": \"responsible for serving the requests of one processor\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_wrapper_lv1_dl\",\n      \"definition\": \"data cache module\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_wrapper_lv1_il\",\n      \"definition\": \"instruction cache module\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cmd_switch\",\n      \"definition\": \"decide which cache wrapper should respond to the processor requests\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"req_switch\",\n      \"definition\": \"decide which cache wrapper should respond to the processor requests\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_controller_lv1_dl\",\n      \"definition\": \"encompasses the FSMs of MESI and Pseudo LRU function\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_block_lv1_dl\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"spec mentions but doesn't define\"\n    },\n    {\n      \"term\": \"mesi_fsm_lv1\",\n      \"definition\": \"MESI FSM implementation\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"lru_block_lv1\",\n      \"definition\": \"Pseudo LRU function implementation\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"proc\",\n      \"definition\": \"processor side\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"snoop\",\n      \"definition\": \"snoop side\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cpu_rd\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"spec mentions but doesn't define\"\n    },\n    {\n      \"term\": \"cpu_wr\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"spec mentions but doesn't define\"\n    },\n    {\n      \"term\": \"lru_var\",\n      \"definition\": \"LRU state storage\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"main_func_lv1_dl\",\n      \"definition\": \"main functional block\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_var\",\n      \"definition\": \"cache storage\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_proc_contr\",\n      \"definition\": \"cache tag/MESI storage\",\n      \"aliases\": [],\n      \"section\": \"2.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"addr_segregator_proc\",\n      \"definition\": \"separates index, tag and blk_offset details from the address and place them in index_proc, tag_proc and blk_offset_proc\",\n      \"aliases\": [\"addr_segregator_<proc/snoop>\"],\n      \"section\": \"a)\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"addr_segregator_snoop\",\n      \"definition\": \"separates index, tag and blk_offset details from the address and place them in index_snoop, tag_snoop and blk_offset_snoop\",\n      \"aliases\": [\"addr_segregator_<proc/snoop>\"],\n      \"section\": \"a)\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"index_proc\",\n      \"definition\": \"\",\n      \"aliases\": [\"index_<proc/snoop>\"],\n      \"section\": \"a)\",\n      \"uncertain\": \"spec mentions as output but doesn't define\"\n    },\n    {\n      \"term\": \"index_snoop\",\n      \"definition\": \"\",\n      \"aliases\": [\"index_<proc/snoop>\"],\n      \"section\": \"a)\",\n      \"uncertain\": \"spec mentions as output but doesn't define\"\n    },\n    {\n      \"term\": \"tag_proc\",\n      \"definition\": \"\",\n      \"aliases\": [\"tag_<proc/snoop>\"],\n      \"section\": \"a)\",\n      \"uncertain\": \"spec mentions as output but doesn't define\"\n    },\n    {\n      \"term\": \"tag_snoop\",\n      \"definition\": \"\",\n      \"aliases\": [\"tag_<proc/snoop>\"],\n      \"section\": \"a)\",\n      \"uncertain\": \"spec mentions as output but doesn't define\"\n    },\n    {\n      \"term\": \"blk_offset_proc\",\n      \"definition\": \"\",\n      \"aliases\": [\"blk_offset_<proc/snoop>\"],\n      \"section\": \"a)\",\n      \"uncertain\": \"spec mentions as output but doesn't define\"\n    },\n    {\n      \"term\": \"blk_offset_snoop\",\n      \"definition\": \"\",\n      \"aliases\": [\"blk_offset_<proc/snoop>\"],\n      \"section\": \"a)\",\n      \"uncertain\": \"spec mentions as output but doesn't define\"\n    }\n  ]\n}\n```",
   "parsed": {
     "items": [
       {
@@ -19,11 +20,279 @@
         "uncertain": ""
       },
       {
-        "term": "N-way associative cache",
-        "definition": "4-way in L1 and 8-way in L2",
+        "term": "MESI",
+        "definition": "Modified, Exclusive, Shared or Invalid",
         "aliases": [],
-        "section": "1",
+        "section": "2.1.2",
         "uncertain": ""
+      },
+      {
+        "term": "Modified",
+        "definition": "",
+        "aliases": [],
+        "section": "2.1.2",
+        "uncertain": "spec lists as MESI state but doesn't define it"
+      },
+      {
+        "term": "Exclusive",
+        "definition": "",
+        "aliases": [],
+        "section": "2.1.2",
+        "uncertain": "spec lists as MESI state but doesn't define it"
+      },
+      {
+        "term": "Shared",
+        "definition": "",
+        "aliases": [],
+        "section": "2.1.2",
+        "uncertain": "spec lists as MESI state but doesn't define it"
+      },
+      {
+        "term": "Invalid",
+        "definition": "",
+        "aliases": [],
+        "section": "2.1.2",
+        "uncertain": "spec lists as MESI state but doesn't define it"
+      },
+      {
+        "term": "pr_wr",
+        "definition": "Processor Write Request",
+        "aliases": [],
+        "section": "2.1.2",
+        "uncertain": ""
+      },
+      {
+        "term": "pr_rd",
+        "definition": "Processor Read Request",
+        "aliases": [],
+        "section": "2.1.2",
+        "uncertain": ""
+      },
+      {
+        "term": "bus_rd",
+        "definition": "Request for read on bus",
+        "aliases": [],
+        "section": "2.1.2",
+        "uncertain": ""
+      },
+      {
+        "term": "bus_rdx",
+        "definition": "Request for read on bus with intention to modify",
+        "aliases": [],
+        "section": "2.1.2",
+        "uncertain": ""
+      },
+      {
+        "term": "Flush",
+        "definition": "writing back the Modified (dirty) block into lower memory",
+        "aliases": [],
+        "section": "2.1.2",
+        "uncertain": ""
+      },
+      {
+        "term": "shared",
+        "definition": "an additional signal used in this MESI implementation",
+        "aliases": [],
+        "section": "2.1.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_lv1_multicore",
+        "definition": "The top level module of level 1 cache",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_lv1_unicore",
+        "definition": "responsible for serving the requests of one processor",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_wrapper_lv1_dl",
+        "definition": "data cache module",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_wrapper_lv1_il",
+        "definition": "instruction cache module",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cmd_switch",
+        "definition": "decide which cache wrapper should respond to the processor requests",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "req_switch",
+        "definition": "decide which cache wrapper should respond to the processor requests",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_controller_lv1_dl",
+        "definition": "encompasses the FSMs of MESI and Pseudo LRU function",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_block_lv1_dl",
+        "definition": "",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": "spec mentions but doesn't define"
+      },
+      {
+        "term": "mesi_fsm_lv1",
+        "definition": "MESI FSM implementation",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "lru_block_lv1",
+        "definition": "Pseudo LRU function implementation",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "proc",
+        "definition": "processor side",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "snoop",
+        "definition": "snoop side",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cpu_rd",
+        "definition": "",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": "spec mentions but doesn't define"
+      },
+      {
+        "term": "cpu_wr",
+        "definition": "",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": "spec mentions but doesn't define"
+      },
+      {
+        "term": "lru_var",
+        "definition": "LRU state storage",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "main_func_lv1_dl",
+        "definition": "main functional block",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_var",
+        "definition": "cache storage",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_proc_contr",
+        "definition": "cache tag/MESI storage",
+        "aliases": [],
+        "section": "2.2",
+        "uncertain": ""
+      },
+      {
+        "term": "addr_segregator_proc",
+        "definition": "separates index, tag and blk_offset details from the address and place them in index_proc, tag_proc and blk_offset_proc",
+        "aliases": [
+          "addr_segregator_<proc/snoop>"
+        ],
+        "section": "a)",
+        "uncertain": ""
+      },
+      {
+        "term": "addr_segregator_snoop",
+        "definition": "separates index, tag and blk_offset details from the address and place them in index_snoop, tag_snoop and blk_offset_snoop",
+        "aliases": [
+          "addr_segregator_<proc/snoop>"
+        ],
+        "section": "a)",
+        "uncertain": ""
+      },
+      {
+        "term": "index_proc",
+        "definition": "",
+        "aliases": [
+          "index_<proc/snoop>"
+        ],
+        "section": "a)",
+        "uncertain": "spec mentions as output but doesn't define"
+      },
+      {
+        "term": "index_snoop",
+        "definition": "",
+        "aliases": [
+          "index_<proc/snoop>"
+        ],
+        "section": "a)",
+        "uncertain": "spec mentions as output but doesn't define"
+      },
+      {
+        "term": "tag_proc",
+        "definition": "",
+        "aliases": [
+          "tag_<proc/snoop>"
+        ],
+        "section": "a)",
+        "uncertain": "spec mentions as output but doesn't define"
+      },
+      {
+        "term": "tag_snoop",
+        "definition": "",
+        "aliases": [
+          "tag_<proc/snoop>"
+        ],
+        "section": "a)",
+        "uncertain": "spec mentions as output but doesn't define"
+      },
+      {
+        "term": "blk_offset_proc",
+        "definition": "",
+        "aliases": [
+          "blk_offset_<proc/snoop>"
+        ],
+        "section": "a)",
+        "uncertain": "spec mentions as output but doesn't define"
+      },
+      {
+        "term": "blk_offset_snoop",
+        "definition": "",
+        "aliases": [
+          "blk_offset_<proc/snoop>"
+        ],
+        "section": "a)",
+        "uncertain": "spec mentions as output but doesn't define"
       }
     ]
   }

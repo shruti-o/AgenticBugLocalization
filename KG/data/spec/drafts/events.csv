@@ -1,6 +1,6 @@
 event_id,fsm,name,kind,observes_message,signal,description,source,attrs,confidence,flag_reason
-EV_CPU_WR,UNCLEAR,cpu_wr,UNCLEAR,,,,sec2.1.2/p3/fig2-1,,unreviewed,fsm and kind not stated in the figure; assignment pending
-EV_CPU_RD,UNCLEAR,cpu_rd,UNCLEAR,,,,sec2.1.2/p3/fig2-1,,unreviewed,fsm and kind not stated in the figure; assignment pending
-EV_BUS_RD,UNCLEAR,bus_rd,UNCLEAR,,,,sec2.1.2/p3/fig2-1,,unreviewed,fsm and kind not stated in the figure; assignment pending
-EV_INVALIDATE,UNCLEAR,invalidate,UNCLEAR,,,,sec2.1.2/p3/fig2-1,,unreviewed,fsm and kind not stated in the figure; assignment pending
-EV_BUS_RDX,UNCLEAR,bus_rdx,UNCLEAR,,,,sec2.1.2/p3/fig2-1,,unreviewed,fsm and kind not stated in the figure; assignment pending
+EV_CPU_RD,proc,pr_rd,processor,,SIG_CPU_RD,Processor Read Request,sec2.1.2/p3;sec2.2/p4,,,
+EV_CPU_WR,proc,pr_wr,processor,,SIG_CPU_WR,Processor Write Request,sec2.1.2/p3;sec2.2/p4,,,
+EV_BUS_RD,snoop,bus_rd,snoop,MSG_BUS_RD,SIG_BUS_RD,Request for read on bus,sec2.1.2/p3;sec2.2/p4,,,
+EV_BUS_RDX,snoop,bus_rdx,snoop,MSG_BUS_RDX,SIG_BUS_RDX,Request for read on bus with intention to modify,sec2.1.2/p3;sec2.2/p4,,,
+EV_INVALIDATE,snoop,invalidate,snoop,MSG_INVALIDATE,SIG_INVALIDATE,,sec2.1.2/p3;sec2.2/p4,,,

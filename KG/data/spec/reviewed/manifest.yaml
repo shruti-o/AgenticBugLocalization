@@ -1,0 +1,91 @@
+- file: blocks.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 32
+  notes: N/A
+- file: messages.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 7
+  notes: got rid of CPU_WR/RD meant for processor
+- file: clauses.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 19
+  notes: slight difference (no 2.1 alg desc) but acceptable since 2.1.1 and etc
+- file: events.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 5
+  notes: changed FSM to MESI since that is the fsm. changed kind to processor for
+    cpu and snoop for bus
+- file: signals.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 35
+  notes: all confident
+- file: states.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 8
+  notes: all look correct
+- file: transitions.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 21
+  notes: reran given uncertainty in first run
+- file: tables/cache_proc_contr_storage.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 8
+  notes: not edited
+- file: tables/cache_var_storage.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 8
+  notes: not edited
+- file: tables/lru_lv1.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 8
+  notes: not edited
+- file: tables/lru_lv2.csv
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 16
+  notes: not edited
+- file: tables/tables.yaml
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 4
+  notes: not edited
+- file: scenarios.yaml
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 9
+  notes: not edited
+- file: rules.yaml
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 15
+  notes: not edited
+- file: glossary.yaml
+  reviewed_by: Isha
+  reviewed_on: 2026-12-24
+  spec_version: Multicore MESI Based Cache Design HAS, ver 2.5.2
+  rows: 92
+  notes: not edited

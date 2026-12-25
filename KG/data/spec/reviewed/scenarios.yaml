@@ -1,0 +1,429 @@
+- scenario_id: SC_PROC_RD_HIT
+  name: Processor Read Hit in L1 Cache
+  fsm: proc
+  trigger: EV_CPU_RD
+  condition: block is hit in the cache and its being only read
+  source: sec2.2
+  steps:
+  - n: 1
+    actor: proc_side
+    kind: transfer
+    signals:
+    - SIG_DATA_BUS_CPU_LV1
+    text: Cache's data value is put in data_bus_cpu_lv1 of that processor
+  - n: 2
+    actor: proc_side
+    kind: set
+    signals:
+    - SIG_DATA_IN_BUS_CPU_LV1
+    text: data_in_bus_cpu_lv1 is asserted
+  - n: 3
+    actor: proc_side
+    kind: clear
+    signals:
+    - SIG_BUS_LV1_LV2_REQ_PROC
+    text: bus_lv1_lv2_req_proc is deasserted
+  confidence: high
+  flag_reason: ''
+- scenario_id: SC_PROC_RD_MISS_FREE
+  name: Processor Read Miss - Free block available in the set
+  fsm: proc
+  trigger: EV_CPU_RD
+  condition: Block is not hit and free block available in the set
+  source: sec2.2
+  steps:
+  - n: 1
+    actor: proc_side
+    kind: set
+    signals:
+    - SIG_BUS_LV1_LV2_REQ_PROC
+    text: Bus access is been requested (bus_lv1_lv2_req_proc made high)
+  - n: 2
+    actor: proc_side
+    kind: wait
+    signals:
+    - SIG_BUS_LV1_LV2_GNT_PROC
+    text: Wait till Access is granted (bus_lv1_lv2_gnt_proc to be made high by arbiter)
+  - n: 3
+    actor: proc_side
+    kind: set
+    signals:
+    - SIG_BUS_RD
+    - SIG_LV2_RD
+    text: Once access granted, bus_rd and lv2_rd is raised
+  - n: 4
+    actor: proc_side
+    kind: transfer
+    signals:
+    - SIG_ADDR_BUS_LV1_LV2
+    text: Address of the requested data block is put in addr_bus_lv1_lv2
+  - n: 5
+    actor: proc_side
+    kind: wait
+    signals:
+    - SIG_DATA_IN_BUS_LV1_LV2
+    text: Wait till level 2 cache / other cache provides the data; communicated by
+      making data_in_bus_lv1_lv2 high
+  - n: 6
+    actor: proc_side
+    kind: transfer
+    signals: []
+    text: Once data_in_bus_lv1_lv2 becomes high, cache_var [index_proc, blk_access_proc]
+      is updated with value from data_bus_lv1_lv2; cache_proc_contr [index_proc, blk_access_proc]
+      [MESI_range] is updated with updated_mesi_state from CC. Cache_proc_contr [index_proc,
+      blk_access_proc] [Tag_range] is updated with tag_proc
+  confidence: high
+  flag_reason: ''
+- scenario_id: SC_SNOOP_RD_SHARED_EX
+  name: Snoop Side - copy in Shared/Exclusive state
+  fsm: snoop
+  trigger: EV_BUS_RD
+  condition: copy is in Shared/Exclusive state
+  source: sec2.2
+  steps:
+  - n: 1
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_CP_IN_CACHE
+    text: cp_in_cache is asserted, telling level 2 to abort bus request
+  - n: 2
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_BUS_LV1_LV2_REQ_SNOOP
+    text: The bus access is requested at snoop side (bus_lv1_lv2_req_snoop)
+  - n: 3
+    actor: snoop_side
+    kind: decide
+    signals:
+    - SIG_DATA_IN_BUS_LV1_LV2
+    - SIG_BUS_LV1_LV2_REQ_SNOOP
+    text: If already data_in_bus_lv1_lv2 is asserted and own bus request is not granted,
+      then bus_lv1_lv2_req_snoop is deasserted immediately
+  - n: 4
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_SHARED
+    text: Shared signal is made high
+  - n: 5
+    actor: snoop_side
+    kind: transfer
+    signals:
+    - SIG_DATA_BUS_LV1_LV2
+    text: Data is put in data_bus_lv1_lv2
+  - n: 6
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_DATA_IN_BUS_LV1_LV2
+    text: data_in_bus_lv1_lv2 is made high indicating data in bus
+  - n: 7
+    actor: snoop_side
+    kind: transfer
+    signals: []
+    text: Cache_proc_contr [index_proc, blk_access_snoop] [MESI_range] is changed
+      to updated_mesi_state_snoop (Shared state)
+  - n: 8
+    actor: snoop_side
+    kind: clear
+    signals:
+    - SIG_BUS_LV1_LV2_REQ_SNOOP
+    text: bus_lv1_lv2_req_snoop is deasserted
+  confidence: high
+  flag_reason: ''
+- scenario_id: SC_SNOOP_RD_MODIFIED
+  name: Snoop Side - copy in Modified state
+  fsm: snoop
+  trigger: EV_BUS_RD
+  condition: copy is in Modified state
+  source: sec2.2
+  steps:
+  - n: 1
+    actor: snoop_side
+    kind: transfer
+    signals:
+    - SIG_DATA_BUS_LV1_LV2
+    text: data_bus_lv1_lv2 is loaded with Data from Modified copy
+  - n: 2
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_LV2_WR
+    text: lv2_wr is asserted to make level 2 cache update its value
+  - n: 3
+    actor: snoop_side
+    kind: wait
+    signals:
+    - SIG_LV2_WR_DONE
+    text: Wait for lv2_wr_done
+  - n: 4
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_SHARED_LOCAL
+    text: Shared_local is made high. Shared signal will be generated in the bus based
+      on shared_local
+  - n: 5
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_DATA_IN_BUS_LV1_LV2
+    text: data_in_bus_lv1_lv2 is made high
+  - n: 6
+    actor: snoop_side
+    kind: transfer
+    signals: []
+    text: Cache_proc_contr [index_proc, blk_access_snoop] [MESI_range] is changed
+      to updated_mesi_state_snoop
+  - n: 7
+    actor: snoop_side
+    kind: clear
+    signals:
+    - SIG_BUS_LV1_LV2_REQ_SNOOP
+    text: bus_lv1_lv2_req_snoop is deasserted
+  confidence: high
+  flag_reason: ''
+- scenario_id: SC_PROC_RD_MISS_REPL_MOD
+  name: Processor Read Miss - replacement in Modified state
+  fsm: proc
+  trigger: EV_CPU_RD
+  condition: replacement is in Modified state
+  source: sec2.2
+  steps:
+  - n: 1
+    actor: proc_side
+    kind: set
+    signals:
+    - SIG_BUS_LV1_LV2_REQ_PROC
+    text: bus_lv1_lv2_req_proc is already high (refer aforementioned steps)
+  - n: 2
+    actor: proc_side
+    kind: wait
+    signals:
+    - SIG_BUS_LV1_LV2_GNT_PROC
+    text: When bus_lv1_lv2_gnt_proc is made high
+  - n: 3
+    actor: proc_side
+    kind: transfer
+    signals:
+    - SIG_ADDR_BUS_LV1_LV2
+    text: address of the replacement block is regenerated from its TAG (stored in
+      cache_proc_contr) and Index_proc value and is put in addr_bus_lv1_lv2
+  - n: 4
+    actor: proc_side
+    kind: transfer
+    signals:
+    - SIG_DATA_BUS_LV1_LV2
+    text: data_bus_lv1_lv2 is loaded with the dirty data
+  - n: 5
+    actor: proc_side
+    kind: set
+    signals:
+    - SIG_LV2_WR
+    text: lv2_wr is made high asking level 2 cache to update its value
+  - n: 6
+    actor: proc_side
+    kind: wait
+    signals:
+    - SIG_LV2_WR_DONE
+    text: Once lv2_wr_done is made high by level 2 cache
+  - n: 7
+    actor: proc_side
+    kind: transfer
+    signals: []
+    text: cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid
+  confidence: high
+  flag_reason: ''
+- scenario_id: SC_PROC_WR_HIT_SHARED
+  name: Processor Write Hit - Cache data in Shared condition
+  fsm: proc
+  trigger: EV_CPU_WR
+  condition: Cache data is in Shared condition
+  source: sec2.2
+  steps:
+  - n: 1
+    actor: proc_side
+    kind: wait
+    signals:
+    - SIG_BUS_LV1_LV2_GNT_PROC
+    text: Once bus_lv1_lv2_gnt_proc is high
+  - n: 2
+    actor: proc_side
+    kind: transfer
+    signals:
+    - SIG_ADDR_BUS_LV1_LV2
+    text: Address of the block to be invalidated is regenerated from its TAG (stored
+      in cache_proc_contr) and index_proc value and is put in addr_bus_lv1_lv2 bus
+  - n: 3
+    actor: proc_side
+    kind: set
+    signals:
+    - SIG_INVALIDATE
+    text: Signal "invalidate" is made high asking other level 1 caches to make their
+      copy, if present, to be Invalid
+  - n: 4
+    actor: proc_side
+    kind: wait
+    signals:
+    - SIG_ALL_INVALIDATION_DONE
+    text: When all such copies are invalidated, all_invalidation_done is made high
+  - n: 5
+    actor: proc_side
+    kind: transfer
+    signals: []
+    text: The cache_var is then updated with data_bus_lv1_lv2 value
+  - n: 6
+    actor: proc_side
+    kind: transfer
+    signals: []
+    text: cache_proc_contr [index_proc, blk_access_proc][MESI] value is updated with
+      updated_mesi_proc value
+  - n: 7
+    actor: proc_side
+    kind: set
+    signals:
+    - SIG_CPU_WR_DONE
+    text: cpu_wr_done is raised
+  - n: 8
+    actor: proc_side
+    kind: clear
+    signals:
+    - SIG_BUS_LV1_LV2_REQ_PROC
+    text: bus_lv1_lv2_req_proc is deasserted
+  confidence: high
+  flag_reason: ''
+- scenario_id: SC_SNOOP_INVALIDATE
+  name: Snoop Side for invalidation request
+  fsm: snoop
+  trigger: EV_INVALIDATE
+  condition: block is hit at snoop and invalidate is high
+  source: sec2.2
+  steps:
+  - n: 1
+    actor: snoop_side
+    kind: transfer
+    signals: []
+    text: cache_proc_contr [index_snoop, blk_access_snoop][MESI_range] made Invalid
+  - n: 2
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_INVALIDATION_DONE
+    text: Signal invalidation_done is made high
+  - n: 3
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_SHARED_LOCAL
+    text: Signal shared_local is also made high to indicate which all block had the
+      copy in Shared state
+  confidence: high
+  flag_reason: ''
+- scenario_id: SC_PROC_WR_MISS_FREE
+  name: Processor Write miss - Free block available
+  fsm: proc
+  trigger: EV_CPU_WR
+  condition: free line is available
+  source: sec2.2
+  steps:
+  - n: 1
+    actor: proc_side
+    kind: set
+    signals:
+    - SIG_BUS_LV1_LV2_REQ_PROC
+    text: bus_lv1_lv2_req_proc is raised
+  - n: 2
+    actor: proc_side
+    kind: wait
+    signals:
+    - SIG_BUS_LV1_LV2_GNT_PROC
+    text: Wait till bus_lv1_lv2_gnt_proc to be made high by arbiter
+  - n: 3
+    actor: proc_side
+    kind: set
+    signals:
+    - SIG_BUS_RDX
+    - SIG_LV2_RD
+    text: Once access granted, bus_rdx and lv2_rd is raised
+  - n: 4
+    actor: proc_side
+    kind: transfer
+    signals:
+    - SIG_ADDR_BUS_LV1_LV2
+    text: Address of the requested data block is put in addr_bus_lv1_lv2
+  - n: 5
+    actor: proc_side
+    kind: wait
+    signals:
+    - SIG_DATA_IN_BUS_LV1_LV2
+    text: 'Wait till level 2 cache provides the data. Communicated by making data_in_bus_lv1_lv2
+      high. ATTENTION: data will only be provided by level 2 cache in this case because
+      other level 1 caches will first make their copies Invalid'
+  - n: 6
+    actor: proc_side
+    kind: transfer
+    signals: []
+    text: Once data_in_bus_lv1_lv2 becomes high, cache_var [index_proc, blk_access_proc]
+      is updated with value from data_bus_lv1_lv2. cache_proc_contr [index_proc, blk_access_proc]
+      [MESI_range] is updated with updated_mesi_proc. cache_proc_contr [index_proc,
+      blk_access_proc] [Tag_range] is updated with tag_proc
+  confidence: high
+  flag_reason: ''
+- scenario_id: SC_SNOOP_WR_MODIFIED
+  name: Snoop Side - Copy is in Modified state
+  fsm: snoop
+  trigger: EV_BUS_RDX
+  condition: Copy is in Modified state
+  source: sec2.2
+  steps:
+  - n: 1
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_CP_IN_CACHE
+    text: cp_in_cache is raised
+  - n: 2
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_BUS_LV1_LV2_REQ_SNOOP
+    text: bus_lv1_lv2_req_snoop is raised to ask for access to the bus
+  - n: 3
+    actor: snoop_side
+    kind: wait
+    signals:
+    - SIG_BUS_LV1_LV2_GNT_SNOOP
+    text: Wait for bus_lv1_lv2_gnt_snoop to be high
+  - n: 4
+    actor: snoop_side
+    kind: transfer
+    signals:
+    - SIG_DATA_BUS_LV1_LV2
+    text: data_bus_lv1_lv2 is loaded with data from Modified copy
+  - n: 5
+    actor: snoop_side
+    kind: set
+    signals:
+    - SIG_LV2_WR
+    text: Signal lv2_wr is asserted to make level 2 cache update its value
+  - n: 6
+    actor: snoop_side
+    kind: wait
+    signals:
+    - SIG_LV2_WR_DONE
+    text: Wait for lv2_wr_done to be high
+  - n: 7
+    actor: snoop_side
+    kind: transfer
+    signals: []
+    text: cache_proc_contr [index_snoop, blk_access_snoop] [MESI_range] value is updated
+  - n: 8
+    actor: snoop_side
+    kind: clear
+    signals:
+    - SIG_BUS_LV1_LV2_REQ_SNOOP
+    text: bus_lv1_lv2_req_snoop is deasserted
+  confidence: high
+  flag_reason: ''

@@ -1,0 +1,88 @@
+```json
+[
+  {
+    "table": "lru_lv1",
+    "inputs": ["state", "refer_to"],
+    "outputs": ["replacement", "next_state"],
+    "description": "Pseudo-LRU Algorithm for Level 1 cache",
+    "source": "sec2.1.1/p2/table2-1",
+    "rows": [
+      {"state": "00x", "refer_to": "", "replacement": "line 0", "next_state": ""},
+      {"state": "01x", "refer_to": "", "replacement": "line 1", "next_state": ""},
+      {"state": "1x0", "refer_to": "", "replacement": "line 2", "next_state": ""},
+      {"state": "1x1", "refer_to": "", "replacement": "line 3", "next_state": ""},
+      {"state": "", "refer_to": "line 0", "replacement": "", "next_state": "11-"},
+      {"state": "", "refer_to": "line 1", "replacement": "", "next_state": "10-"},
+      {"state": "", "refer_to": "line 2", "replacement": "", "next_state": "0-1"},
+      {"state": "", "refer_to": "line 3", "replacement": "", "next_state": "0-0"}
+    ],
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "table": "lru_lv2",
+    "inputs": ["state", "refer_to"],
+    "outputs": ["replacement", "next_state"],
+    "description": "Pseudo-LRU Algorithm for Level 2 cache",
+    "source": "sec3.2/p15/table3-1",
+    "rows": [
+      {"state": "00x0xxx", "refer_to": "", "replacement": "line 0", "next_state": ""},
+      {"state": "00x1xxx", "refer_to": "", "replacement": "line 1", "next_state": ""},
+      {"state": "01xx0xx", "refer_to": "", "replacement": "line 2", "next_state": ""},
+      {"state": "01xx1xx", "refer_to": "", "replacement": "line 3", "next_state": ""},
+      {"state": "1x0xx0x", "refer_to": "", "replacement": "line 4", "next_state": ""},
+      {"state": "1x0xx1x", "refer_to": "", "replacement": "line 5", "next_state": ""},
+      {"state": "1x1xxx0", "refer_to": "", "replacement": "line 6", "next_state": ""},
+      {"state": "1x1xxx1", "refer_to": "", "replacement": "line 7", "next_state": ""},
+      {"state": "", "refer_to": "line 0", "replacement": "", "next_state": "11-1---"},
+      {"state": "", "refer_to": "line 1", "replacement": "", "next_state": "11-0---"},
+      {"state": "", "refer_to": "line 2", "replacement": "", "next_state": "10--1--"},
+      {"state": "", "refer_to": "line 3", "replacement": "", "next_state": "10--0--"},
+      {"state": "", "refer_to": "line 4", "replacement": "", "next_state": "0-1--1-"},
+      {"state": "", "refer_to": "line 5", "replacement": "", "next_state": "0-1--0-"},
+      {"state": "", "refer_to": "line 6", "replacement": "", "next_state": "0-0---1"},
+      {"state": "", "refer_to": "line 7", "replacement": "", "next_state": "0-0---0"}
+    ],
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "table": "cache_var_storage",
+    "inputs": ["storage_location"],
+    "outputs": ["set_number", "line_number"],
+    "description": "cache_var storage location mapping",
+    "source": "sec2.2/p4/table2-1",
+    "rows": [
+      {"storage_location": "[0]", "set_number": "set 0", "line_number": "line 0"},
+      {"storage_location": "[1]", "set_number": "", "line_number": "line 1"},
+      {"storage_location": "[2]", "set_number": "", "line_number": "line 2"},
+      {"storage_location": "[3]", "set_number": "", "line_number": "line 3"},
+      {"storage_location": "[4]", "set_number": "set 1", "line_number": "line 0"},
+      {"storage_location": "[5]", "set_number": "", "line_number": "line 1"},
+      {"storage_location": "[6]", "set_number": "", "line_number": "line 2"},
+      {"storage_location": "[7]", "set_number": "", "line_number": "line 3"}
+    ],
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "table": "cache_proc_contr_storage",
+    "inputs": ["storage_location"],
+    "outputs": ["set_number", "line_number"],
+    "description": "cache_proc_contr storage location mapping",
+    "source": "sec2.2/p4/table2-1",
+    "rows": [
+      {"storage_location": "[0]", "set_number": "set 0", "line_number": "line 0"},
+      {"storage_location": "[1]", "set_number": "", "line_number": "line 1"},
+      {"storage_location": "[2]", "set_number": "", "line_number": "line 2"},
+      {"storage_location": "[3]", "set_number": "", "line_number": "line 3"},
+      {"storage_location": "[4]", "set_number": "set 1", "line_number": "line 0"},
+      {"storage_location": "[5]", "set_number": "", "line_number": "line 1"},
+      {"storage_location": "[6]", "set_number": "", "line_number": "line 2"},
+      {"storage_location": "[7]", "set_number": "", "line_number": "line 3"}
+    ],
+    "confidence": "high",
+    "flag_reason": ""
+  }
+]
+```

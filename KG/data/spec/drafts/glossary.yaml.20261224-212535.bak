@@ -1,0 +1,654 @@
+# DRAFT, UNREVIEWED. Not for reviewed/. Page numbers and ID references are pending.
+- term: DUT
+  definition: comprising of L1 and L2 cache systems which can be utilized for undertaking functional verification
+  aliases: []
+  refers_to: []
+  source: sec1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: PIPT
+  definition: Physically Indexed Physically Tagged Cache system
+  aliases: []
+  refers_to: []
+  source: sec1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: MESI
+  definition: Modified, Exclusive, Shared or Invalid
+  aliases: []
+  refers_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: Modified
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec lists as MESI state but doesn''t define it; refers_to IDs pending'
+- term: Exclusive
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec lists as MESI state but doesn''t define it; refers_to IDs pending'
+- term: Shared
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec lists as MESI state but doesn''t define it; refers_to IDs pending'
+- term: Invalid
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec lists as MESI state but doesn''t define it; refers_to IDs pending'
+- term: pr_wr
+  definition: Processor Write Request
+  aliases: []
+  refers_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: pr_rd
+  definition: Processor Read Request
+  aliases: []
+  refers_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: bus_rd
+  definition: Request for read on bus
+  aliases: []
+  refers_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: bus_rdx
+  definition: Request for read on bus with intention to modify
+  aliases: []
+  refers_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: Flush
+  definition: writing back the Modified (dirty) block into lower memory
+  aliases: []
+  refers_to: []
+  source: sec2.1.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_lv1_multicore
+  definition: The top level module of level 1 cache
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_lv1_unicore
+  definition: responsible for serving the requests of one processor
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_wrapper_lv1_dl
+  definition: data cache module
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); definition not found verbatim in spec text (may be paraphrased); refers_to IDs pending
+- term: cache_wrapper_lv1_il
+  definition: instruction cache module
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cmd_switch
+  definition: decide which cache wrapper should respond to the processor requests
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: req_switch
+  definition: decide which cache wrapper should respond to the processor requests
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_controller_lv1_dl
+  definition: encompasses the FSMs of MESI and Pseudo LRU function
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_block_lv1_dl
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec mentions but doesn''t define; refers_to IDs pending'
+- term: mesi_fsm_lv1
+  definition: MESI FSM implementation
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); definition not found verbatim in spec text (may be paraphrased); refers_to IDs pending
+- term: lru_block_lv1
+  definition: Pseudo LRU function implementation
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); definition not found verbatim in spec text (may be paraphrased); refers_to IDs pending
+- term: proc
+  definition: processor side
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: snoop
+  definition: snoop side
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cpu_rd
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec mentions but doesn''t define; refers_to IDs pending'
+- term: cpu_wr
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec mentions but doesn''t define; refers_to IDs pending'
+- term: lru_var
+  definition: LRU state storage
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: main_func_lv1_dl
+  definition: main functional block
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_var
+  definition: cache storage
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_proc_contr
+  definition: cache tag/MESI storage
+  aliases: []
+  refers_to: []
+  source: sec2.2/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: addr_segregator_proc
+  definition: separates index, tag and blk_offset details from the address and place them in index_proc, tag_proc and blk_offset_proc
+  aliases:
+  - addr_segregator_<proc/snoop>
+  refers_to: []
+  source: seca)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); definition not found verbatim in spec text (may be paraphrased); refers_to IDs pending
+- term: addr_segregator_snoop
+  definition: separates index, tag and blk_offset details from the address and place them in index_snoop, tag_snoop and blk_offset_snoop
+  aliases:
+  - addr_segregator_<proc/snoop>
+  refers_to: []
+  source: seca)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); definition not found verbatim in spec text (may be paraphrased); refers_to IDs pending
+- term: index_proc
+  definition: ''
+  aliases:
+  - index_<proc/snoop>
+  refers_to: []
+  source: seca)/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec mentions as output but doesn''t define; refers_to IDs pending'
+- term: index_snoop
+  definition: ''
+  aliases:
+  - index_<proc/snoop>
+  refers_to: []
+  source: seca)/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec mentions as output but doesn''t define; refers_to IDs pending'
+- term: tag_proc
+  definition: ''
+  aliases:
+  - tag_<proc/snoop>
+  refers_to: []
+  source: seca)/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec mentions as output but doesn''t define; refers_to IDs pending'
+- term: tag_snoop
+  definition: ''
+  aliases:
+  - tag_<proc/snoop>
+  refers_to: []
+  source: seca)/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec mentions as output but doesn''t define; refers_to IDs pending'
+- term: blk_offset_proc
+  definition: ''
+  aliases:
+  - blk_offset_<proc/snoop>
+  refers_to: []
+  source: seca)/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec mentions as output but doesn''t define; refers_to IDs pending'
+- term: blk_offset_snoop
+  definition: ''
+  aliases:
+  - blk_offset_<proc/snoop>
+  refers_to: []
+  source: seca)/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: spec mentions as output but doesn''t define; refers_to IDs pending'
+- term: access_blk_<proc/snoop>_md
+  definition: looks into all the cache lines of the particular cache set to determine if the data block is present in the cache or not. This functional block compares tag_<proc/snoop> with all the cache lines' tag to find if there is a match and confirms that MESI state of that line is not Invalid
+  aliases: []
+  refers_to: []
+  source: secb)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); definition not found verbatim in spec text (may be paraphrased); refers_to IDs pending
+- term: access_blk_proc []
+  definition: variable equivalent to the size of number of cache lines in a set is used (One hot usage)
+  aliases: []
+  refers_to: []
+  source: secb)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: blk_hit_<proc/snoop>_md
+  definition: This block just looks at the access_blk_proc [] value and determines if the request is a hit in cache or not
+  aliases: []
+  refers_to: []
+  source: secc)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: block_hit_proc
+  definition: signal block_hit_proc is asserted or deasserted
+  aliases: []
+  refers_to: []
+  source: secc)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: free_block_md
+  definition: To determine if there is any free block, each lines' MESI state is looked for Invalid state
+  aliases: []
+  refers_to: []
+  source: secd)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); definition not found verbatim in spec text (may be paraphrased); refers_to IDs pending
+- term: free_blk
+  definition: updated with the line details (BLK1 / BLK2 / BLKL3 / BLK4 in 4-way set assoc.)
+  aliases: []
+  refers_to: []
+  source: secd)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: blk_free
+  definition: flag is also set if any free block is found
+  aliases: []
+  refers_to: []
+  source: secd)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: lru_replacement_proc[]
+  definition: signal
+  aliases: []
+  refers_to: []
+  source: secd)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: block_to_be_accessed_<proc/snoop>_md
+  definition: With all these above inputs the blk_access_<proc/snoop> signal is updated in this block with details of the block which is determined to be accessed
+  aliases: []
+  refers_to: []
+  source: sece)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: blk_access_<proc/snoop>
+  definition: signal is updated in this block with details of the block which is determined to be accessed
+  aliases: []
+  refers_to: []
+  source: sece)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: data_bus_cpu_lv1
+  definition: Cache's data value is put in data_bus_cpu_lv1 of that processor
+  aliases: []
+  refers_to: []
+  source: sec1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); definition not found verbatim in spec text (may be paraphrased); refers_to IDs pending
+- term: data_in_bus_cpu_lv1
+  definition: is asserted
+  aliases: []
+  refers_to: []
+  source: sec1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: bus_lv1_lv2_req_proc
+  definition: Bus access is been requested (bus_lv1_lv2_req_proc made high)
+  aliases: []
+  refers_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: bus_lv1_lv2_gnt_proc
+  definition: to be made high by arbiter
+  aliases: []
+  refers_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: lv2_rd
+  definition: raised
+  aliases: []
+  refers_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: addr_bus_lv1_lv2
+  definition: Address of the requested data block is put in addr_bus_lv1_lv2
+  aliases: []
+  refers_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: data_in_bus_lv1_lv2
+  definition: communicated by making data_in_bus_lv1_lv2 high
+  aliases: []
+  refers_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: data_bus_lv1_lv2
+  definition: Level 2 cache / other caches put the data in data_bus_lv1_lv2
+  aliases: []
+  refers_to: []
+  source: sec2.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cp_in_cache
+  definition: is asserted, telling level 2 to abort bus request
+  aliases: []
+  refers_to: []
+  source: secSnoop Side/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: bus_lv1_lv2_req_snoop
+  definition: The bus access is requested at snoop side
+  aliases: []
+  refers_to: []
+  source: secSnoop Side/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: lv2_wr
+  definition: is asserted to make level 2 cache update its value
+  aliases: []
+  refers_to: []
+  source: secb)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: lv2_wr_done
+  definition: Wait for lv2_wr_done
+  aliases: []
+  refers_to: []
+  source: secb)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: shared_local
+  definition: is made high. Shared signal will be generated in the bus based on shared_local
+  aliases: []
+  refers_to: []
+  source: secb)/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: MESI_range
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: used but not explicitly defined; refers_to IDs pending'
+- term: updated_mesi_proc
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: used but not explicitly defined; refers_to IDs pending'
+- term: cpu_wr_done
+  definition: raised
+  aliases: []
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: invalidate
+  definition: made high asking other level 1 caches to make their copy, if present, to be Invalid
+  aliases: []
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: all_invalidation_done
+  definition: made high
+  aliases: []
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: invalidation_done
+  definition: made high
+  aliases: []
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: bus_lv1_lv2_gnt_snoop
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec3.2/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: used but not explicitly defined; refers_to IDs pending'
+- term: Arbiter delay
+  definition: not drawn to scale, namely not necessarily 2 cycles
+  aliases: []
+  refers_to: []
+  source: sec2.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: level 2 cache
+  definition: the second level data storage shared by all 4 level 1 caches and interacts directly with the memory
+  aliases: []
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: unified cache
+  definition: does not distinguish instructions from data
+  aliases: []
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: pseudo-LRU replacement policy
+  definition: ''
+  aliases:
+  - pseudo-LRU algorithm
+  refers_to: []
+  source: sec3.1/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: mentioned but not explicitly defined here; refers_to IDs pending'
+- term: cache_wrapper_lv2
+  definition: top level module of level 2 cache
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_controller_lv2
+  definition: 'comprised of two blocks: cache_controller_lv2 and cache_block_lv2'
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: cache_block_lv2
+  definition: allows write operation
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: main_func_lv2
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: block mentioned but behavior not explicitly defined; refers_to IDs pending'
+- term: bus_lv1_lv2_req_lv2
+  definition: asserted
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: bus_lv1_lv2_gnt_lv2
+  definition: raised
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: mem_rd
+  definition: asserted
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: data_in_bus_lv2_mem
+  definition: asserted
+  aliases: []
+  refers_to: []
+  source: sec3.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: mem_wr
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec(c)/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: signal name without explicit definition; refers_to IDs pending'
+- term: addr_bus_lv2_mem
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec(c)/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: signal name without explicit definition; refers_to IDs pending'
+- term: data_bus_lv2_mem
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec(c)/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: signal name without explicit definition; refers_to IDs pending'
+- term: mem_wr_done
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec(c)/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: signal name without explicit definition; refers_to IDs pending'
+- term: memory delay
+  definition: not specified and depends on your implementation
+  aliases: []
+  refers_to: []
+  source: sec3.4/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: arbiter
+  definition: a device used in a system to decide, for each cycle, which CPU will be allowed to access that bus
+  aliases: []
+  refers_to: []
+  source: sec4.1/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: processor side
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec4.2/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: mentioned as one of two sides of communication but not explicitly defined; refers_to IDs pending'
+- term: snoop side
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec4.2/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: mentioned as one of two sides of communication but not explicitly defined; refers_to IDs pending'
+- term: FIFO
+  definition: nothing but the queue which is used for Processor side logic
+  aliases: []
+  refers_to: []
+  source: sec4.3/p?
+  confidence: unreviewed
+  flag_reason: page pending (no page mapping yet); refers_to IDs pending
+- term: Processor Side Logic
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec4.3/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: mentioned as sub-module but not explicitly defined; refers_to IDs pending'
+- term: Snoop Side Logic
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec4.3/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: mentioned as sub-module but not explicitly defined; refers_to IDs pending'
+- term: clk
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec4.4/p?
+  confidence: unreviewed
+  flag_reason: 'page pending (no page mapping yet); model: Signal name shown in timing diagram but not defined in text; refers_to IDs pending'

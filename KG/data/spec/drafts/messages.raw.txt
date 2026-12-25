@@ -1,0 +1,96 @@
+Looking at the spec, I need to extract all messages mentioned. Based on the MESI protocol diagram and the detailed implementation sections, I can identify the following messages:
+
+```json
+[
+  {
+    "message_id": "MSG_BUS_RD",
+    "name": "bus_rd",
+    "kind": "bus_request",
+    "description": "Request for read on bus",
+    "source": "sec2.1.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "message_id": "MSG_BUS_RDX",
+    "name": "bus_rdx",
+    "kind": "bus_request",
+    "description": "Request for read on bus with intention to modify",
+    "source": "sec2.1.2/p3",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "message_id": "MSG_INVALIDATE",
+    "name": "invalidate",
+    "kind": "bus_request",
+    "description": "Signal \"invalidate\" is made high asking other level 1 caches to make their copy, if present, to be Invalid",
+    "source": "sec2.2/p11",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "message_id": "MSG_LV2_RD",
+    "name": "lv2_rd",
+    "kind": "l2_request",
+    "description": "",
+    "source": "sec2.2/p8",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "message_id": "MSG_LV2_WR",
+    "name": "lv2_wr",
+    "kind": "l2_request",
+    "description": "is asserted to make level 2 cache update its value",
+    "source": "sec2.2/p9",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "message_id": "MSG_CPU_RD",
+    "name": "cpu_rd",
+    "kind": "processor",
+    "description": "",
+    "source": "sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "message_id": "MSG_CPU_WR",
+    "name": "cpu_wr",
+    "kind": "processor",
+    "description": "",
+    "source": "sec2.2/p4",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "message_id": "MSG_MEM_RD",
+    "name": "mem_rd",
+    "kind": "l2_request",
+    "description": "mem_rd is asserted. Address is loaded in addr_bus_lv2_mem",
+    "source": "sec3.3/p17",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  },
+  {
+    "message_id": "MSG_MEM_WR",
+    "name": "mem_wr",
+    "kind": "l2_request",
+    "description": "mem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem",
+    "source": "sec3.3/p18",
+    "attrs": "",
+    "confidence": "high",
+    "flag_reason": ""
+  }
+]
+```

@@ -1,0 +1,150 @@
+{
+  "model": "claude-opus-4-1",
+  "formats_sha": "9b864839ec97",
+  "prompt": "Your output must follow this file-format specification exactly. Do not add, rename or drop fields.\n<formats>\n# FORMATS.md: Spec File Formats (v1)\n\n\nThis file is the **blueprint** for every spec file we feed into the KG. It defines the shape only: which\nfiles exist, their columns, and how to write them. The content of every row comes from the spec.\n\n\nIt is the contract between **Spec Extraction** (writes the files) and **Neo4j** (reads them). If both follow\nit, combining is just swapping placeholder files for real ones.\n\n\n**Principle:** the KG states what the spec says, in the clearest form for an agent. Nothing is added,\nselected, highlighted, or worded based on knowledge of any bug.\n\n\nExamples below use placeholder names (`ST_A`, `EV_X`, `SIG_REQ`) on purpose. Do not copy them as data.\n\n\n---\n\n\n## 1. Queries the KG must answer\n\n\nEvery column exists because one of these needs it.\n\n\n| # | Query (kg_tools) | Answers |\n|---|---|---|\n| Q1 | `next_state(fsm, state, event)` | all specified outcomes with conditions, actions, messages |\n| Q2 | `expected_states(accesses)` | replays an ordered list of events through Q1 |\n| Q3 | `messages_for(fsm, state, event)` | which messages/requests the spec says are issued |\n| Q4 | `scenario_steps(scenario)` | ordered steps and the signals set or waited on |\n| Q5 | `find_scenario(event, condition)` | which procedure applies |\n| Q6 | `signal_info(signal)` | spec meaning, and which steps use it |\n| Q7 | `rules_for(id)` | rules on a state, signal, scenario, etc. |\n| Q8 | `table_lookup(table, inputs)` | any lookup table in the spec |\n| Q9 | `where_specified(function)` | which block the spec says implements it |\n| Q10 | `lookup(term)`, `source_of(id)` | glossary and spec location |\n\n\n---\n\n\n## 2. Folder layout\n\n\n```\ndata/spec/\n\u251c\u2500\u2500 design.yaml           design-specific settings (allowed values)\n\u251c\u2500\u2500 drafts/               VLM/MinerU output, may contain UNCLEAR, NEVER loaded\n\u2514\u2500\u2500 reviewed/             human-approved files, the only input to the KG\n   \u251c\u2500\u2500 clauses.csv\n   \u251c\u2500\u2500 states.csv\n   \u251c\u2500\u2500 events.csv\n   \u251c\u2500\u2500 transitions.csv\n   \u251c\u2500\u2500 messages.csv\n   \u251c\u2500\u2500 signals.csv\n   \u251c\u2500\u2500 blocks.csv\n   \u251c\u2500\u2500 scenarios.yaml\n   \u251c\u2500\u2500 rules.yaml\n   \u251c\u2500\u2500 glossary.yaml\n   \u251c\u2500\u2500 tables/\n   \u2502   \u251c\u2500\u2500 tables.yaml        index of lookup tables\n   \u2502   \u2514\u2500\u2500 <table_name>.csv\n   \u2514\u2500\u2500 manifest.yaml     who reviewed each file and when\n```\n\n\n- `drafts/` files use the same columns as `reviewed/`, plus `confidence` and `flag_reason`.\n- A file moves to `reviewed/` only after a human approves it and signs it in `manifest.yaml`.\n\n\n---\n\n\n## 3. Global conventions\n\n\n| Topic | Rule |\n|---|---|\n| Encoding | UTF-8, comma-separated, one header row, quote cells containing commas |\n| IDs | Prefix + name or number, uppercase, no spaces: `ST_`, `EV_`, `MSG_`, `SIG_`, `TR_`, `R_`, `SC_`, `BLK_` |\n| IDs are permanent | Never reuse or rename an ID. A removed ID stays retired. |\n| References | Always by ID, never by name |\n| Names | Exactly as written in the spec |\n| Lists in one cell | `;` with no spaces: `SIG_A;SIG_B` |\n| Empty cell | The spec does not say |\n| `unspecified` | The spec explicitly says it is not specified |\n| `unconditional` | The spec clearly says it always happens (only in `condition`) |\n| `UNCLEAR` | Drafts only. Rejected in `reviewed/` |\n| Never invent | Not in the spec = empty. No textbook knowledge, no RTL, no debug knowledge. |\n| Completeness | Extract the whole spec section evenly. Do not extract some parts in more detail than others. |\n| Neutral wording | Use the spec's words. No notes like \"important\", \"often wrong\", \"check this\". |\n| `source` | Required on every row: `sec<section>/p<page>[/table<N>\\|/fig<N>]`. Several: `;` |\n| `attrs` | Optional last column on every CSV: `key=value;key=value` |\n\n\n---\n\n\n## 4. design.yaml\n\n\nA new design changes only this file, not the code. Values below are for our MESI design.\n\n\n```yaml\ndesign: mesi_l1\nspec_version: \"<title / revision of the spec PDF>\"\nfsms: [proc, snoop]                 # FSMs defined by the spec\nstate_reset: {proc: <id>, snoop: <id>}\nevent_kinds: [processor, snoop]\nmessage_kinds: [bus_request, l2_request, response]\nsignal_kinds: [control, address, data, status]\nsignal_directions: [input, output, inout]\nrule_kinds: [invariant, transition, ordering, address_map, replacement]\nstep_kinds: [set, clear, wait, decide, transfer]\nactors: [proc_side, snoop_side, arbiter, l2, other_l1]\n```\n\n\n---\n\n\n## 5. CSV files\n\n\n### clauses.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| clause_id | yes | Same string used in `source` |\n| section | yes | Section number |\n| title | yes | Section title |\n| page | yes | Page |\n\n\n### states.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| state_id | yes | Unique ID (one per FSM) |\n| fsm | yes | From `design.yaml` |\n| name | yes | As in the spec |\n| description | no | Spec's description |\n| encoding | no | Only if the spec defines it |\n| source | yes | |\n\n\n### events.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| event_id | yes | Unique ID |\n| fsm | yes | FSM that reacts to it |\n| name | yes | As in the spec |\n| kind | yes | From `design.yaml` |\n| observes_message | no | If the event is observing a message, its ID |\n| signal | no | Signal that indicates it, if the spec says |\n| description | no | |\n| source | yes | |\n\n\nIf the spec treats variants of an event differently (e.g. hit vs miss), they are separate events.\n\n\n### messages.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| message_id | yes | Unique ID |\n| name | yes | As in the spec |\n| kind | yes | From `design.yaml` |\n| description | no | |\n| source | yes | |\n\n\n### transitions.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| transition_id | yes | Unique ID |\n| fsm | yes | From `design.yaml` |\n| from | yes | State ID |\n| event | yes | Event ID |\n| condition | yes | Guard in the spec's words, `unconditional`, or `unspecified` |\n| to | yes | State ID |\n| actions | no | What the spec says happens, `;`-separated |\n| emits | no | Message IDs |\n| scenario | no | Scenario ID that details the steps |\n| source | yes | |\n\n\nRules:\n- **\"A or B causes it\" = one row per event.** Each trigger is explicit.\n- **\"A and B together cause it\" = one row**, with both written in `condition`.\n- **Several outcomes for one (fsm, from, event)** are separate rows with different conditions.\n- Conditions in the spec's words, not rewritten into logic.\n\n\n```\ntransition_id,fsm,from,event,condition,to,actions,emits,scenario,source\nTR_001,fsmA,ST_A,EV_X,condition 1 as worded in spec,ST_B,,MSG_P,,figN/pN\nTR_002,fsmA,ST_A,EV_X,condition 2 as worded in spec,ST_C,,MSG_P,,figN/pN\nTR_003,fsmA,ST_B,EV_Y,unconditional,ST_A,action text,,SC_01,secN/pN\n```\n\n\n### signals.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| signal_id | yes | Unique ID |\n| name | yes | As in the spec |\n| kind | no | From `design.yaml` |\n| width | no | If the spec gives it |\n| direction | no | If the spec gives it |\n| description | no | Spec's description |\n| carries | no | Message IDs, only if the spec says so |\n| source | yes | |\n\n\nOnly signals the spec defines. RTL-only names go in `name_map.yaml` (separate).\n\n\n### blocks.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| block_id | yes | Unique ID |\n| name | yes | As in the spec |\n| parent | no | Block ID of the containing block |\n| implements | no | IDs it implements: FSMs, tables, scenarios |\n| description | no | |\n| source | yes | |\n\n\nOnly structure the spec itself states.\n\n\n---\n\n\n## 6. YAML files\n\n\n### scenarios.yaml (ordered procedures)\n\n\n```yaml\n- scenario_id: SC_01\n name: \"<scenario title as in the spec>\"\n fsm: fsmA\n trigger: EV_X\n condition: \"<spec's condition>\"\n source: secN/pN\n steps:\n   - {n: 1, actor: actor1, kind: set,  signals: [SIG_REQ], text: \"<spec's words>\"}\n   - {n: 2, actor: actor1, kind: wait, signals: [SIG_GNT], text: \"<spec's words>\"}\n   - {n: 3, actor: actor1, kind: set,  signals: [SIG_A, SIG_B], when: \"<optional condition>\", text: \"<spec's words>\"}\n```\n\n\nStep fields: `n` (order), `actor`, `kind`, `signals` (IDs), `tables` (lookup tables used),\n`when` (optional condition), `text` (spec's words). List every step the spec lists, in its order.\n\n\n### rules.yaml\n\n\n```yaml\n- rule_id: R_001\n kind: invariant\n text: \"<spec's sentence>\"\n applies_to: [<IDs>]\n source: secN/pN\n```\n\n\n### glossary.yaml\n\n\n```yaml\n- term: <term>\n definition: \"<spec's definition>\"\n aliases: [<other names in the spec>]\n refers_to: [<IDs>]\n source: secN/pN\n```\n\n\n### tables/tables.yaml + tables/*.csv\n\n\n```yaml\n- table: <table_name>\n inputs: [<column>]\n outputs: [<column>]\n description: \"<spec's caption>\"\n source: secN/pN/tableN\n```\n\n\nEach CSV has the input columns, output columns and `source`. Copy values exactly as in the spec,\nincluding don't-cares (`x`).\n\n\n### manifest.yaml (human sign-off, checked by Gate 3)\n\n\n```yaml\n- file: transitions.csv\n reviewed_by: <name>\n reviewed_on: <YYYY-MM-DD>\n spec_version: \"<same as design.yaml>\"\n rows: <count>\n notes: \"<what was changed from the draft>\"\n```\n\n\n---\n\n\n## 7. How files become the graph\n\n\n| File | Nodes | Edges |\n|---|---|---|\n| clauses.csv | `Clause` | |\n| states.csv | `State` | |\n| events.csv | `Event` | `OBSERVES` \u2192 Message, `INDICATED_BY` \u2192 Signal |\n| messages.csv | `Message` | |\n| transitions.csv | `Transition` | `FROM`, `TO` \u2192 State; `TRIGGERS` from Event; `EMITS` \u2192 Message; `DETAILED_BY` \u2192 Scenario; `TRANSITION` State \u2192 State (drawing) |\n| signals.csv | `Signal` | `CARRIES` \u2192 Message (only if filled) |\n| blocks.csv | `Block` | `PART_OF` \u2192 Block; `IMPLEMENTS` \u2192 Scenario, Table |\n| scenarios.yaml | `Scenario`, `Step` | `TRIGGERED_BY` \u2192 Event; `HAS_STEP` \u2192 Step; `NEXT` Step \u2192 Step; `SETS` / `WAITS_FOR` \u2192 Signal; `USES` \u2192 Table |\n| rules.yaml | `Rule` | `CONSTRAINS` \u2192 each ID in `applies_to` |\n| glossary.yaml | `Term` | `REFERS_TO` \u2192 any |\n| tables/ | `Table`, `TableRow` | `ROW_OF` \u2192 Table |\n| every row | | `DEFINED_IN` \u2192 Clause |\n\n\n---\n\n\n## 8. Validator checks (Gate 3)\n\n\n- Required columns present and non-empty; IDs unique and correctly prefixed.\n- Every reference points to an existing ID of the right type.\n- Every `fsm`, `kind`, `actor`, `direction` value is in `design.yaml`.\n- Every row has a valid `source`; no `UNCLEAR` in `reviewed/`.\n- Same `(fsm, from, event)` rows have different conditions.\n- Scenario steps numbered 1..n with no gaps.\n- Table rows use only the inputs and outputs in `tables.yaml`.\n- Every file in `reviewed/` has a `manifest.yaml` entry.\n\n\n---\n\n\n## 9. Changing this format\n\n\n1. Add optional columns only. Never rename or delete one.\n2. Both of us agree before any change.\n3. Bump the version and add a changelog line.\n4. Update `schema.py` and the validator, fill the new field from the spec, review, wipe and reload.\n\n\n## 10. Open items\n\n\n- Does the spec define state encodings? If not, `encoding` stays empty.\n- Exact section, page, table and figure numbering of our spec.\n- Which lookup tables the spec gives explicitly vs only in prose.\n\n\n## Changelog\n\n\n- v0: initial proposal.\n- v1: added FSM sides, one-row-per-trigger rule, event variants, scenarios, blocks, lookup tables, query list.\n\n\n</formats>\n\nYou are extracting information from one chapter of a hardware specification.\nUse ONLY the text below. Do not use outside knowledge of caches or MESI. Copy wording exactly as written.\nTreat every part of the chapter equally; do not skip parts or give some parts more detail than others.\nImages appear as [IMAGE] and are not visible to you; do not describe or guess their content.\nReturn ONLY a JSON object.\n\nChapter text:\n## (c) Read miss with block replacement\n\nlevel 1 raises lv2_rd and loads address in addr_bus_lv1_lv2.\n\nmem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem.\n\nwait mem_wr_done to rise, then mem_wr is deasserted.\n\ngo to step 2 of (b) and go on.\n\nIn read operation, if cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed. If cp_in_cache is low, the level 2 cache will follow the above precedures.\n\n(2) Write operation\n\n(d) Write hit\n\nlevel 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\n\nAfter certain delay, lv2_wr_done is asserted.\n\nIf lv2_wr is deasserted, lv2_wr_done is deasserted.\n\n(e) Write miss no block replacement\n\nlevel 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\n\nmem_rd is asserted. Address is loaded in addr_bus_lv2_mem.\n\nAfter certain delay, data_in_bus_lv2_mem is asserted. Data is loaded in data_bus_lv2_mem\n\nmem_rd is deasserted, go to step 2 of (d) and go on.\n\n## (f) Write miss with block replacement\n\nlevel 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\n\nmem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem.\n\nwait mem_wr_done to rise, then mem_wr is deasserted.\n\ngo to step 2 of (e) and go on.\n\n## 3.4. Timing Specifications\n\nNote: \u201cArbiter delay\u201d and \u201cmemory delay\u201d in below diagrams are not drawn to scale. The number of cycles after which the arbiter will grant the processor depends how many concurrent requests are present and their priority. The memory delay is not specified and depends on your implementation.\n\n![]([IMAGE])\n\nFigure 3-4: read level 2 cache hit\n\n![]([IMAGE])\n\nFigure 3-5: write level 2 cache hit\n\n![]([IMAGE])\n\nFigure 3-6: read from memory\n\n![]([IMAGE])\n\nFigure 3-7: write to memory\n\n## 4 APPENDIX: ARBITER SCHEME\n\n## 4.1 General Description\n\nAn arbiter is a device used in a system to decide, for each cycle, which CPU will be allowed to access that bus. Given only one request, an arbiter promptly permits the corresponding action, delaying any second request until the first action is completed. When an arbiter gets two requests or more at once, it must decide which request to grant first.\n\nNOTE: Arbiter design is not a part of cache design but the verification environment. We provided a sample arbiter with \u201cleast recently served\u201d round robin scheme, which is explained in the following sections. You are allowed to use your own arbiter design as long as it satisfies the cache timing specifications. Since complex arbiter scheme improves fairness but could make debugging hard, you may want to choose different schemes for different tests or even manually give grant signals.\n\n## 4.2 Algorithm Description\n\nThe communication is on the 2 side: processor side and snoop side.\n\n## 4.2.1 Processor Side\n\n## Case 1:\n\nOne request is raised: When only one request is raised, it will be served on the following clock edge and priority queue will be updated. See Figure 22.\n\n## Case 2:\n\nMore than one request are raised: The requests will be observed. Least recently served process will be granted the access first. Accordingly, Pointer denoting the head will be moved to the next element in the queue and tail pointer will now point to the number of processor whose request is served. See Figure 23.\n\nAssumption: Queue is already filled in the order. Depends on the requests raised, Least recently served request will be served.\n\n<table><tr><td>Cache0</td><td>Cache1</td><td>Cache2</td><td>Cache3</td><td></td><td></td><td></td></tr><tr><td>H\u2191</td><td colspan=\"3\"><img src=\"[IMAGE]\"/></td><td colspan=\"3\"></td></tr></table>\n\nFigure 4-1:Pre-filled Queue\n\n<table><tr><td colspan=2>Cache1</td><td>Cache2</td><td>Cache3</td><td colspan=2>Cache0</td><td></td><td></td><td></td></tr><tr><td>H\u2191</td><td colspan=4>T\u2191</td><td colspan=4></td></tr></table>\n\nFigure 4-2: Request raised by Cache0\n\n<table><tr><td colspan=2>Cache1</td><td>Cache0</td><td>Cache2</td><td>Cache3</td><td></td><td></td><td></td></tr><tr><td>H</td><td colspan=7>\u2191T</td></tr></table>\n\nFigure 4-3: Request raised by Cache2 and Cache3\n\n## 4.2.2 Snoop Side\n\nOn the snoop side, access will be granted only if at least 1 processor side request is granted. No snoop side request is granted, if no processor side request is granted beforehand. At a time only one request will be granted based on a fixed priority: cache0 > cache1 > cache2 > cache3 > level 2.\n\n## 4.3 Structures and Implementation\n\nIn the structure of arbiter, top module is arbiter logic, which will control the assertion and de-assertion of grant signals. It contains the sub-modules as FIFO, Processor Side Logic and Snoop Side Logic. FIFO is nothing but the queue which is used for Processor side logic as mentioned in above section 4.2. This structure is shown in Figure X given below:\n\n![]([IMAGE])\n\nFigure 4-4\n\n\n\nTask: list every term, signal name, message name or abbreviation that this text itself defines or explains.\nReturn {\"items\": [{\"term\": \"...\", \"definition\": \"the spec's own words, copied exactly\", \"aliases\": [\"other names the spec itself states\"], \"section\": \"number on the nearest heading above it, as printed, or empty\", \"uncertain\": \"\" or a short reason}]}",
+  "raw_text": "```json\n{\n  \"items\": [\n    {\n      \"term\": \"lv2_rd\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(c)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"addr_bus_lv1_lv2\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(c)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"mem_wr\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(c)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"addr_bus_lv2_mem\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(c)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"data_bus_lv2_mem\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(c)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"mem_wr_done\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(c)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"cp_in_cache\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(c)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"bus_lv1_lv2_req_lv2\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(c)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"lv2_wr\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(d)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"lv2_wr_done\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(d)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"mem_rd\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(e)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"data_in_bus_lv2_mem\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"(e)\",\n      \"uncertain\": \"signal name without explicit definition\"\n    },\n    {\n      \"term\": \"Arbiter delay\",\n      \"definition\": \"The number of cycles after which the arbiter will grant the processor depends how many concurrent requests are present and their priority\",\n      \"aliases\": [],\n      \"section\": \"3.4\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"memory delay\",\n      \"definition\": \"not specified and depends on your implementation\",\n      \"aliases\": [],\n      \"section\": \"3.4\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"arbiter\",\n      \"definition\": \"a device used in a system to decide, for each cycle, which CPU will be allowed to access that bus\",\n      \"aliases\": [],\n      \"section\": \"4.1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"processor side\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"4.2\",\n      \"uncertain\": \"mentioned as one of two sides of communication but not explicitly defined\"\n    },\n    {\n      \"term\": \"snoop side\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"4.2\",\n      \"uncertain\": \"mentioned as one of two sides of communication but not explicitly defined\"\n    },\n    {\n      \"term\": \"FIFO\",\n      \"definition\": \"nothing but the queue which is used for Processor side logic\",\n      \"aliases\": [],\n      \"section\": \"4.3\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"Processor Side Logic\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"4.3\",\n      \"uncertain\": \"mentioned as sub-module but not explicitly defined\"\n    },\n    {\n      \"term\": \"Snoop Side Logic\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"4.3\",\n      \"uncertain\": \"mentioned as sub-module but not explicitly defined\"\n    }\n  ]\n}\n```",
+  "parsed": {
+    "items": [
+      {
+        "term": "lv2_rd",
+        "definition": "",
+        "aliases": [],
+        "section": "(c)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "addr_bus_lv1_lv2",
+        "definition": "",
+        "aliases": [],
+        "section": "(c)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "mem_wr",
+        "definition": "",
+        "aliases": [],
+        "section": "(c)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "addr_bus_lv2_mem",
+        "definition": "",
+        "aliases": [],
+        "section": "(c)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "data_bus_lv2_mem",
+        "definition": "",
+        "aliases": [],
+        "section": "(c)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "mem_wr_done",
+        "definition": "",
+        "aliases": [],
+        "section": "(c)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "cp_in_cache",
+        "definition": "",
+        "aliases": [],
+        "section": "(c)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "bus_lv1_lv2_req_lv2",
+        "definition": "",
+        "aliases": [],
+        "section": "(c)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "lv2_wr",
+        "definition": "",
+        "aliases": [],
+        "section": "(d)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "lv2_wr_done",
+        "definition": "",
+        "aliases": [],
+        "section": "(d)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "mem_rd",
+        "definition": "",
+        "aliases": [],
+        "section": "(e)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "data_in_bus_lv2_mem",
+        "definition": "",
+        "aliases": [],
+        "section": "(e)",
+        "uncertain": "signal name without explicit definition"
+      },
+      {
+        "term": "Arbiter delay",
+        "definition": "The number of cycles after which the arbiter will grant the processor depends how many concurrent requests are present and their priority",
+        "aliases": [],
+        "section": "3.4",
+        "uncertain": ""
+      },
+      {
+        "term": "memory delay",
+        "definition": "not specified and depends on your implementation",
+        "aliases": [],
+        "section": "3.4",
+        "uncertain": ""
+      },
+      {
+        "term": "arbiter",
+        "definition": "a device used in a system to decide, for each cycle, which CPU will be allowed to access that bus",
+        "aliases": [],
+        "section": "4.1",
+        "uncertain": ""
+      },
+      {
+        "term": "processor side",
+        "definition": "",
+        "aliases": [],
+        "section": "4.2",
+        "uncertain": "mentioned as one of two sides of communication but not explicitly defined"
+      },
+      {
+        "term": "snoop side",
+        "definition": "",
+        "aliases": [],
+        "section": "4.2",
+        "uncertain": "mentioned as one of two sides of communication but not explicitly defined"
+      },
+      {
+        "term": "FIFO",
+        "definition": "nothing but the queue which is used for Processor side logic",
+        "aliases": [],
+        "section": "4.3",
+        "uncertain": ""
+      },
+      {
+        "term": "Processor Side Logic",
+        "definition": "",
+        "aliases": [],
+        "section": "4.3",
+        "uncertain": "mentioned as sub-module but not explicitly defined"
+      },
+      {
+        "term": "Snoop Side Logic",
+        "definition": "",
+        "aliases": [],
+        "section": "4.3",
+        "uncertain": "mentioned as sub-module but not explicitly defined"
+      }
+    ]
+  }
+}

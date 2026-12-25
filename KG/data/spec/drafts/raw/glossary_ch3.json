@@ -1,9 +1,150 @@
 {
-  "model": "protected.Claude Opus 4.1",
-  "prompt": "You are extracting information from one chapter of a hardware specification.\nUse ONLY the text below. Do not use outside knowledge of caches or MESI. Copy wording exactly as written.\nTreat every part of the chapter equally; do not skip parts or give some parts more detail than others.\nImages appear as [IMAGE] and are not visible to you; do not describe or guess their content.\nReturn ONLY a JSON object.\n\nChapter text:\n## 3 Level 2 Cache Design\n\n## 3.1. General Description\n\nThe level 2 cache is the second level data storage shared by all 4 level 1 caches and interacts directly with the memory. It is a unified cache which does not distinguish instructions from data. The size of level 2 cache is 8 MB. It is an 8-way set associative cache and implements pseudo-LRU replacement policy.\n\n## 3.2. Algorithm Description\n\n## Pseudo-LRU Algorithm\n\nThe cache_controller_lv2 will also follow a pseudo-LRU algorithm. Although it is an 8-way associativity scheme instead of the 4-way in level 1 cache, the main idea is the same. The LRU state - replacement relation and next state transition are shown in table 3-1.\n\n| state | replacement |\n| --- | --- |\n| 00x0xxx | line 0 |\n| 00x1xxx | line 1 |\n| 01xx0xx | line 2 |\n| 01xx1xx | line 3 |\n| 1x0xx0x | line 4 |\n| 1x0xx1x | line 5 |\n| 1x1xxx0 | line 6 |\n| 1x1xxx1 | line 7 |\n\nTable 1-1\n\n| refer to | next state |\n| --- | --- |\n| line 0 | 11-1--- |\n| line 1 | 11-0--- |\n| line 2 | 10--1-- |\n| line 3 | 10--0-- |\n| line 4 | 0-1--1- |\n| line 5 | 0-1--0- |\n| line 6 | 0-0---1 |\n| line 7 | 0-0---0 |\n\n## 3.3. Structures and Implementation\n\nThe top level module of level 2 cache is cache_wrapper_lv2. It is comprised of two blocks: cache_controller_lv2 and cache_block_lv2. The cache_controller_lv2 has a similar structure to cache_controller_lv1_il. There is only one LRU block and no MESI block. The cache_block_lv2 is also similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed. The main functional difference is that cache_block_lv2 allows write operation but cache_block_lv1_il does not. The structure of cache_block_lv2 is shown in Figure xxx.\n\n![]([IMAGE])\n\nFigure 3-1\n\n![]([IMAGE])\n\nFigure 3-2\n\n![]([IMAGE])\n\nFigure 3-3\n\nHere we only introduce the behavior of the main_func_lv2 block because all other blocks have the same functions as their counterparts in level 1 instruction cache.\n\n## (1) Read operation\n\n## (a) Read hit\n\nlevel 1 raises lv2_rd and loads address in addr_bus_lv1_lv2.\n\nbus_lv1_lv2_req_lv2 is asserted.\n\nIf bus_lv1_lv2_gnt_lv2 is raised, after certain delay the data is loaded in data_bus_lv1_lv2, data_in_bus_lv1_lv2 is asserted.\n\nwait lv2_rd to drop, then deassert data_in_bus_lv1_lv2.\n\n## (b) Read miss no block replacement\n\nlevel 1 raises lv2_rd and loads address in addr_bus_lv1_lv2.\n\nmem_rd is asserted. Address is loaded in addr_bus_lv2_mem.\n\nAfter certain delay, data_in_bus_lv2_mem is asserted. Data is loaded in data_bus_lv2_mem\n\nmem_rd is deasserted, go to step 2 of (a) and go on.\n\n## (c) Read miss with block replacement\n\nlevel 1 raises lv2_rd and loads address in addr_bus_lv1_lv2.\n\nmem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem.\n\nwait mem_wr_done to rise, then mem_wr is deasserted.\n\ngo to step 2 of (b) and go on.\n\nIn read operation, if cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed. If cp_in_cache is low, the level 2 cache will follow the above precedures.\n\n(2) Write operation\n\n(d) Write hit\n\nlevel 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\n\nAfter certain delay, lv2_wr_done is asserted.\n\nIf lv2_wr is deasserted, lv2_wr_done is deasserted.\n\n(e) Write miss no block replacement\n\nlevel 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\n\nmem_rd is asserted. Address is loaded in addr_bus_lv2_mem.\n\nAfter certain delay, data_in_bus_lv2_mem is asserted. Data is loaded in data_bus_lv2_mem\n\nmem_rd is deasserted, go to step 2 of (d) and go on.\n\n## (f) Write miss with block replacement\n\nlevel 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\n\nmem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem. Its data is loaded in data_bus_lv2_mem.\n\nwait mem_wr_done to rise, then mem_wr is deasserted.\n\ngo to step 2 of (e) and go on.\n\n## 3.4. Timing Specifications\n\nNote: \u201cArbiter delay\u201d and \u201cmemory delay\u201d in below diagrams are not drawn to scale. The number of cycles after which the arbiter will grant the processor depends how many concurrent requests are present and their priority. The memory delay is not specified and depends on your implementation.\n\n![]([IMAGE])\n\nFigure 3-4: read level 2 cache hit\n\n![]([IMAGE])\n\nFigure 3-5: write level 2 cache hit\n\n![]([IMAGE])\n\nFigure 3-6: read from memory\n\n![]([IMAGE])\n\nFigure 3-7: write to memory\n\n\n\nTask: list every term, signal name, message name or abbreviation that this text itself defines or explains.\nReturn {\"items\": [{\"term\": \"...\", \"definition\": \"the spec's own words, copied exactly\", \"aliases\": [\"other names the spec itself states\"], \"section\": \"number on the nearest heading above it, as printed, or empty\", \"uncertain\": \"\" or a short reason}]}",
-  "raw_text": "{\"items\": [\n{\"term\": \"level 2 cache\", \"definition\": \"the second level data storage shared by all 4 level 1 caches and interacts directly with the memory\", \"aliases\": [], \"section\": \"3.1\", \"uncertain\": \"\"},\n{\"term\": \"unified cache\", \"definition\": \"does not distinguish instructions from data\", \"aliases\": [], \"section\": \"3.1\", \"uncertain\": \"\"},\n{\"term\": \"cache_wrapper_lv2\", \"definition\": \"top level module of level 2 cache\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"cache_controller_lv2\", \"definition\": \"will also follow a pseudo-LRU algorithm\", \"aliases\": [], \"section\": \"3.2\", \"uncertain\": \"\"},\n{\"term\": \"cache_block_lv2\", \"definition\": \"similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"main_func_lv2 block\", \"definition\": \"all other blocks have the same functions as their counterparts in level 1 instruction cache\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Read hit\", \"definition\": \"level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Read miss no block replacement\", \"definition\": \"level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Read miss with block replacement\", \"definition\": \"level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Write hit\", \"definition\": \"level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Write miss no block replacement\", \"definition\": \"level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"Write miss with block replacement\", \"definition\": \"level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"},\n{\"term\": \"cp_in_cache\", \"definition\": \"if cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed\", \"aliases\": [], \"section\": \"3.3\", \"uncertain\": \"\"}\n]}",
+  "model": "claude-opus-4-1",
+  "formats_sha": "9b864839ec97",
+  "prompt": "Your output must follow this file-format specification exactly. Do not add, rename or drop fields.\n<formats>\n# FORMATS.md: Spec File Formats (v1)\n\n\nThis file is the **blueprint** for every spec file we feed into the KG. It defines the shape only: which\nfiles exist, their columns, and how to write them. The content of every row comes from the spec.\n\n\nIt is the contract between **Spec Extraction** (writes the files) and **Neo4j** (reads them). If both follow\nit, combining is just swapping placeholder files for real ones.\n\n\n**Principle:** the KG states what the spec says, in the clearest form for an agent. Nothing is added,\nselected, highlighted, or worded based on knowledge of any bug.\n\n\nExamples below use placeholder names (`ST_A`, `EV_X`, `SIG_REQ`) on purpose. Do not copy them as data.\n\n\n---\n\n\n## 1. Queries the KG must answer\n\n\nEvery column exists because one of these needs it.\n\n\n| # | Query (kg_tools) | Answers |\n|---|---|---|\n| Q1 | `next_state(fsm, state, event)` | all specified outcomes with conditions, actions, messages |\n| Q2 | `expected_states(accesses)` | replays an ordered list of events through Q1 |\n| Q3 | `messages_for(fsm, state, event)` | which messages/requests the spec says are issued |\n| Q4 | `scenario_steps(scenario)` | ordered steps and the signals set or waited on |\n| Q5 | `find_scenario(event, condition)` | which procedure applies |\n| Q6 | `signal_info(signal)` | spec meaning, and which steps use it |\n| Q7 | `rules_for(id)` | rules on a state, signal, scenario, etc. |\n| Q8 | `table_lookup(table, inputs)` | any lookup table in the spec |\n| Q9 | `where_specified(function)` | which block the spec says implements it |\n| Q10 | `lookup(term)`, `source_of(id)` | glossary and spec location |\n\n\n---\n\n\n## 2. Folder layout\n\n\n```\ndata/spec/\n\u251c\u2500\u2500 design.yaml           design-specific settings (allowed values)\n\u251c\u2500\u2500 drafts/               VLM/MinerU output, may contain UNCLEAR, NEVER loaded\n\u2514\u2500\u2500 reviewed/             human-approved files, the only input to the KG\n   \u251c\u2500\u2500 clauses.csv\n   \u251c\u2500\u2500 states.csv\n   \u251c\u2500\u2500 events.csv\n   \u251c\u2500\u2500 transitions.csv\n   \u251c\u2500\u2500 messages.csv\n   \u251c\u2500\u2500 signals.csv\n   \u251c\u2500\u2500 blocks.csv\n   \u251c\u2500\u2500 scenarios.yaml\n   \u251c\u2500\u2500 rules.yaml\n   \u251c\u2500\u2500 glossary.yaml\n   \u251c\u2500\u2500 tables/\n   \u2502   \u251c\u2500\u2500 tables.yaml        index of lookup tables\n   \u2502   \u2514\u2500\u2500 <table_name>.csv\n   \u2514\u2500\u2500 manifest.yaml     who reviewed each file and when\n```\n\n\n- `drafts/` files use the same columns as `reviewed/`, plus `confidence` and `flag_reason`.\n- A file moves to `reviewed/` only after a human approves it and signs it in `manifest.yaml`.\n\n\n---\n\n\n## 3. Global conventions\n\n\n| Topic | Rule |\n|---|---|\n| Encoding | UTF-8, comma-separated, one header row, quote cells containing commas |\n| IDs | Prefix + name or number, uppercase, no spaces: `ST_`, `EV_`, `MSG_`, `SIG_`, `TR_`, `R_`, `SC_`, `BLK_` |\n| IDs are permanent | Never reuse or rename an ID. A removed ID stays retired. |\n| References | Always by ID, never by name |\n| Names | Exactly as written in the spec |\n| Lists in one cell | `;` with no spaces: `SIG_A;SIG_B` |\n| Empty cell | The spec does not say |\n| `unspecified` | The spec explicitly says it is not specified |\n| `unconditional` | The spec clearly says it always happens (only in `condition`) |\n| `UNCLEAR` | Drafts only. Rejected in `reviewed/` |\n| Never invent | Not in the spec = empty. No textbook knowledge, no RTL, no debug knowledge. |\n| Completeness | Extract the whole spec section evenly. Do not extract some parts in more detail than others. |\n| Neutral wording | Use the spec's words. No notes like \"important\", \"often wrong\", \"check this\". |\n| `source` | Required on every row: `sec<section>/p<page>[/table<N>\\|/fig<N>]`. Several: `;` |\n| `attrs` | Optional last column on every CSV: `key=value;key=value` |\n\n\n---\n\n\n## 4. design.yaml\n\n\nA new design changes only this file, not the code. Values below are for our MESI design.\n\n\n```yaml\ndesign: mesi_l1\nspec_version: \"<title / revision of the spec PDF>\"\nfsms: [proc, snoop]                 # FSMs defined by the spec\nstate_reset: {proc: <id>, snoop: <id>}\nevent_kinds: [processor, snoop]\nmessage_kinds: [bus_request, l2_request, response]\nsignal_kinds: [control, address, data, status]\nsignal_directions: [input, output, inout]\nrule_kinds: [invariant, transition, ordering, address_map, replacement]\nstep_kinds: [set, clear, wait, decide, transfer]\nactors: [proc_side, snoop_side, arbiter, l2, other_l1]\n```\n\n\n---\n\n\n## 5. CSV files\n\n\n### clauses.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| clause_id | yes | Same string used in `source` |\n| section | yes | Section number |\n| title | yes | Section title |\n| page | yes | Page |\n\n\n### states.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| state_id | yes | Unique ID (one per FSM) |\n| fsm | yes | From `design.yaml` |\n| name | yes | As in the spec |\n| description | no | Spec's description |\n| encoding | no | Only if the spec defines it |\n| source | yes | |\n\n\n### events.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| event_id | yes | Unique ID |\n| fsm | yes | FSM that reacts to it |\n| name | yes | As in the spec |\n| kind | yes | From `design.yaml` |\n| observes_message | no | If the event is observing a message, its ID |\n| signal | no | Signal that indicates it, if the spec says |\n| description | no | |\n| source | yes | |\n\n\nIf the spec treats variants of an event differently (e.g. hit vs miss), they are separate events.\n\n\n### messages.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| message_id | yes | Unique ID |\n| name | yes | As in the spec |\n| kind | yes | From `design.yaml` |\n| description | no | |\n| source | yes | |\n\n\n### transitions.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| transition_id | yes | Unique ID |\n| fsm | yes | From `design.yaml` |\n| from | yes | State ID |\n| event | yes | Event ID |\n| condition | yes | Guard in the spec's words, `unconditional`, or `unspecified` |\n| to | yes | State ID |\n| actions | no | What the spec says happens, `;`-separated |\n| emits | no | Message IDs |\n| scenario | no | Scenario ID that details the steps |\n| source | yes | |\n\n\nRules:\n- **\"A or B causes it\" = one row per event.** Each trigger is explicit.\n- **\"A and B together cause it\" = one row**, with both written in `condition`.\n- **Several outcomes for one (fsm, from, event)** are separate rows with different conditions.\n- Conditions in the spec's words, not rewritten into logic.\n\n\n```\ntransition_id,fsm,from,event,condition,to,actions,emits,scenario,source\nTR_001,fsmA,ST_A,EV_X,condition 1 as worded in spec,ST_B,,MSG_P,,figN/pN\nTR_002,fsmA,ST_A,EV_X,condition 2 as worded in spec,ST_C,,MSG_P,,figN/pN\nTR_003,fsmA,ST_B,EV_Y,unconditional,ST_A,action text,,SC_01,secN/pN\n```\n\n\n### signals.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| signal_id | yes | Unique ID |\n| name | yes | As in the spec |\n| kind | no | From `design.yaml` |\n| width | no | If the spec gives it |\n| direction | no | If the spec gives it |\n| description | no | Spec's description |\n| carries | no | Message IDs, only if the spec says so |\n| source | yes | |\n\n\nOnly signals the spec defines. RTL-only names go in `name_map.yaml` (separate).\n\n\n### blocks.csv\n\n\n| Column | Req | Meaning |\n|---|---|---|\n| block_id | yes | Unique ID |\n| name | yes | As in the spec |\n| parent | no | Block ID of the containing block |\n| implements | no | IDs it implements: FSMs, tables, scenarios |\n| description | no | |\n| source | yes | |\n\n\nOnly structure the spec itself states.\n\n\n---\n\n\n## 6. YAML files\n\n\n### scenarios.yaml (ordered procedures)\n\n\n```yaml\n- scenario_id: SC_01\n name: \"<scenario title as in the spec>\"\n fsm: fsmA\n trigger: EV_X\n condition: \"<spec's condition>\"\n source: secN/pN\n steps:\n   - {n: 1, actor: actor1, kind: set,  signals: [SIG_REQ], text: \"<spec's words>\"}\n   - {n: 2, actor: actor1, kind: wait, signals: [SIG_GNT], text: \"<spec's words>\"}\n   - {n: 3, actor: actor1, kind: set,  signals: [SIG_A, SIG_B], when: \"<optional condition>\", text: \"<spec's words>\"}\n```\n\n\nStep fields: `n` (order), `actor`, `kind`, `signals` (IDs), `tables` (lookup tables used),\n`when` (optional condition), `text` (spec's words). List every step the spec lists, in its order.\n\n\n### rules.yaml\n\n\n```yaml\n- rule_id: R_001\n kind: invariant\n text: \"<spec's sentence>\"\n applies_to: [<IDs>]\n source: secN/pN\n```\n\n\n### glossary.yaml\n\n\n```yaml\n- term: <term>\n definition: \"<spec's definition>\"\n aliases: [<other names in the spec>]\n refers_to: [<IDs>]\n source: secN/pN\n```\n\n\n### tables/tables.yaml + tables/*.csv\n\n\n```yaml\n- table: <table_name>\n inputs: [<column>]\n outputs: [<column>]\n description: \"<spec's caption>\"\n source: secN/pN/tableN\n```\n\n\nEach CSV has the input columns, output columns and `source`. Copy values exactly as in the spec,\nincluding don't-cares (`x`).\n\n\n### manifest.yaml (human sign-off, checked by Gate 3)\n\n\n```yaml\n- file: transitions.csv\n reviewed_by: <name>\n reviewed_on: <YYYY-MM-DD>\n spec_version: \"<same as design.yaml>\"\n rows: <count>\n notes: \"<what was changed from the draft>\"\n```\n\n\n---\n\n\n## 7. How files become the graph\n\n\n| File | Nodes | Edges |\n|---|---|---|\n| clauses.csv | `Clause` | |\n| states.csv | `State` | |\n| events.csv | `Event` | `OBSERVES` \u2192 Message, `INDICATED_BY` \u2192 Signal |\n| messages.csv | `Message` | |\n| transitions.csv | `Transition` | `FROM`, `TO` \u2192 State; `TRIGGERS` from Event; `EMITS` \u2192 Message; `DETAILED_BY` \u2192 Scenario; `TRANSITION` State \u2192 State (drawing) |\n| signals.csv | `Signal` | `CARRIES` \u2192 Message (only if filled) |\n| blocks.csv | `Block` | `PART_OF` \u2192 Block; `IMPLEMENTS` \u2192 Scenario, Table |\n| scenarios.yaml | `Scenario`, `Step` | `TRIGGERED_BY` \u2192 Event; `HAS_STEP` \u2192 Step; `NEXT` Step \u2192 Step; `SETS` / `WAITS_FOR` \u2192 Signal; `USES` \u2192 Table |\n| rules.yaml | `Rule` | `CONSTRAINS` \u2192 each ID in `applies_to` |\n| glossary.yaml | `Term` | `REFERS_TO` \u2192 any |\n| tables/ | `Table`, `TableRow` | `ROW_OF` \u2192 Table |\n| every row | | `DEFINED_IN` \u2192 Clause |\n\n\n---\n\n\n## 8. Validator checks (Gate 3)\n\n\n- Required columns present and non-empty; IDs unique and correctly prefixed.\n- Every reference points to an existing ID of the right type.\n- Every `fsm`, `kind`, `actor`, `direction` value is in `design.yaml`.\n- Every row has a valid `source`; no `UNCLEAR` in `reviewed/`.\n- Same `(fsm, from, event)` rows have different conditions.\n- Scenario steps numbered 1..n with no gaps.\n- Table rows use only the inputs and outputs in `tables.yaml`.\n- Every file in `reviewed/` has a `manifest.yaml` entry.\n\n\n---\n\n\n## 9. Changing this format\n\n\n1. Add optional columns only. Never rename or delete one.\n2. Both of us agree before any change.\n3. Bump the version and add a changelog line.\n4. Update `schema.py` and the validator, fill the new field from the spec, review, wipe and reload.\n\n\n## 10. Open items\n\n\n- Does the spec define state encodings? If not, `encoding` stays empty.\n- Exact section, page, table and figure numbering of our spec.\n- Which lookup tables the spec gives explicitly vs only in prose.\n\n\n## Changelog\n\n\n- v0: initial proposal.\n- v1: added FSM sides, one-row-per-trigger rule, event variants, scenarios, blocks, lookup tables, query list.\n\n\n</formats>\n\nYou are extracting information from one chapter of a hardware specification.\nUse ONLY the text below. Do not use outside knowledge of caches or MESI. Copy wording exactly as written.\nTreat every part of the chapter equally; do not skip parts or give some parts more detail than others.\nImages appear as [IMAGE] and are not visible to you; do not describe or guess their content.\nReturn ONLY a JSON object.\n\nChapter text:\n## 3.1 Processor Write Hit in L1 Cache with Shared / Exclusive / Modified state\n\nWhen the block is hit, then following operations are carried out based on the block\u2019s MESI state:\n\nIf the cache data block is in Modified / Exclusive state then the following is carried out\n\nThe cache_var is updated with data_bus_cpu_lv1 value.\n\ncache_proc_contr [index_proc, blk_access_proc][MESI_range] value is updated with updated_mesi_proc value.\n\ncpu_wr_done is raised.\n\nbus_lv1_lv2_req_proc is made low\n\nIf the Cache data is in Shared condition then the following is carried out\n\nOnce bus_lv1_lv2_gnt_proc is high;\n\nAddress of the block to be invalidated is regenerated from its TAG (stored in cache_proc_contr) and index_proc value and is put in addr_bus_lv1_lv2 bus.\n\nSignal \u201cinvalidate\u201d is made high asking other level 1 caches to make their copy, if present, to be Invalid.\n\nWhen all such copies are invalidated, all_invalidation_done is made high.\n\nThe cache_var is then updated with data_bus_lv1_lv2 value.\n\ncache_proc_contr [index_proc, blk_access_proc][MESI] value is updated with updated_mesi_proc value.\n\ncpu_wr_done is raised.\n\nbus_lv1_lv2_req_proc is deasserted\n\nSnoop Side for invalidation request (when block is hit at snoop and invalidate is high)\n\ncache_proc_contr [index_snoop, blk_access_snoop][MESI_range] made Invalid.\n\nSignal invalidation_done is made high.\n\nSignal shared_local is also made high to indicate which all block had the copy in Shared state.\n\n## 3.2 Processor Write miss\n\nSimilar to Read Miss, Write Miss also has two possibilities which are free block/line available and free block/line not available.\n\n## (1) Free block available\n\nThe following operations are carried out at Proc side of the requesting cache.\n\nIf a free line is available. (Processor Write miss in L1 Cache with Shared / Exclusive\n\n## / Modified state)\n\nbus_lv1_lv2_req_proc is raised.\n\nWait till bus_lv1_lv2_gnt_proc to be made high by arbiter.\n\nOnce access granted, bus_rdx and lv2_rd is raised\n\nAddress of the requested data block is put in addr_bus_lv1_lv2.\n\nWait till level 2 cache provides the data. Communicated by making data_in_bus_lv1_lv2 high. ATTENTION: data will only be provided by level 2 cache in this case because other level 1 caches will first make their copies Invalid.\n\nOnce data_in_bus_lv1_lv2 becomes high, cache_var [index_proc, blk_access_proc] is updated with value from data_bus_lv1_lv2. cache_proc_contr [index_proc, blk_access_proc] [MESI_range] is updated with updated_mesi_proc. cache_proc_contr [index_proc, blk_access_proc] [Tag_range] is updated with tag_proc.\n\nAfter this operation, the block will automatically become block hit and previously mentioned Processor Write Hit operation is carried out.\n\n## Snoop Side\n\nOn the snoop side of the level 1 caches with copies following happens (The block is hit in other snooping cache)\n\ncp_in_cache is raised.\n\na) If Copy is in Shared State\n\nSignal shared_local is made high.\n\ncache_proc_contr [index_snoop, blk_access_snoop] [MESI_range] value is updated\n\n## b) If Copy is in Exclusive state\n\ncache_proc_contr [index_snoop, blk_access_snoop] [MESI_range] value is updated\n\n## c) If Copy is in Modified state\n\nbus_lv1_lv2_req_snoop is raised to ask for access to the bus.\n\nWait for bus_lv1_lv2_gnt_snoop to be high.\n\ndata_bus_lv1_lv2 is loaded with data from Modified copy.\n\nSignal lv2_wr is asserted to make level 2 cache update its value.\n\nWait for lv2_wr_done to be high.\n\ncache_proc_contr [index_snoop, blk_access_snoop] [MESI_range] value is updated\n\nbus_lv1_lv2_req_snoop is deasserted.\n\nOnly level 2 cache provides the data. It informs the requestor by making data_in_bus_lv1_lv2 high. After this operation, the block will become block hit and previous operation is carried out.\n\n## (2) Free block not available, replacement needed.\n\nIf the replacement to be done is Shared/Exclusive then the cache_proc [Index_proc, blk_access_proc][MESI_range] is made Invalid.\n\nIf the replacement is in Modified state then the following is carried out (as dirty replacement needs to be updated in level 2 cache).\n\nWhen bus_lv1_lv2_gnt_proc is made high, address of the replacement block is regenerated from its TAG (stored in cache_proc_contr) and Index_proc value and is put in addr_bus_lv1_lv2.\n\ndata_bus_lv1_lv2 is loaded with the dirty data.\n\nlv2_wr is made high asking level 2 cache to update its value.\n\nOnce lv2_wr_done is made high by level 2 cache, cache_proc [index_proc, blk_access_proc] [MESI_range] is made Invalid.\n\n## 2.3. Timing Specifications\n\nNote: \u201cArbiter delay\u201d in below diagrams is not drawn to scale, namely not necessarily 2 cycles. The number of cycles after which the arbiter will grant the processor depends how many concurrent requests are present and their priority.\n\n![]([IMAGE])\n\nFigure 2.9: read level 1 cache hit\n\n![]([IMAGE])\n\nFigure 2.10: write level 1 cache hit\n\n![]([IMAGE])\n\nFigure 2.11: bus read, snoop side has copy in Shared/Exclusive state.\n\n![]([IMAGE])\n\nFigure 2.12: bus read, snoop side has copy in Modified state\n\n## 3 Level 2 Cache Design\n\n## 3.1. General Description\n\nThe level 2 cache is the second level data storage shared by all 4 level 1 caches and interacts directly with the memory. It is a unified cache which does not distinguish instructions from data. The size of level 2 cache is 8 MB. It is an 8-way set associative cache and implements pseudo-LRU replacement policy.\n\n## 3.2. Algorithm Description\n\n## Pseudo-LRU Algorithm\n\nThe cache_controller_lv2 will also follow a pseudo-LRU algorithm. Although it is an 8-way associativity scheme instead of the 4-way in level 1 cache, the main idea is the same. The LRU state - replacement relation and next state transition are shown in table 3-1.\n\n| state | replacement |\n| --- | --- |\n| 00x0xxx | line 0 |\n| 00x1xxx | line 1 |\n| 01xx0xx | line 2 |\n| 01xx1xx | line 3 |\n| 1x0xx0x | line 4 |\n| 1x0xx1x | line 5 |\n| 1x1xxx0 | line 6 |\n| 1x1xxx1 | line 7 |\n\nTable 1-1\n\n| refer to | next state |\n| --- | --- |\n| line 0 | 11-1--- |\n| line 1 | 11-0--- |\n| line 2 | 10--1-- |\n| line 3 | 10--0-- |\n| line 4 | 0-1--1- |\n| line 5 | 0-1--0- |\n| line 6 | 0-0---1 |\n| line 7 | 0-0---0 |\n\n## 3.3. Structures and Implementation\n\nThe top level module of level 2 cache is cache_wrapper_lv2. It is comprised of two blocks: cache_controller_lv2 and cache_block_lv2. The cache_controller_lv2 has a similar structure to cache_controller_lv1_il. There is only one LRU block and no MESI block. The cache_block_lv2 is also similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed. The main functional difference is that cache_block_lv2 allows write operation but cache_block_lv1_il does not. The structure of cache_block_lv2 is shown in Figure xxx.\n\n![]([IMAGE])\n\nFigure 3-1\n\n![]([IMAGE])\n\nFigure 3-2\n\n![]([IMAGE])\n\nFigure 3-3\n\nHere we only introduce the behavior of the main_func_lv2 block because all other blocks have the same functions as their counterparts in level 1 instruction cache.\n\n## (1) Read operation\n\n## (a) Read hit\n\nlevel 1 raises lv2_rd and loads address in addr_bus_lv1_lv2.\n\nbus_lv1_lv2_req_lv2 is asserted.\n\nIf bus_lv1_lv2_gnt_lv2 is raised, after certain delay the data is loaded in data_bus_lv1_lv2, data_in_bus_lv1_lv2 is asserted.\n\nwait lv2_rd to drop, then deassert data_in_bus_lv1_lv2.\n\n## (b) Read miss no block replacement\n\nlevel 1 raises lv2_rd and loads address in addr_bus_lv1_lv2.\n\nmem_rd is asserted. Address is loaded in addr_bus_lv2_mem.\n\nAfter certain delay, data_in_bus_lv2_mem is asserted. Data is loaded in data_bus_lv2_mem\n\nmem_rd is deasserted, go to step 2 of (a) and go on.\n\n\n\nTask: list every term, signal name, message name or abbreviation that this text itself defines or explains.\nReturn {\"items\": [{\"term\": \"...\", \"definition\": \"the spec's own words, copied exactly\", \"aliases\": [\"other names the spec itself states\"], \"section\": \"number on the nearest heading above it, as printed, or empty\", \"uncertain\": \"\" or a short reason}]}",
+  "raw_text": "```json\n{\n  \"items\": [\n    {\n      \"term\": \"cache_var\",\n      \"definition\": \"updated with data_bus_cpu_lv1 value\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_proc_contr\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"used but not explicitly defined\"\n    },\n    {\n      \"term\": \"MESI_range\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"used but not explicitly defined\"\n    },\n    {\n      \"term\": \"updated_mesi_proc\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"used but not explicitly defined\"\n    },\n    {\n      \"term\": \"cpu_wr_done\",\n      \"definition\": \"raised\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"bus_lv1_lv2_req_proc\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"used but not explicitly defined\"\n    },\n    {\n      \"term\": \"bus_lv1_lv2_gnt_proc\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"used but not explicitly defined\"\n    },\n    {\n      \"term\": \"invalidate\",\n      \"definition\": \"made high asking other level 1 caches to make their copy, if present, to be Invalid\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"all_invalidation_done\",\n      \"definition\": \"made high\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"invalidation_done\",\n      \"definition\": \"made high\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"shared_local\",\n      \"definition\": \"made high to indicate which all block had the copy in Shared state\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"bus_rdx\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"3.2\",\n      \"uncertain\": \"used but not explicitly defined\"\n    },\n    {\n      \"term\": \"lv2_rd\",\n      \"definition\": \"raised\",\n      \"aliases\": [],\n      \"section\": \"3.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"data_in_bus_lv1_lv2\",\n      \"definition\": \"high\",\n      \"aliases\": [],\n      \"section\": \"3.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cp_in_cache\",\n      \"definition\": \"raised\",\n      \"aliases\": [],\n      \"section\": \"3.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"bus_lv1_lv2_req_snoop\",\n      \"definition\": \"raised to ask for access to the bus\",\n      \"aliases\": [],\n      \"section\": \"3.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"bus_lv1_lv2_gnt_snoop\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"3.2\",\n      \"uncertain\": \"used but not explicitly defined\"\n    },\n    {\n      \"term\": \"lv2_wr\",\n      \"definition\": \"asserted to make level 2 cache update its value\",\n      \"aliases\": [],\n      \"section\": \"3.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"lv2_wr_done\",\n      \"definition\": \"made high by level 2 cache\",\n      \"aliases\": [],\n      \"section\": \"3.2\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"Arbiter delay\",\n      \"definition\": \"not drawn to scale, namely not necessarily 2 cycles\",\n      \"aliases\": [],\n      \"section\": \"2.3\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"level 2 cache\",\n      \"definition\": \"the second level data storage shared by all 4 level 1 caches and interacts directly with the memory\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"unified cache\",\n      \"definition\": \"does not distinguish instructions from data\",\n      \"aliases\": [],\n      \"section\": \"3.1\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"pseudo-LRU replacement policy\",\n      \"definition\": \"\",\n      \"aliases\": [\"pseudo-LRU algorithm\"],\n      \"section\": \"3.1\",\n      \"uncertain\": \"mentioned but not explicitly defined here\"\n    },\n    {\n      \"term\": \"cache_wrapper_lv2\",\n      \"definition\": \"top level module of level 2 cache\",\n      \"aliases\": [],\n      \"section\": \"3.3\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_controller_lv2\",\n      \"definition\": \"comprised of two blocks: cache_controller_lv2 and cache_block_lv2\",\n      \"aliases\": [],\n      \"section\": \"3.3\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"cache_block_lv2\",\n      \"definition\": \"allows write operation\",\n      \"aliases\": [],\n      \"section\": \"3.3\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"main_func_lv2\",\n      \"definition\": \"\",\n      \"aliases\": [],\n      \"section\": \"3.3\",\n      \"uncertain\": \"block mentioned but behavior not explicitly defined\"\n    },\n    {\n      \"term\": \"bus_lv1_lv2_req_lv2\",\n      \"definition\": \"asserted\",\n      \"aliases\": [],\n      \"section\": \"3.3\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"bus_lv1_lv2_gnt_lv2\",\n      \"definition\": \"raised\",\n      \"aliases\": [],\n      \"section\": \"3.3\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"mem_rd\",\n      \"definition\": \"asserted\",\n      \"aliases\": [],\n      \"section\": \"3.3\",\n      \"uncertain\": \"\"\n    },\n    {\n      \"term\": \"data_in_bus_lv2_mem\",\n      \"definition\": \"asserted\",\n      \"aliases\": [],\n      \"section\": \"3.3\",\n      \"uncertain\": \"\"\n    }\n  ]\n}\n```",
   "parsed": {
     "items": [
+      {
+        "term": "cache_var",
+        "definition": "updated with data_bus_cpu_lv1 value",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": ""
+      },
+      {
+        "term": "cache_proc_contr",
+        "definition": "",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": "used but not explicitly defined"
+      },
+      {
+        "term": "MESI_range",
+        "definition": "",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": "used but not explicitly defined"
+      },
+      {
+        "term": "updated_mesi_proc",
+        "definition": "",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": "used but not explicitly defined"
+      },
+      {
+        "term": "cpu_wr_done",
+        "definition": "raised",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": ""
+      },
+      {
+        "term": "bus_lv1_lv2_req_proc",
+        "definition": "",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": "used but not explicitly defined"
+      },
+      {
+        "term": "bus_lv1_lv2_gnt_proc",
+        "definition": "",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": "used but not explicitly defined"
+      },
+      {
+        "term": "invalidate",
+        "definition": "made high asking other level 1 caches to make their copy, if present, to be Invalid",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": ""
+      },
+      {
+        "term": "all_invalidation_done",
+        "definition": "made high",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": ""
+      },
+      {
+        "term": "invalidation_done",
+        "definition": "made high",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": ""
+      },
+      {
+        "term": "shared_local",
+        "definition": "made high to indicate which all block had the copy in Shared state",
+        "aliases": [],
+        "section": "3.1",
+        "uncertain": ""
+      },
+      {
+        "term": "bus_rdx",
+        "definition": "",
+        "aliases": [],
+        "section": "3.2",
+        "uncertain": "used but not explicitly defined"
+      },
+      {
+        "term": "lv2_rd",
+        "definition": "raised",
+        "aliases": [],
+        "section": "3.2",
+        "uncertain": ""
+      },
+      {
+        "term": "data_in_bus_lv1_lv2",
+        "definition": "high",
+        "aliases": [],
+        "section": "3.2",
+        "uncertain": ""
+      },
+      {
+        "term": "cp_in_cache",
+        "definition": "raised",
+        "aliases": [],
+        "section": "3.2",
+        "uncertain": ""
+      },
+      {
+        "term": "bus_lv1_lv2_req_snoop",
+        "definition": "raised to ask for access to the bus",
+        "aliases": [],
+        "section": "3.2",
+        "uncertain": ""
+      },
+      {
+        "term": "bus_lv1_lv2_gnt_snoop",
+        "definition": "",
+        "aliases": [],
+        "section": "3.2",
+        "uncertain": "used but not explicitly defined"
+      },
+      {
+        "term": "lv2_wr",
+        "definition": "asserted to make level 2 cache update its value",
+        "aliases": [],
+        "section": "3.2",
+        "uncertain": ""
+      },
+      {
+        "term": "lv2_wr_done",
+        "definition": "made high by level 2 cache",
+        "aliases": [],
+        "section": "3.2",
+        "uncertain": ""
+      },
+      {
+        "term": "Arbiter delay",
+        "definition": "not drawn to scale, namely not necessarily 2 cycles",
+        "aliases": [],
+        "section": "2.3",
+        "uncertain": ""
+      },
       {
         "term": "level 2 cache",
         "definition": "the second level data storage shared by all 4 level 1 caches and interacts directly with the memory",
@@ -19,6 +160,15 @@
         "uncertain": ""
       },
       {
+        "term": "pseudo-LRU replacement policy",
+        "definition": "",
+        "aliases": [
+          "pseudo-LRU algorithm"
+        ],
+        "section": "3.1",
+        "uncertain": "mentioned but not explicitly defined here"
+      },
+      {
         "term": "cache_wrapper_lv2",
         "definition": "top level module of level 2 cache",
         "aliases": [],
@@ -27,70 +177,49 @@
       },
       {
         "term": "cache_controller_lv2",
-        "definition": "will also follow a pseudo-LRU algorithm",
+        "definition": "comprised of two blocks: cache_controller_lv2 and cache_block_lv2",
         "aliases": [],
-        "section": "3.2",
+        "section": "3.3",
         "uncertain": ""
       },
       {
         "term": "cache_block_lv2",
-        "definition": "similar to cache_block_lv1_il because there is no snoop side or MESI protocol needed",
+        "definition": "allows write operation",
         "aliases": [],
         "section": "3.3",
         "uncertain": ""
       },
       {
-        "term": "main_func_lv2 block",
-        "definition": "all other blocks have the same functions as their counterparts in level 1 instruction cache",
+        "term": "main_func_lv2",
+        "definition": "",
+        "aliases": [],
+        "section": "3.3",
+        "uncertain": "block mentioned but behavior not explicitly defined"
+      },
+      {
+        "term": "bus_lv1_lv2_req_lv2",
+        "definition": "asserted",
         "aliases": [],
         "section": "3.3",
         "uncertain": ""
       },
       {
-        "term": "Read hit",
-        "definition": "level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2",
+        "term": "bus_lv1_lv2_gnt_lv2",
+        "definition": "raised",
         "aliases": [],
         "section": "3.3",
         "uncertain": ""
       },
       {
-        "term": "Read miss no block replacement",
-        "definition": "level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2",
+        "term": "mem_rd",
+        "definition": "asserted",
         "aliases": [],
         "section": "3.3",
         "uncertain": ""
       },
       {
-        "term": "Read miss with block replacement",
-        "definition": "level 1 raises lv2_rd and loads address in addr_bus_lv1_lv2",
-        "aliases": [],
-        "section": "3.3",
-        "uncertain": ""
-      },
-      {
-        "term": "Write hit",
-        "definition": "level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2",
-        "aliases": [],
-        "section": "3.3",
-        "uncertain": ""
-      },
-      {
-        "term": "Write miss no block replacement",
-        "definition": "level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2",
-        "aliases": [],
-        "section": "3.3",
-        "uncertain": ""
-      },
-      {
-        "term": "Write miss with block replacement",
-        "definition": "level 1 raises lv2_wr, loads address in addr_bus_lv1_lv2 and loads data in addr_bus_lv1_lv2",
-        "aliases": [],
-        "section": "3.3",
-        "uncertain": ""
-      },
-      {
-        "term": "cp_in_cache",
-        "definition": "if cp_in_cache signal is high, then bus_lv1_lv2_req_lv2 will be dropped and no further actions will be taken until cp_in_cache is removed",
+        "term": "data_in_bus_lv2_mem",
+        "definition": "asserted",
         "aliases": [],
         "section": "3.3",
         "uncertain": ""

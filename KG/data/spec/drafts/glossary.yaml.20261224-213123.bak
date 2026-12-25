@@ -1,0 +1,574 @@
+- term: DUT
+  definition: comprising of L1 and L2 cache systems which can be utilized for undertaking
+    functional verification
+  aliases: []
+  refers_to: []
+  source: sec1/p1
+- term: PIPT
+  definition: Physically Indexed Physically Tagged Cache system
+  aliases: []
+  refers_to: []
+  source: sec1/p2
+- term: MESI
+  definition: Modified, Exclusive, Shared or Invalid
+  aliases: []
+  refers_to:
+  - ST_PROC_M
+  - ST_PROC_E
+  - ST_PROC_S
+  - ST_PROC_I
+  - ST_SNOOP_M
+  - ST_SNOOP_E
+  - ST_SNOOP_S
+  - ST_SNOOP_I
+  source: sec2.1.2/p3
+- term: Modified
+  definition: ''
+  aliases: []
+  refers_to:
+  - ST_PROC_M
+  - ST_SNOOP_M
+  source: sec2.1.2/p3
+- term: Exclusive
+  definition: ''
+  aliases: []
+  refers_to:
+  - ST_PROC_E
+  - ST_SNOOP_E
+  source: sec2.1.2/p3
+- term: Shared
+  definition: ''
+  aliases: []
+  refers_to:
+  - ST_PROC_S
+  - ST_SNOOP_S
+  source: sec2.1.2/p3
+- term: Invalid
+  definition: ''
+  aliases: []
+  refers_to:
+  - ST_PROC_I
+  - ST_SNOOP_I
+  source: sec2.1.2/p3
+- term: pr_wr
+  definition: Processor Write Request
+  aliases: []
+  refers_to:
+  - EV_CPU_WR
+  source: sec2.1.2/p3
+- term: pr_rd
+  definition: Processor Read Request
+  aliases: []
+  refers_to:
+  - EV_CPU_RD
+  source: sec2.1.2/p3
+- term: bus_rd
+  definition: Request for read on bus
+  aliases: []
+  refers_to:
+  - MSG_BUS_RD
+  - SIG_BUS_RD
+  - EV_BUS_RD
+  source: sec2.1.2/p3
+- term: bus_rdx
+  definition: Request for read on bus with intention to modify
+  aliases: []
+  refers_to:
+  - MSG_BUS_RDX
+  - SIG_BUS_RDX
+  - EV_BUS_RDX
+  source: sec2.1.2/p3
+- term: Flush
+  definition: writing back the Modified (dirty) block into lower memory
+  aliases:
+  - flush
+  refers_to: []
+  source: sec2.1.2/p3
+- term: cache_lv1_multicore
+  definition: The top level module of level 1 cache
+  aliases: []
+  refers_to:
+  - BLK_CACHE_LV1_MULTICORE
+  source: sec2.2/p3
+- term: cache_lv1_unicore
+  definition: responsible for serving the requests of one processor
+  aliases: []
+  refers_to:
+  - BLK_CACHE_LV1_UNICORE
+  source: sec2.2/p3
+- term: cache_wrapper_lv1_dl
+  definition: data cache module
+  aliases: []
+  refers_to:
+  - BLK_CACHE_WRAPPER_LV1_DL
+  source: sec2.2/p3
+- term: cache_wrapper_lv1_il
+  definition: instruction cache module
+  aliases: []
+  refers_to:
+  - BLK_CACHE_WRAPPER_LV1_IL
+  source: sec2.2/p3
+- term: cmd_switch
+  definition: decide which cache wrapper should respond to the processor requests
+  aliases: []
+  refers_to:
+  - BLK_CMD_SWITCH
+  source: sec2.2/p3
+- term: req_switch
+  definition: decide which cache wrapper should respond to the processor requests
+  aliases: []
+  refers_to:
+  - BLK_REQ_SWITCH
+  source: sec2.2/p3
+- term: cache_controller_lv1_dl
+  definition: encompasses the FSMs of MESI and Pseudo LRU function
+  aliases: []
+  refers_to:
+  - BLK_CACHE_CONTROLLER_LV1_DL
+  source: sec2.2/p3
+- term: cache_block_lv1_dl
+  definition: ''
+  aliases: []
+  refers_to:
+  - BLK_CACHE_BLOCK_LV1_DL
+  source: sec2.2/p3
+- term: mesi_fsm_lv1
+  definition: separated into proc and snoop parts
+  aliases: []
+  refers_to:
+  - BLK_MESI_FSM_LV1
+  source: sec2.2/p4
+- term: lru_block_lv1
+  definition: LRU state storage is incorporated inside the LRU block itself with register
+    named lru_var
+  aliases: []
+  refers_to:
+  - BLK_LRU_BLOCK_LV1
+  source: sec2.2/p4
+- term: proc
+  definition: processor side
+  aliases: []
+  refers_to: []
+  source: sec2.2/p4
+- term: snoop
+  definition: snoop side
+  aliases: []
+  refers_to: []
+  source: sec2.2/p4
+- term: cpu_rd
+  definition: ''
+  aliases: []
+  refers_to:
+  - SIG_CPU_RD
+  source: sec2.2/p4
+- term: cpu_wr
+  definition: ''
+  aliases: []
+  refers_to:
+  - SIG_CPU_WR
+  source: sec2.2/p4
+- term: lru_var
+  definition: register named lru_var
+  aliases: []
+  refers_to: []
+  source: sec2.2/p4
+- term: main_func_lv1_dl
+  definition: main functional block
+  aliases: []
+  refers_to:
+  - BLK_MAIN_FUNC_LV1_DL
+  source: sec2.2/p4
+- term: cache_var
+  definition: cache storage
+  aliases: []
+  refers_to: []
+  source: sec2.2/p4
+- term: cache_proc_contr
+  definition: cache tag/MESI storage
+  aliases: []
+  refers_to: []
+  source: sec2.2/p4
+- term: addr_segregator_proc
+  definition: separates index, tag and blk_offset details from the address and place
+    them in index_proc, tag_proc and blk_offset_proc
+  aliases:
+  - addr_segregator_<proc/snoop>
+  refers_to:
+  - BLK_ADDR_SEGREGATOR_PROC
+  source: sec2.2/p5
+- term: addr_segregator_snoop
+  definition: separates index, tag and blk_offset details from the address and place
+    them in index_snoop, tag_snoop and blk_offset_snoop
+  aliases:
+  - addr_segregator_<proc/snoop>
+  refers_to:
+  - BLK_ADDR_SEGREGATOR_SNOOP
+  source: sec2.2/p5
+- term: index_proc
+  definition: ''
+  aliases:
+  - index_<proc/snoop>
+  refers_to: []
+  source: sec2.2/p5
+- term: index_snoop
+  definition: ''
+  aliases:
+  - index_<proc/snoop>
+  refers_to: []
+  source: sec2.2/p5
+- term: tag_proc
+  definition: ''
+  aliases:
+  - tag_<proc/snoop>
+  refers_to: []
+  source: sec2.2/p5
+- term: tag_snoop
+  definition: ''
+  aliases:
+  - tag_<proc/snoop>
+  refers_to: []
+  source: sec2.2/p5
+- term: blk_offset_proc
+  definition: ''
+  aliases:
+  - blk_offset_<proc/snoop>
+  refers_to: []
+  source: sec2.2/p5
+- term: blk_offset_snoop
+  definition: ''
+  aliases:
+  - blk_offset_<proc/snoop>
+  refers_to: []
+  source: sec2.2/p5
+- term: access_blk_<proc/snoop>_md
+  definition: looks into all the cache lines of the particular cache set to determine
+    if the data block is present in the cache or not
+  aliases: []
+  refers_to:
+  - BLK_ACCESS_BLK_PROC_MD
+  - BLK_ACCESS_BLK_SNOOP_MD
+  source: sec2.2/p5
+- term: access_blk_proc []
+  definition: variable equivalent to the size of number of cache lines in a set is
+    used (One hot usage)
+  aliases: []
+  refers_to: []
+  source: sec2.2/p5
+- term: blk_hit_<proc/snoop>_md
+  definition: looks at the access_blk_proc [] value and determines if the request
+    is a hit in cache or not
+  aliases: []
+  refers_to:
+  - BLK_BLK_HIT_PROC_MD
+  - BLK_BLK_HIT_SNOOP_MD
+  source: sec2.2/p5
+- term: block_hit_proc
+  definition: signal block_hit_proc is asserted or deasserted
+  aliases: []
+  refers_to: []
+  source: sec2.2/p5
+- term: free_block_md
+  definition: To determine if there is any free block, each lines' MESI state is looked
+    for Invalid state
+  aliases: []
+  refers_to:
+  - BLK_FREE_BLOCK_MD
+  source: sec2.2/p5
+- term: free_blk
+  definition: updated with the line details (BLK1 / BLK2 / BLKL3 / BLK4 in 4-way set
+    assoc.)
+  aliases: []
+  refers_to: []
+  source: sec2.2/p5
+- term: blk_free
+  definition: flag is also set if any free block is found
+  aliases: []
+  refers_to: []
+  source: sec2.2/p5
+- term: lru_replacement_proc[]
+  definition: signal
+  aliases: []
+  refers_to: []
+  source: sec2.2/p5
+- term: block_to_be_accessed_<proc/snoop>_md
+  definition: the blk_access_<proc/snoop> signal is updated in this block with details
+    of the block which is determined to be accessed
+  aliases: []
+  refers_to:
+  - BLK_BLOCK_TO_BE_ACCESSED_PROC_MD
+  - BLK_BLOCK_TO_BE_ACCESSED_SNOOP_MD
+  source: sec2.2/p5
+- term: blk_access_<proc/snoop>
+  definition: signal is updated in this block with details of the block which is determined
+    to be accessed
+  aliases: []
+  refers_to: []
+  source: sec2.2/p5
+- term: data_bus_cpu_lv1
+  definition: Cache's data value is put in data_bus_cpu_lv1 of that processor
+  aliases: []
+  refers_to:
+  - SIG_DATA_BUS_CPU_LV1
+  source: sec2.2/p8
+- term: data_in_bus_cpu_lv1
+  definition: is asserted
+  aliases: []
+  refers_to:
+  - SIG_DATA_IN_BUS_CPU_LV1
+  source: sec2.2/p8
+- term: bus_lv1_lv2_req_proc
+  definition: Bus access is been requested (bus_lv1_lv2_req_proc made high)
+  aliases: []
+  refers_to:
+  - SIG_BUS_LV1_LV2_REQ_PROC
+  source: sec2.2/p8
+- term: bus_lv1_lv2_gnt_proc
+  definition: to be made high by arbiter
+  aliases: []
+  refers_to:
+  - SIG_BUS_LV1_LV2_GNT_PROC
+  source: sec2.2/p8
+- term: lv2_rd
+  definition: raised
+  aliases: []
+  refers_to:
+  - SIG_LV2_RD
+  - MSG_LV2_RD
+  source: sec2.2/p8
+- term: addr_bus_lv1_lv2
+  definition: Address of the requested data block is put in addr_bus_lv1_lv2
+  aliases: []
+  refers_to:
+  - SIG_ADDR_BUS_LV1_LV2
+  source: sec2.2/p8
+- term: data_in_bus_lv1_lv2
+  definition: communicated by making data_in_bus_lv1_lv2 high
+  aliases: []
+  refers_to:
+  - SIG_DATA_IN_BUS_LV1_LV2
+  source: sec2.2/p9
+- term: data_bus_lv1_lv2
+  definition: Level 2 cache / other caches put the data in data_bus_lv1_lv2
+  aliases: []
+  refers_to:
+  - SIG_DATA_BUS_LV1_LV2
+  source: sec2.2/p9
+- term: cp_in_cache
+  definition: is asserted, telling level 2 to abort bus request
+  aliases: []
+  refers_to:
+  - SIG_CP_IN_CACHE
+  source: sec2.2/p9
+- term: bus_lv1_lv2_req_snoop
+  definition: The bus access is requested at snoop side
+  aliases: []
+  refers_to:
+  - SIG_BUS_LV1_LV2_REQ_SNOOP
+  source: sec2.2/p9
+- term: lv2_wr
+  definition: is asserted to make level 2 cache update its value
+  aliases: []
+  refers_to:
+  - SIG_LV2_WR
+  - MSG_LV2_WR
+  source: sec2.2/p9
+- term: lv2_wr_done
+  definition: Wait for lv2_wr_done
+  aliases: []
+  refers_to:
+  - SIG_LV2_WR_DONE
+  source: sec2.2/p9
+- term: shared_local
+  definition: is made high. Shared signal will be generated in the bus based on shared_local
+  aliases: []
+  refers_to:
+  - SIG_SHARED_LOCAL
+  source: sec2.2/p9
+- term: MESI_range
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec2.2/p9
+- term: updated_mesi_proc
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec2.2/p11
+- term: cpu_wr_done
+  definition: raised
+  aliases: []
+  refers_to:
+  - SIG_CPU_WR_DONE
+  source: sec2.2/p11
+- term: invalidate
+  definition: Signal "invalidate" is made high asking other level 1 caches to make
+    their copy, if present, to be Invalid
+  aliases: []
+  refers_to:
+  - SIG_INVALIDATE
+  - MSG_INVALIDATE
+  - EV_INVALIDATE
+  source: sec2.2/p11
+- term: all_invalidation_done
+  definition: When all such copies are invalidated, all_invalidation_done is made
+    high
+  aliases: []
+  refers_to:
+  - SIG_ALL_INVALIDATION_DONE
+  source: sec2.2/p11
+- term: invalidation_done
+  definition: Signal invalidation_done is made high
+  aliases: []
+  refers_to:
+  - SIG_INVALIDATION_DONE
+  source: sec2.2/p11
+- term: bus_lv1_lv2_gnt_snoop
+  definition: ''
+  aliases: []
+  refers_to:
+  - SIG_BUS_LV1_LV2_GNT_SNOOP
+  source: sec2.2/p12
+- term: Arbiter delay
+  definition: not drawn to scale, namely not necessarily 2 cycles
+  aliases: []
+  refers_to: []
+  source: sec2.3/p13
+- term: level 2 cache
+  definition: the second level data storage shared by all 4 level 1 caches and interacts
+    directly with the memory
+  aliases: []
+  refers_to: []
+  source: sec3.1/p15
+- term: unified cache
+  definition: does not distinguish instructions from data
+  aliases: []
+  refers_to: []
+  source: sec3.1/p15
+- term: pseudo-LRU replacement policy
+  definition: ''
+  aliases:
+  - pseudo-LRU algorithm
+  refers_to: []
+  source: sec3.1/p15
+- term: cache_wrapper_lv2
+  definition: The top level module of level 2 cache
+  aliases: []
+  refers_to:
+  - BLK_CACHE_WRAPPER_LV2
+  source: sec3.3/p15
+- term: cache_controller_lv2
+  definition: has a similar structure to cache_controller_lv1_il
+  aliases: []
+  refers_to:
+  - BLK_CACHE_CONTROLLER_LV2
+  source: sec3.3/p15
+- term: cache_block_lv2
+  definition: similar to cache_block_lv1_il because there is no snoop side or MESI
+    protocol needed
+  aliases: []
+  refers_to:
+  - BLK_CACHE_BLOCK_LV2
+  source: sec3.3/p15
+- term: main_func_lv2
+  definition: ''
+  aliases: []
+  refers_to:
+  - BLK_MAIN_FUNC_LV2
+  source: sec3.3/p17
+- term: bus_lv1_lv2_req_lv2
+  definition: bus_lv1_lv2_req_lv2 is asserted
+  aliases: []
+  refers_to:
+  - SIG_BUS_LV1_LV2_REQ_LV2
+  source: sec3.3/p17
+- term: bus_lv1_lv2_gnt_lv2
+  definition: If bus_lv1_lv2_gnt_lv2 is raised
+  aliases: []
+  refers_to:
+  - SIG_BUS_LV1_LV2_GNT_LV2
+  source: sec3.3/p17
+- term: mem_rd
+  definition: mem_rd is asserted. Address is loaded in addr_bus_lv2_mem
+  aliases: []
+  refers_to:
+  - SIG_MEM_RD
+  - MSG_MEM_RD
+  source: sec3.3/p17
+- term: data_in_bus_lv2_mem
+  definition: After certain delay, data_in_bus_lv2_mem is asserted. Data is loaded
+    in data_bus_lv2_mem
+  aliases: []
+  refers_to:
+  - SIG_DATA_IN_BUS_LV2_MEM
+  source: sec3.3/p17
+- term: mem_wr
+  definition: mem_wr is asserted. Address of block to be replaced is loaded in addr_bus_lv2_mem.
+    Its data is loaded in data_bus_lv2_mem
+  aliases: []
+  refers_to:
+  - SIG_MEM_WR
+  - MSG_MEM_WR
+  source: sec3.3/p18
+- term: addr_bus_lv2_mem
+  definition: ''
+  aliases: []
+  refers_to:
+  - SIG_ADDR_BUS_LV2_MEM
+  source: sec3.3/p17
+- term: data_bus_lv2_mem
+  definition: ''
+  aliases: []
+  refers_to:
+  - SIG_DATA_BUS_LV2_MEM
+  source: sec3.3/p17
+- term: mem_wr_done
+  definition: wait mem_wr_done to rise
+  aliases: []
+  refers_to:
+  - SIG_MEM_WR_DONE
+  source: sec3.3/p18
+- term: memory delay
+  definition: not specified and depends on your implementation
+  aliases: []
+  refers_to: []
+  source: sec3.4/p18
+- term: arbiter
+  definition: a device used in a system to decide, for each cycle, which CPU will
+    be allowed to access that bus
+  aliases: []
+  refers_to: []
+  source: sec4.1/p20
+- term: processor side
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec4.2/p20
+- term: snoop side
+  definition: ''
+  aliases: []
+  refers_to: []
+  source: sec4.2/p20
+- term: FIFO
+  definition: nothing but the queue which is used for Processor side logic
+  aliases: []
+  refers_to:
+  - BLK_FIFO
+  source: sec4.3/p21
+- term: Processor Side Logic
+  definition: ''
+  aliases: []
+  refers_to:
+  - BLK_PROCESSOR_SIDE_LOGIC
+  source: sec4.3/p21
+- term: Snoop Side Logic
+  definition: ''
+  aliases: []
+  refers_to:
+  - BLK_SNOOP_SIDE_LOGIC
+  source: sec4.3/p21
+- term: clk
+  definition: ''
+  aliases: []
+  refers_to:
+  - SIG_CLK
+  source: sec2.2/p8
